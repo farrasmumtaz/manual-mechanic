@@ -90,6 +90,9 @@ export class MultiAgentOrchestrator {
     if (input.investigation_id && previous?.state?.investigation_id && input.investigation_id !== previous.state.investigation_id) {
       throw new Error('Investigation identity mismatch; resume must use the persisted investigation.');
     }
+    // Selama bahaya aktif, tidak ada penasihat AI untuk mesin ini; pembacaan dan aturan server tetap berjalan.
+    const danger = !!input.pump_id && typeof this.tools?.activeDanger === 'function' && await this.tools.activeDanger(input.pump_id);
+    if (danger) input = { ...input, use_llm_planner: false, use_llm_specialists: false };
     const resuming = !!input.investigation_id && input.investigation_id === previous?.state?.investigation_id;
     const investigationId = input.investigation_id ?? `${input.case_id}-INV-${runStart}`;
     const bus = new InternalMessageDispatcher(input.case_id, investigationId);
@@ -247,7 +250,7 @@ export class MultiAgentOrchestrator {
     let orchModel: string | null = null;
     let orchRoutingCodes: string[] = [];
     let orchTokens: TokenUsageSummary | null = null;
-    if (!strategicDecisions.length && (input.use_llm_planner || effectiveMode === 'llm_centric') && this.gateway?.enabled) {
+    if (!danger && !strategicDecisions.length && (input.use_llm_planner || effectiveMode === 'llm_centric') && this.gateway?.enabled) {
       totalLlmCalls += 1;
       llmCallsByAgent.orchestrator += 1;
       try {

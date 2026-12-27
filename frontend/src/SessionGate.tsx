@@ -150,7 +150,7 @@ export default function SessionGate({
     }
   };
 
-  if (!session.data) return <div className="page"><RequestState {...session} retry={session.refresh} /></div>;
+  if (!session.data) return <div className="page"><RequestState {...session} retry={session.refresh} />{session.error && <p className="notice warn"><b>Bila ada bahaya, hentikan mesin bila aman, jauhkan orang, dan hubungi supervisor langsung.</b></p>}</div>;
   if (!session.data.enabled || (session.data.user && !loggedOut) || demoSession) {
     const effectiveUser: AuthUser | null = session.data.user && !loggedOut
       ? session.data.user

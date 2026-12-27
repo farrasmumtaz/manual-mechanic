@@ -1,3 +1,4 @@
+import { BLOCKED_NOTE, unsafeReasons } from '../output-gate';
 import { AGENT_TOOL_ALLOWLIST, WRITE_TOOLS } from './tool-policy';
 import type { AgentId } from './types';
 
@@ -161,6 +162,11 @@ const clampArr = (arr: unknown, maxItems = 8, maxLen = 160): string[] =>
         .map((x) => clampStr(x, maxLen))
     : [];
 
+/** Teks bebas AI ikut tersimpan dan ditampilkan di kolaborasi kasus, jadi melewati pemeriksaan yang sama. */
+const safeText = (text: string, goal: string): string => text && unsafeReasons(text, { evidence: goal, unit: true }).length ? BLOCKED_NOTE : text;
+/** Nilai yang ditolak hanya disalin bila berbentuk nama, bukan kalimat. */
+const nameOnly = (value: unknown, max: number): string => { const text = clampStr(value, max); return /^[\w.:-]*$/.test(text) ? text : 'bukan nama yang sah'; };
+
 /**
  * Validates an untrusted LLM strategic decision JSON proposal against deterministic boundaries.
  * Strips/rejects write tools, unknown tools, unauthorized specialists, cross-case refs,
@@ -190,7 +196,7 @@ export function parseAndValidateStrategicProposal(
   const rejected: string[] = [];
 
   if (parsed.case_id && parsed.case_id !== ctx.caseId) {
-    rejected.push(`CROSS_CASE_DENIED:${clampStr(parsed.case_id, 60)}`);
+    rejected.push(`CROSS_CASE_DENIED:${nameOnly(parsed.case_id, 60)}`);
   }
 
   const rawSpecialists = Array.isArray(parsed.selected_specialists) ? parsed.selected_specialists : [];
@@ -199,7 +205,7 @@ export function parseAndValidateStrategicProposal(
     if (typeof s === 'string' && VALID_SPECIALISTS.has(s)) {
       if (!selectedSpecialists.includes(s as any)) selectedSpecialists.push(s as any);
     } else {
-      rejected.push(`INVALID_SPECIALIST:${clampStr(s, 40)}`);
+      rejected.push(`INVALID_SPECIALIST:${nameOnly(s, 40)}`);
     }
   }
 
@@ -208,9 +214,9 @@ export function parseAndValidateStrategicProposal(
   for (const t of rawTools) {
     if (typeof t !== 'string') continue;
     if (WRITE_TOOLS.has(t)) {
-      rejected.push(`WRITE_TOOL_DENIED:${clampStr(t, 60)}`);
+      rejected.push(`WRITE_TOOL_DENIED:${nameOnly(t, 60)}`);
     } else if (!ALL_READ_TOOLS.has(t)) {
-      rejected.push(`UNKNOWN_TOOL_DENIED:${clampStr(t, 60)}`);
+      rejected.push(`UNKNOWN_TOOL_DENIED:${nameOnly(t, 60)}`);
     } else if (!selectedTools.includes(t)) {
       selectedTools.push(t);
     }
@@ -223,7 +229,7 @@ export function parseAndValidateStrategicProposal(
     if (allowedRefs.has(ref)) {
       usedEvidenceRefs.push(ref);
     } else {
-      rejected.push(`UNSUPPORTED_EVIDENCE_REF:${ref}`);
+      rejected.push(`UNSUPPORTED_EVIDENCE_REF:${nameOnly(ref, 80)}`);
     }
   }
 
@@ -237,6 +243,8 @@ export function parseAndValidateStrategicProposal(
       ? (parsed.termination_status as StrategicTerminationStatus)
       : null;
 
+  const text = (value: unknown, max: number) => safeText(clampStr(value, max), ctx.goal);
+  const list = (value: unknown, items: number) => clampArr(value, items).map((item) => safeText(item, ctx.goal));
   return {
     ok: true,
     decision: {
@@ -244,18 +252,18 @@ export function parseAndValidateStrategicProposal(
       investigation_id: ctx.investigationId,
       case_id: ctx.caseId,
       decision_type: decisionType,
-      investigation_goal: clampStr(parsed.investigation_goal || ctx.goal, 200),
+      investigation_goal: parsed.investigation_goal ? text(parsed.investigation_goal, 200) : clampStr(ctx.goal, 200),
       selected_tools: selectedTools,
       selected_specialists: selectedSpecialists,
       retrieved_evidence_refs: [...ctx.retrievedEvidenceRefs],
       used_evidence_refs: usedEvidenceRefs,
-      proposed_hypotheses: clampArr(parsed.proposed_hypotheses, 5),
-      uncertainty_indicators: clampArr(parsed.uncertainty_indicators, 5),
-      missing_evidence: clampArr(parsed.missing_evidence, 6),
-      conflicting_evidence: clampArr(parsed.conflicting_evidence, 5),
-      proposed_next_action: parsed.proposed_next_action ? clampStr(parsed.proposed_next_action, 200) : null,
-      clarification_request: parsed.clarification_request ? clampStr(parsed.clarification_request, 240) : null,
-      decision_summary: clampStr(parsed.decision_summary || `Strategic decision: ${decisionType}`, 300),
+      proposed_hypotheses: list(parsed.proposed_hypotheses, 5),
+      uncertainty_indicators: list(parsed.uncertainty_indicators, 5),
+      missing_evidence: list(parsed.missing_evidence, 6),
+      conflicting_evidence: list(parsed.conflicting_evidence, 5),
+      proposed_next_action: parsed.proposed_next_action ? text(parsed.proposed_next_action, 200) : null,
+      clarification_request: parsed.clarification_request ? text(parsed.clarification_request, 240) : null,
+      decision_summary: parsed.decision_summary ? text(parsed.decision_summary, 300) : `Strategic decision: ${decisionType}`,
       rejected_proposals: rejected,
       selected_model: ctx.selectedModel,
       routing_reason_codes: [...ctx.routingReasonCodes],

@@ -8,6 +8,14 @@ function configuredLimit(name: string, fallback: number): number {
   if (!Number.isSafeInteger(value) || value < 1 || value > 100000) throw new Error(`${name} wajib berupa bilangan bulat antara 1 dan 100000.`);
   return value;
 }
+/** Peringatan bahaya disusun setelah penjaga ini, jadi database yang menggantung tidak boleh menahannya terlalu lama. */
+const SAFETY_WAIT_MS = 8000;
+const SAFETY_PATHS = /^\/api\/(?:chat|danger-reports)\/?$/;
+function inTime<T>(work: Promise<T>, limited: boolean): Promise<T> {
+  if (!limited) return work;
+  let timer: NodeJS.Timeout;
+  return Promise.race([work, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('rate limit store timeout')), SAFETY_WAIT_MS); })]).finally(() => clearTimeout(timer));
+}
 @Injectable()
 export class RateLimitGuard implements CanActivate {
   private readonly globalMax = configuredLimit('RATE_LIMIT_MAX', 600);
@@ -27,7 +35,7 @@ export class RateLimitGuard implements CanActivate {
     const limits = [{ scope: 'global', max: this.globalMax, window: 60000 }, ...(policy ? [{ scope: policy, ...this.policies[policy] }] : [])];
     for (const limit of limits) {
       let result: { hits: number; reset_at: number };
-      try { result = await this.store.consume(this.store.key(limit.scope, ip), limit.window, limit.max); }
+      try { result = await inTime(this.store.consume(this.store.key(limit.scope, ip), limit.window, limit.max), SAFETY_PATHS.test(req.path)); }
       catch { res.setHeader('Retry-After', '5'); throw new ServiceUnavailableException('Proteksi permintaan sementara tidak tersedia. Coba lagi nanti.'); }
       const seconds = Math.max(1, Math.ceil((result.reset_at - Date.now()) / 1000));
       res.setHeader('RateLimit-Limit', String(limit.max)); res.setHeader('RateLimit-Remaining', String(Math.max(0, limit.max - result.hits))); res.setHeader('RateLimit-Reset', String(seconds));

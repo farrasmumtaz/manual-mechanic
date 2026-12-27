@@ -6,5 +6,5 @@ export default function ConnectionStatus() {
   const online = useConnectivity();
   useEffect(() => { onlineManager.setOnline(online); }, [online]);
   if (online) return null;
-  return <div className="connection-banner" role="status">Koneksi internet terputus. Data terakhir tetap ditampilkan. Tindakan baru tidak akan dikirim otomatis; data diperiksa ulang saat tersambung.</div>;
+  return <div className="connection-banner" role="status">Koneksi internet terputus. Data terakhir tetap ditampilkan. Tindakan baru tidak akan dikirim otomatis; data diperiksa ulang saat tersambung. <b>Bila ada bahaya, hentikan mesin bila aman, jauhkan orang, dan hubungi supervisor langsung.</b></div>;
 }

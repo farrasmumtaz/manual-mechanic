@@ -93,7 +93,7 @@ describe('Regression tests for audited backend bugs', () => {
 
   it('routes multi-digit pump IDs (Pump-10) accurately in chatPolicy and excludes cancelled orders', async () => {
     const db = { q: jest.fn().mockResolvedValue([]) };
-    const tools = { getPump: jest.fn().mockImplementation(async (id: string) => id === 'Pump-10' ? { id } : null) };
+    const tools = { activeDanger: async () => false, getPump: jest.fn().mockImplementation(async (id: string) => id === 'Pump-10' ? { id } : null) };
     const agent = new AgentService(db as never, tools as never, {} as never, { enabled: false } as never, {} as never, { map: {} } as never);
     const diagnose = jest.spyOn(agent, 'diagnose').mockResolvedValue({ id: 'C-10', summary: 'Analisis Pump-10' });
     const res = await agent.chat('Pump-10 oli panas');

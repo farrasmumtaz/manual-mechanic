@@ -9,6 +9,8 @@ function makeInMemoryHarness(initialCases: Record<string, any> = {}) {
   const toolLog: Array<{ name: string; args: any }> = [];
 
   const mockTools = {
+    activeDanger: async () => false,
+    dangerUnits: async () => [],
     getPump: jest.fn(async (id: string) => (id.startsWith('Pump-') ? { id } : null)),
     check_sensor_validity: jest.fn(async ({ pump_id }: { pump_id: string }) => ({ valid: pump_id !== 'Pump-09', suspect_sensors: pump_id === 'Pump-09' ? ['PS1'] : [] })),
     maintenancePlan: jest.fn(async (pumpId: string) => ({

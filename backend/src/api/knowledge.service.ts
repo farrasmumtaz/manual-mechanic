@@ -1,6 +1,7 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '../rag/rag.service';
 import { ScientificMetadata } from '../rag/scientific-pilot';
+import { holdNotice, unsafeReasons } from '../agent/output-gate';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
@@ -95,8 +96,11 @@ export class KnowledgeService {
       `Bukti:\n${evidenceBlock}`,
     ].join('\n\n');
 
-    if (options?.llmClient) {
-      const llmText = (await options.llmClient(prompt)).trim();
+    // Teks AI yang tidak lolos pemeriksaan diganti kutipan apa adanya di bawah.
+    let withheld = false;
+    const passes = (text: string) => { const safe = !unsafeReasons(text, { evidence: evidenceBlock, manual: evidenceBlock, question: cleanQuery }).length; withheld ||= !safe; return safe; };
+    const llmText = options?.llmClient ? (await options.llmClient(prompt)).trim() : '';
+    if (llmText && passes(llmText)) {
       return {
         context: 'knowledge_exploration',
         read_only: true,
@@ -110,7 +114,7 @@ export class KnowledgeService {
       };
     }
 
-    if (this.gateway.enabled) {
+    if (!options?.llmClient && this.gateway.enabled) {
       try {
         const res = await this.gateway.generate({
           messages: [{ role: 'user', text: prompt }],
@@ -120,7 +124,7 @@ export class KnowledgeService {
           retries: 0,
         });
         const text = res.text.trim();
-        if (text) {
+        if (text && passes(text)) {
           return {
             context: 'knowledge_exploration',
             read_only: true,
@@ -138,10 +142,10 @@ export class KnowledgeService {
       }
     }
 
-    const extractive = hits
+    const extractive = [withheld ? holdNotice(cleanQuery) : '', ...hits
       .slice(0, 3)
       .map((h, i) => `[E${i + 1}] ${h.text} (Sumber: ${h.citation})`)
-      .join('\n\n');
+      ].filter(Boolean).join('\n\n');
 
     return {
       context: 'knowledge_exploration',

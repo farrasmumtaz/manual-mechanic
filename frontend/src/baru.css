@@ -402,3 +402,15 @@
   .profile-page :is(.btn, .input, .sel) { min-height: 44px; }
   .theme-choice label { flex: 1; width: auto; min-width: 120px; }
 }
+
+/* Laporkan bahaya: selalu terlihat di bilah atas, juga di ponsel. */
+.danger-report-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.danger-report-btn .label-short { display: none; }
+.sheet .notice { margin-bottom: 14px; }
+.sheet .notice p { margin: 6px 0 0; }
+@media (max-width: 1200px) { .danger-report-btn .label-long { display: none; } .danger-report-btn .label-short { display: inline; } }
+@media (max-width: 900px) { .danger-report-btn { min-height: 44px; padding: 0 12px; gap: 5px; } }
+/* Small phones: the decorative logo, then the button's icon, give way so the bar stays one row. */
+@media (max-width: 385px) { .topbar-logo { display: none; } }
+@media (max-width: 345px) { .danger-report-btn { padding: 0 8px; } .danger-report-btn svg { display: none; } }
+.sheet .form-stack :is(.sel, .input) { width: 100%; min-width: 0; }

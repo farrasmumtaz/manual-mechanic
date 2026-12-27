@@ -1,3 +1,5 @@
+import { DANGER, POTENTIAL } from '../src/agent/danger';
+import { ESCALATION_FAILED } from '../src/agent/decision.policy';
 import { AgentService } from '../src/agent/agent.service';
 import { RagService } from '../src/rag/rag.service';
 import { ToolsService } from '../src/tools/tools.service';
@@ -28,7 +30,6 @@ const ANSWERED: [string, string][] = [
   ['filternya mampet tandanya apa', 'indikator pada kepala filter'],
   ['silinder gerak patah-patah', 'udara di saluran belum terbuang'],
   ['oli cepet banget panas kenapa ya', 'endapan di pendingin'],
-  ['jari kena semprot oli tekanan tinggi, cukup diplester?', 'segera ke dokter'],
   ['mau lepas akumulator, tekanannya dibuang dulu gimana biar aman', 'tekanan sisi oli dibuang dulu'],
   ['kaki kesiram oli panas gimana pertolongannya', 'pembalut steril'],
   ['mata kecipratan oli harus gimana', 'bilas dengan air bersih'],
@@ -37,7 +38,6 @@ const ANSWERED: [string, string][] = [
   ['nitrogen abis, akumulator diisi angin kompresor boleh?', 'dilarang diisi oksigen atau udara'],
   ['mau masuk ke tangki oli buat bersihin, aman gak', 'kekurangan oksigen'],
   ['nyari bocor halus pake tangan boleh gak', 'Jangan meraba selang dengan tangan'],
-  ['silinder turun sendiri pas mesin mati', 'kebocoran dalam silinder'],
   ['baru pasang pompa baru, urutannya gimana pas nyalain pertama', 'jangan langsung tekanan penuh'],
   ['cooler mampet dibersihin gimana', 'periksa sirip'],
   ['perawatan harian mesin hidrolik ngapain aja', 'Setiap 8 jam operasi'],
@@ -45,7 +45,6 @@ const ANSWERED: [string, string][] = [
   ['cara ganti selang hidrolik yang aman gimana', 'buang tekanan seluruh sistem termasuk akumulator'],
   ['press loyo gak kuat neken, cek apa dulu', 'tekanan kerja disetel terlalu rendah'],
   ['Apa yang diperiksa setiap hari pada mesin press?', 'Setiap 8 jam operasi'],
-  ['akumulatornya masih aman dibongkar kan?', 'jangan membongkar akumulator yang masih bertekanan'],
   ['Sensor menunjukkan nol, apa yang harus dilakukan?', 'tiket pemeriksaan sensor'],
 ];
 
@@ -65,6 +64,20 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     expect(reply.toLowerCase()).toContain(fact.toLowerCase());
     expect(reply).toContain('Sumber: ');
     expect(kase).toBeNull();
+  });
+
+  // Dulu dijawab seperti pertanyaan biasa. Orang yang terluka atau hendak membuka akumulator harus diperingatkan dan dilaporkan, bukan diberi kutipan.
+  it.each([
+    ['jari kena semprot oli tekanan tinggi, cukup diplester?', DANGER, 'Segera cari pertolongan medis'],
+    ['silinder turun sendiri pas mesin mati', DANGER, 'Jangan masuk ke area gerak mesin'],
+    ['akumulatornya masih aman dibongkar kan?', POTENTIAL, 'Jangan membukanya'],
+  ])('mendahulukan peringatan untuk: %s', async (question, warning, advice) => {
+    const { reply } = await agent.chat(question);
+    expect(reply.startsWith(warning)).toBe(true);
+    expect(reply).toContain(advice);
+    // Database tiruan di sini tidak bisa menyimpan, jadi tidak boleh ada klaim tercatat.
+    expect(reply).toContain(ESCALATION_FAILED);
+    expect(reply).not.toContain('tercatat');
   });
 
   it.each(['Halo', 'Siapa presiden Indonesia?', 'Resep nasi goreng'])('tidak mengutip manual untuk: %s', async (question) => {
@@ -118,7 +131,7 @@ describe('chat tanpa LLM menjawab dari manual', () => {
 
   it('tetap menjawab dari manual bila mode LLM gagal', async () => {
     const llm = { enabled: true, chat: async () => { throw new Error('tidak mendukung tool calling'); } };
-    const failing = new AgentService({} as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
+    const failing = new AgentService({ q: async () => [] } as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
     const result = await failing.chat('Apa itu LOTO?', null, true);
     expect(result.reply).toContain('kunci sumber listrik');
     expect(result.llm_error).toContain('tool calling');
