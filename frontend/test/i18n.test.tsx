@@ -57,6 +57,18 @@ describe('translate', () => {
     if (problem) expect(translate('1 masalah perlu keputusan Anda.')).toBe(problem);
   });
 
+  it.each([
+    ['en', '1 thing waiting for you.', '1 order waiting for you.'],
+    ['es', '1 asunto pendiente de usted.', '1 pedido pendiente de usted.'],
+    ['fr', '1 élément en attente de votre part.', '1 commande en attente de votre part.'],
+    ['de', '1 Punkt wartet auf Sie.', '1 Bestellung wartet auf Sie.'],
+    ['it', '1 voce in attesa di Lei.', '1 ordine in attesa di Lei.'],
+  ] as const)('counts one waiting task in %s', async (code, thing, order) => {
+    await setLanguage(code);
+    expect(translate('1 hal menunggu Anda.')).toBe(thing);
+    expect(translate('1 pesanan menunggu Anda.')).toBe(order);
+  });
+
   it('keeps the capital of German nouns', async () => {
     await setLanguage('de');
     expect(translate('Pembelian seal kit katup')).toBe('Einkauf Ventildichtsatz');

@@ -18,22 +18,22 @@ const ONE: Partial<Record<Language, Record<string, string>>> = {
   },
   es: {
     segundos: 'segundo', minutos: 'minuto', horas: 'hora', días: 'día', secciones: 'sección', supervisores: 'supervisor', compras: 'compra', decisiones: 'decisión', pedidos: 'pedido',
-    trabajos: 'trabajo', 'trabajos pendientes': 'trabajo pendiente', técnicos: 'técnico', 'técnicos aún no tienen': 'técnico aún no tiene',
+    trabajos: 'trabajo', 'trabajos pendientes': 'trabajo pendiente', 'asuntos pendientes': 'asunto pendiente', 'pedidos pendientes': 'pedido pendiente', técnicos: 'técnico', 'técnicos aún no tienen': 'técnico aún no tiene',
     problemas: 'problema', 'problemas necesitan': 'problema necesita', 'problemas detectados': 'problema detectado',
     máquinas: 'máquina', 'máquinas revisadas': 'máquina revisada', 'máquinas siguen críticas': 'máquina sigue crítica',
   },
   fr: {
-    secondes: 'seconde', minutes: 'minute', heures: 'heure', jours: 'jour', sections: 'section', superviseurs: 'superviseur', achats: 'achat', travaux: 'travail', décisions: 'décision', commandes: 'commande',
+    secondes: 'seconde', minutes: 'minute', heures: 'heure', jours: 'jour', sections: 'section', superviseurs: 'superviseur', achats: 'achat', travaux: 'travail', décisions: 'décision', commandes: 'commande', éléments: 'élément',
     techniciens: 'technicien', "techniciens n'ont": "technicien n'a", problèmes: 'problème', 'problèmes attendent': 'problème attend', 'problèmes détectés': 'problème détecté',
     machines: 'machine', 'machines contrôlées': 'machine contrôlée', 'machines sont encore critiques': 'machine est encore critique',
   },
   de: {
-    Sekunden: 'Sekunde', Minuten: 'Minute', Stunden: 'Stunde', Tage: 'Tag', Tagen: 'Tag', Abschnitte: 'Abschnitt', 'laufende Einkäufe': 'laufender Einkauf', Entscheidungen: 'Entscheidung', Bestellungen: 'Bestellung',
+    Sekunden: 'Sekunde', Minuten: 'Minute', Stunden: 'Stunde', Tage: 'Tag', Tagen: 'Tag', Abschnitte: 'Abschnitt', 'laufende Einkäufe': 'laufender Einkauf', Entscheidungen: 'Entscheidung', Bestellungen: 'Bestellung', 'Bestellungen warten': 'Bestellung wartet', 'Punkte warten': 'Punkt wartet',
     Arbeiten: 'Arbeit', 'Arbeiten warten': 'Arbeit wartet', 'Techniker haben': 'Techniker hat', Probleme: 'Problem', 'Probleme brauchen': 'Problem braucht',
     Maschinen: 'Maschine', 'Maschinen sind': 'Maschine ist',
   },
   it: {
-    secondi: 'secondo', minuti: 'minuto', ore: 'ora', giorni: 'giorno', sezioni: 'sezione', supervisori: 'supervisore', acquisti: 'acquisto', lavori: 'lavoro', decisioni: 'decisione', ordini: 'ordine',
+    secondi: 'secondo', minuti: 'minuto', ore: 'ora', giorni: 'giorno', sezioni: 'sezione', supervisori: 'supervisore', acquisti: 'acquisto', lavori: 'lavoro', decisioni: 'decisione', ordini: 'ordine', voci: 'voce',
     tecnici: 'tecnico', 'tecnici non hanno': 'tecnico non ha', problemi: 'problema', 'problemi richiedono': 'problema richiede', 'problemi rilevati': 'problema rilevato',
     macchine: 'macchina', 'macchine controllate': 'macchina controllata', 'macchine sono ancora critiche': 'macchina è ancora critica',
   },

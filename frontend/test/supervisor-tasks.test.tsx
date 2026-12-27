@@ -3,6 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import MyTasks from '../src/components/MyTasks';
 import TechnicianTasks from '../src/components/TechnicianTasks';
 import { useTasks, type UiRole } from '../src/tasks';
+import { setLanguage } from '../src/i18n/language';
 import { api } from '../src/api';
 import { queryClient } from '../src/queryClient';
 import type { Case, Pump, PurchaseOrder, TechnicalVerification, WorkOrder } from '../src/types';
@@ -159,4 +160,16 @@ it('shows a job handed back to the supervisor as waiting, with a note inside the
   expect(await screen.findByText('Menunggu supervisor')).toBeTruthy();
   view.rerender(<Tech workId="WO-1" />);
   expect((await screen.findByText('Menunggu supervisor.')).closest('[role=status]')?.textContent).toContain('Laporan Anda sudah masuk');
+});
+it('translates the number of tasks, for one task and for more', async () => {
+  await act(() => setLanguage('en'));
+  try {
+    pages([current], []);
+    const { unmount } = render(<Page role="supervisor" />);
+    await waitFor(() => expect(screen.getAllByRole('status')[0].textContent).toBe('1 thing waiting for you.'));
+    unmount(); queryClient.clear();
+    pages([current], [order]);
+    render(<Page role="supervisor" />);
+    await waitFor(() => expect(screen.getAllByRole('status')[0].textContent).toBe('2 things waiting for you. Start from the top.'));
+  } finally { await act(() => setLanguage('id')); }
 });

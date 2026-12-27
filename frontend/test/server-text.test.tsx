@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { extractServer } from '../scripts/i18n/extract-server.mjs';
@@ -58,11 +59,26 @@ describe('server sentences', () => {
   });
 });
 
+describe('machine locations', () => {
+  const places = ['db.service.ts', 'additional-demo-pumps.ts'].flatMap((file) => [...readFileSync(`../backend/src/db/${file}`, 'utf8').matchAll(/'((?:Produksi|Fabrikasi|Gudang), [^']+)'/g)].map((found) => found[1]));
+
+  it.each(['en', 'zh', 'ja', 'es', 'fr', 'de', 'it'] as const)('are translated in %s', async (code) => {
+    expect(places).toHaveLength(6);
+    await act(() => setLanguage(code));
+    for (const place of places) expect(translate(place)).not.toMatch(/Produksi|Fabrikasi|Gudang/);
+  });
+});
+
 describe('server sentences with real values', () => {
   const english = async (text: string) => { await act(() => setLanguage('en')); return translate(text); };
 
   it.each([
     ['Memanggil get_sensor_data', 'Called get_sensor_data'],
+    ['Fabrikasi, Area B', 'Fabrication, Area B'],
+    ['Produksi, Line 1', 'Production, Line 1'],
+    ['Belum ada teknisi dengan keahlian mekanik.', 'There is no technician with this skill yet: mechanical.'],
+    ['PT Mega Seal Industri memiliki biaya langsung terendah (Rp3.070.000) dengan estimasi pengiriman 6 hari.', 'PT Mega Seal Industri has the lowest direct cost (Rp3.070.000), with an estimated delivery of 6 days.'],
+    ['Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.', "Check the part's identity and the manual that applies together with a technician before the repair."],
     ['Katup proporsional lambat/aus 62%, Normal 30%, Kebocoran internal pompa 8%', 'Slow/worn proportional valve 62%, Normal 30%, Internal pump leak 8%'],
     ['Manual Rexroth, RE 30131, rev. 2, halaman PDF 14 (skor 0.81)', 'Manual Rexroth, RE 30131, rev. 2, PDF page 14 (score 0.81)'],
     ['Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), bagian 1.2, referensi umum (skor 0.331); Perawatan Katup Proporsional, bagian 4.1, referensi umum (skor 0.194)', 'Panduan Troubleshooting Unit Tenaga Hidrolik (Pompa Hidrolik), section 1.2, general reference (score 0.331); Perawatan Katup Proporsional, section 4.1, general reference (score 0.194)'],
