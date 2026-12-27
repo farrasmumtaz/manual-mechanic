@@ -1,7 +1,7 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '../rag/rag.service';
 import { ScientificMetadata } from '../rag/scientific-pilot';
-import { unsafeReasons } from '../agent/output-gate';
+import { holdNotice, unsafeReasons } from '../agent/output-gate';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
@@ -97,7 +97,8 @@ export class KnowledgeService {
     ].join('\n\n');
 
     // Teks AI yang tidak lolos pemeriksaan diganti kutipan apa adanya di bawah.
-    const passes = (text: string) => !unsafeReasons(text, { evidence: evidenceBlock, question: cleanQuery }).length;
+    let withheld = false;
+    const passes = (text: string) => { const safe = !unsafeReasons(text, { evidence: evidenceBlock, manual: evidenceBlock, question: cleanQuery }).length; withheld ||= !safe; return safe; };
     const llmText = options?.llmClient ? (await options.llmClient(prompt)).trim() : '';
     if (llmText && passes(llmText)) {
       return {
@@ -141,10 +142,10 @@ export class KnowledgeService {
       }
     }
 
-    const extractive = hits
+    const extractive = [withheld ? holdNotice(cleanQuery) : '', ...hits
       .slice(0, 3)
       .map((h, i) => `[E${i + 1}] ${h.text} (Sumber: ${h.citation})`)
-      .join('\n\n');
+      ].filter(Boolean).join('\n\n');
 
     return {
       context: 'knowledge_exploration',

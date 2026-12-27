@@ -1,3 +1,4 @@
+import { relationsIn } from './hazard-relations';
 import { UNIT_MENTION } from '../domain';
 
 /**
@@ -30,7 +31,7 @@ const SAME = new Map<string, string>(Object.entries({
   bocor: 'kebocoran leak leaks leaking leaked', rembes: 'merembes ngerembes seeping', netes: 'menetes tetes tetesan dripping drips drip', basah: 'kebasahan wet soaked', mengalir: 'ngalir flowing', tumpah: 'luber meluber ngocor spill spilled spilling', genang: 'tergenang menggenang genangan puddle',
   oli: 'oil fluida fluid minyak', air: 'water', selang: 'slang hose hoses', pipa: 'pipe pipes piping', fitting: 'nipel nepel fittings coupling_hidrolik', sambungan: 'konektor connection joint', baut: 'mur bolt bolts nut screw',
   tekanan: 'pressure preseure tekenan', bertekanan: 'pressurized pressurised', akumulator: 'accumulator aku_hidrolik', katup: 'valve valves klep',
-  berputar: 'muter mutar berputer spinning rotating rotates turning', bergerak: 'moving moves move', jalan: 'beroperasi operasi running runs', hidup: 'nyala menyala menyalanya energized powered', kipas: 'fan', kopling: 'coupling', poros: 'shaft as_motor', sabuk: 'belt vbelt',
+  berputar: 'muter mutar berputer spinning rotating rotates turning', bergerak: 'moving moves move moved', jalan: 'beroperasi operasi running runs', hidup: 'nyala menyala menyalanya energized powered', kipas: 'fan', kopling: 'coupling', poros: 'shaft as_motor', sabuk: 'belt vbelt',
   tangan: 'hand hands lengan arm', jari: 'finger fingers telunjuk', kulit: 'skin', kaki: 'leg foot', badan: 'tubuh body', mata: 'eye eyes', wajah: 'muka face',
   panel: 'cabinet panelnya', listrik: 'electrical electric electricity elektrik', kabel: 'wire wires wiring cable', terminal: 'terminals', kontaktor: 'contactor',
   terjepit: 'kejepit kegencet tergencet kejepitan pinned crushed trapped caught', terlilit: 'kelilit nyangkut_baju tersangkut_baju entangled', tertimpa: 'ketimpa ketiban', kesetrum: 'tersetrum nyetrum kesetrumnya setrum electrocuted shocked',
@@ -46,7 +47,7 @@ const SAME = new Map<string, string>(Object.entries({
   tutup: 'menutup tutupin nutup sumpal sumpel nyumpel menyumpal plug', ambil: 'mengambil ngambil diambil', lumasi: 'gemuk gemukin grease melumasi dilumasi ngelumasi lubricate greasing', kain: 'majun lap_kain rag cloth',
   bawah: 'kolong under underneath beneath', beban: 'load', ram: 'slide', cetakan: 'die dies mold mould moulding matras', mesin: 'machine', pompa: 'pump', panas: 'hot kepanasan overheat overheating kelewat_panas',
   desis: 'mendesis berdesis hissing hiss ngeses', deras: 'banyak_sekali kenceng kencang parah hebat heavily', dekat: 'near deket nearby', kena: 'terkena mengenai ngenain hits hit', tembus: 'menembus nembus tertembus ketembus menusuk nusuk injected penetrated penetrate',
-  apa: 'what apakah', bahaya: 'danger dangers hazard hazards', penyebab: 'sebab cause causes', cara: 'steps', jelaskan: 'explain terangkan', prosedur: 'procedure sop',
+  apa: 'what apakah', bahaya: 'danger dangers hazard hazards', penyebab: 'sebab cause causes', cara: 'steps', jelaskan: 'explain terangkan jelasin terangin', prosedur: 'procedure sop',
   pecah: 'burst bursting bursts ruptured', putus: 'terputus snapped broken_off', robek: 'sobek torn', retak: 'cracked crack cracks', gembung: 'menggelembung melembung mengembung kembung melendung mlendung blendung menggembung bulging bulge benjol benjolan', terlepas: 'kelepas lepas_sendiri copot_sendiri came_off',
 }).flatMap(([to, from]) => [[to, to] as [string, string], ...words(from).map((word) => [word, to] as [string, string])]));
 const DROP = new Set('the a an is are was were be been there it its of has have had am pun deh dong sih kok nih tuh ya yah kak pak bu mas bang bro min lho loh please'.split(' '));
@@ -247,7 +248,8 @@ export function assessDanger(message: string, history: string[] = []): DangerAss
     if (!STILL.test(own) && FAR_PAST.test(own)) return add(kind, 'edukatif', `${reason}; kejadian lama`);
     if (FIXED.test(all) && (NEAR_PAST.test(all) || GONE.test(all))) return add(kind, 'ambigu', `${reason}; disebut sudah ditangani`);
     if (!sure && !/\bmasih\b/.test(own) && (GONE.test(own) || (NEAR_PAST.test(own) && !STILL.test(own) && !LASTING.test(own) && kind !== 'pengaman' && kind !== 'selang'))) return add(kind, 'potensi', `${reason}; kejadian yang baru lewat`);
-    if (/\bmungkin\b/.test(own) || (kind === 'api_asap' && FAINT.test(own))) return add(kind, 'potensi', `${reason}; belum pasti`);
+    // "Halus seperti kabut" menggambarkan bentuk, bukan keraguan.
+    if (/\bmungkin\b(?! (?:kabut|hujan|air|embun|asap rokok|petasan|bom)\b)/.test(own) || (kind === 'api_asap' && FAINT.test(own))) return add(kind, 'potensi', `${reason}; belum pasti`);
     add(kind, base, reason);
   };
 
@@ -270,6 +272,9 @@ export function assessDanger(message: string, history: string[] = []): DangerAss
   // Dua anak kalimat yang baru berarti bila dibaca bersama: bergerak tanpa perintah, atau tetap bergerak setelah dihentikan.
   if (UNCOMMANDED.test(text) || NOT_STOPPING.test(text)) place('gerak_liar', { raw: text, parts: [], asks: false }, 'aktif', true, 'bergerak tanpa perintah atau tidak mau berhenti');
 
+  // Hubungan antaranak kalimat yang tidak terjangkau pola berjarak di atas.
+  for (const { kind, level: base, reason, at, sure } of relationsIn(text)) if (!found.some((item) => item.kind === kind && item.level === 'aktif')) place(kind, { raw: text, parts: [], asks: message.includes('?') }, base, !!sure, reason, at);
+
   // Bahaya dari pekerjaan: sumbernya boleh disebut pada pesan sebelumnya, tetapi pekerjaannya harus ada di pesan ini.
   const earlier = history.map((item) => canonical(item)).join(' . ');
   const lastOf = (on: RegExp, off: RegExp) => { const last = (re: RegExp, s: string) => Math.max(-1, ...[...s.matchAll(new RegExp(re.source, 'g'))].map((m) => m.index)); return off.test(text) ? false : on.test(gauge) ? true : earlier ? last(on, earlier) > last(off, earlier) : false; };
@@ -283,7 +288,7 @@ export function assessDanger(message: string, history: string[] = []): DangerAss
   if (intent || teaching) {
     const pressure = lastOf(PRESSURE, NO_PRESSURE), running = lastOf(RUNNING, STOPPED);
     if (pressure && ((work && (HYDRAULIC.test(text) || HYDRAULIC.test(earlier))) || (touch && /\b(?:selang|fitting|sambungan|pipa|bocor|baut|akumulator|lubang|katup)\b/.test(text)))) risky('tekanan', 'aktif', 'bekerja pada bagian yang masih bertekanan');
-    if (OPEN_ACCUMULATOR.test(text) && !NO_PRESSURE.test(text)) risky('akumulator', PRESSURE.test(gauge) || /\b(?:nitrogen|penuh|isi|las|bor|potong)\b/.test(text) ? 'aktif' : 'potensi', 'membuka akumulator tanpa memastikan energinya habis');
+    if (OPEN_ACCUMULATOR.test(text) && !NO_PRESSURE.test(text)) risky('akumulator', PRESSURE.test(gauge) || /\b(?:nitrogen|gas|penuh|isi|las|bor|potong)\b/.test(text) ? 'aktif' : 'potensi', 'membuka akumulator tanpa memastikan energinya habis');
     if (running && (touch || (work && (/\b(?:sambil|tanpa (?:di ?)?(?:matikan|berhenti|stop)|masih|saat|sedang|ketika|waktu)\b/.test(text) || /\b(?:baut|kopling|kipas|sabuk|poros|pelindung)\b/.test(text)))) && !/\b(?:terasa|kerasa)\b/.test(text)) risky('berputar', 'aktif', 'menyentuh atau bekerja saat mesin berputar');
     if (running && near('sabuk|kipas|kopling|poros', 'tekan|dorong|tahan|ganjal|semprot', 5).test(text)) risky('berputar', 'aktif', 'menyentuh atau bekerja saat mesin berputar');
     // "Boleh nggak cari bocor pakai tangan" tanpa mesin atau pelaku dijawab larangan dari manual, bukan dilaporkan.
@@ -305,7 +310,7 @@ export const urgentSign = (text: string) => assessDanger(text).level === 'aktif'
 
 // ------------------------------------------------------------ bahasa yang dinilai
 const FUNCTION_WORDS = new Set(`yang dan di ke dari untuk pada dengan ini itu ada tidak sudah saya apa kenapa bagaimana berapa mesin oli pompa unit cek status stok bila jika kalau atau karena akan bisa harus sebelum setelah agar juga lebih masih belum jangan dalam oleh sebagai adalah tersebut supaya boleh aman periksa sensor tekanan manual teknisi supervisor
-  the a an is are was and or of to in on for with this that it not no please what why how when if can should i my we you machine pump oil pressure check stop smoke from at be do does has have must before after`.split(/\s+/));
+  the a an is are was and or of to in on for with this that it not no please satu dua tiga hari minggu bulan tahun jam menit minimal maksimal simpan catatan catat jadwal dilakukan setiap yaitu seperti dapat akan what why how when if can should i my we you machine pump oil pressure check stop smoke from at be do does has have must before after`.split(/\s+/));
 /** Kata tugas Spanyol, Prancis, Jerman, dan Italia yang bukan kata Indonesia atau Inggris. */
 const OTHER_WORDS = new Set(`el los las una es está esta del que por para con ya puede hay muy pero sin como le les des est et dans pour avec sur pas vous elle peut une du au
   der das ist und nicht mit auf ein eine kann werden wird jetzt sie wir aus dem den lo gli che non sono può della dal ora più`.split(/\s+/));
