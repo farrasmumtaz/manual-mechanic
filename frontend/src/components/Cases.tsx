@@ -95,6 +95,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     return (await api.team(signal)).technicians.map((t) => ({ ...t, canSignIn: t.user?.active === true }));
   }, enabled: isSup && !demo && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
   const [text, setText] = useState('');
+  const [reply, setReply] = useState('');
   const [note, setNote] = useState('');
   const [chosen, setChosen] = useState('');
   const [busy, setBusy] = useState(false);
@@ -109,7 +110,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [reportError, setReportError] = useState('');
   const rejectRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { setReportData(null); setReportOpen(false); setReportError(''); }, [id]);
+  useEffect(() => { setReportData(null); setReportOpen(false); setReportError(''); setReply(''); }, [id]);
   useEffect(() => { if (rejecting) rejectRef.current?.focus(); }, [rejecting]);
   useEffect(() => { if (assigned) doneRef.current?.focus(); }, [assigned]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
@@ -153,7 +154,23 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     setBusy(true); setSaving(true); setActionError('');
     try { await fn(() => setSaving(false)); } catch (e: unknown) { setActionError(errorMessage(e)); } finally { setBusy(false); setSaving(false); }
   };
-  const answer = () => run(async (saved) => { await api.answer(c.id, text); saved(); setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.'); });
+  const answer = () => run(async (saved) => {
+    setReply('');
+    if (c.mode === 'llm') {
+      // The server takes answers to a case the AI opened only through chat, where naming another machine would open a case there.
+      const other = [...text.matchAll(/\b(?:pump|pompa|unit)[\s-]*0*(\d+)\b/gi)].some((m) => `Pump-${m[1].padStart(2, '0')}` !== c.pump_id);
+      if (other) throw new Error('Jawaban ini menyebut mesin lain. Tulis hanya tentang mesin di masalah ini.');
+      const result = await api.chat(text.trim(), c.id, true, [{ from: 'agent', text: (c.question ?? '').slice(0, 1500) }]);
+      saved();
+      // A question back, or a danger report, gets a reply but leaves this case waiting for its answer.
+      if (result.case?.id !== c.id || (result.case.status === 'menunggu_klarifikasi' && result.case.question === c.question)) {
+        setReply(result.reply);
+        await refresh();
+        return;
+      }
+    } else { await api.answer(c.id, text); saved(); }
+    setText(''); await refresh(); flash('Jawaban terkirim. Sistem menimbang ulang dugaannya.');
+  });
   const reject = () => run(async (saved) => { await api.reject(c.id, note); saved(); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
   const recheck = () => run(async (saved) => {
     const result = await api.approve(c.id);
@@ -216,7 +233,9 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   };
 
   const orderLine = (o: WorkOrder) => <li key={o.id}><b>{o.technician ?? 'Belum ada teknisi'}</b><span><span className="plate">{o.id}</span> {jobTitle(o)}. {WO_LABEL[o.status] ?? o.status}{o.scheduled_at ? `, ${when(o.scheduled_at)}` : ''}</span></li>;
-  const summary = c.summary && c.summary !== problemText(c) && <div className="markdown sub"><Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{translateReply(c.summary)}</Markdown></div>;
+  const formatted = (value: string) => <Markdown skipHtml components={{ a: ({ children, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}>{translateReply(value)}</Markdown>;
+  const problem = problemText(c);
+  const summary = c.summary && c.summary !== problem && <div className="markdown sub">{formatted(c.summary)}</div>;
   const section = plan?.citation_section && <p className="sub">Bagian yang dirujuk: <span translate="no">{plan.citation_section}</span></p>;
   const data = <details className="card card-b case-data"><summary>Lihat data sensor dan manual</summary>
     {c.fault && summary && <section><h3>Ringkasan dari sistem</h3>{summary}</section>}
@@ -272,9 +291,6 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     <button type="button" className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(true); }}>Saya rasa bukan ini masalahnya</button>
   </form>;
   else if (canDecide) action = <section><h2>Menunggu supervisor</h2><p>{authenticated ? 'Supervisor perlu memutuskan siapa yang memeriksa mesin ini.' : 'Ganti peran ke Supervisor untuk memutuskan.'} Anda tidak perlu melakukan apa pun sekarang.</p></section>;
-  else if (canClarify) action = <form className="form-stack" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void answer(); }}><h2>Sistem perlu bantuan Anda</h2><p>{c.question}</p>
-    <label className="field">Jawaban dari pengamatan di mesin<textarea className="textarea" rows={4} value={text} onChange={(e) => setText(e.target.value)} /></label>
-    {actionError && <p className="form-error" role="alert">{actionError}</p>}<button className="btn primary big" disabled={busy || !text.trim()}>{busy ? 'Mengirim…' : 'Kirim jawaban'}</button></form>;
   else {
     const [step, who] = nextStep(c);
     const open = assigning ? null : orders.filter((o) => !['selesai', 'dibatalkan'].includes(o.status));
@@ -287,6 +303,9 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {isSup && !demo && open?.filter((o) => !o.danger_hold).map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
         {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
   }
+
+  // The question belongs to what happened, so it is answered there and the side panel stays away.
+  const asking = canClarify && !assigned && c.mode !== 'demo_sandbox';
 
   return <div className="case-detail">
     <RequestState {...detail} retry={detail.refresh} showUpdated={false} />
@@ -307,16 +326,23 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         <Markdown skipHtml>{reportData.markdown}</Markdown>
       </section>
     )}
-    <div className="detail-grid">
+    <div className={asking ? 'detail-grid is-single' : 'detail-grid'}>
       <div className="detail-main">
         <section className="card card-b"><h2>Apa yang terjadi?</h2>
           {(danger || current?.danger_case) && <div className="notice bad" role="status"><p><b>Mesin ini belum dinyatakan aman.</b> {HOLD.danger}</p>{danger?.danger_inspection ? <><p>{`Hasil inspeksi ${danger.danger_inspection.work_order} sudah dicatat. Supervisor atau owner lain perlu meninjau dan menutup tiketnya.`}</p>
             <ul><li>Penyebab: {danger.danger_inspection.root_cause}</li><li>Tindakan: {danger.danger_inspection.action}</li><li>Pemeriksaan akhir: {danger.danger_inspection.post_check_result}</li></ul></> : null}</div>}
-          <p>{problemText(c)}</p>
+          {c.summary && problem === c.summary ? <div className="markdown">{formatted(problem)}</div> : <p>{problem}</p>}
           {!c.fault && summary}
           {c.pump_id && <p className="row wrap">Pembacaan sensor sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}
           {(danger || current?.danger_case) && <p className="sub">Pembacaan sensor yang normal bukan tanda mesin sudah aman.</p>}
-          {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}</section>
+          {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}
+          {reply && <div className="notice markdown" role="status">{formatted(reply)}</div>}
+          {asking && <form className="form-stack case-answer" aria-busy={busy} onSubmit={(e) => { e.preventDefault(); void answer(); }}>
+            {!problem.includes(c.question!) && <div className="markdown">{formatted(c.question!)}</div>}
+            <label className="field">Jawaban dari pengamatan di mesin<textarea className="textarea" rows={4} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)} /></label>
+            {actionError && <p className="form-error" role="alert">{actionError}</p>}
+            <button className="btn primary big" disabled={busy || !text.trim()}>{busy ? 'Mengirim…' : 'Kirim jawaban'}</button>
+          </form>}</section>
         {(evidence.length > 0 || plan || checked.length > 0) && <section className="card card-b"><h2>{part ? `Mengapa sistem menduga ${part}?` : 'Dasar dugaan sistem'}</h2>
           {evidence.length > 0 ? <p>Data sensor berbeda dari kondisi sehat: {short(evidence[0].detail || evidence[0].result || '')}</p> : plan && <p>Pola sensornya mirip dengan gangguan ini.</p>}{plan?.citation && <p className="sub">Sumber: {plan.citation}</p>}{section}
           <CaseExplanation key={c.id} caseId={c.id} assessments={checked} /></section>}
@@ -462,7 +488,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         )}
         {data}
       </div>
-      <aside className="card card-b detail-action" aria-label="Yang perlu dilakukan">{action}</aside>
+      {!asking && <aside className="card card-b detail-action" aria-label="Yang perlu dilakukan">{action}</aside>}
     </div>
   </div>;
 }
