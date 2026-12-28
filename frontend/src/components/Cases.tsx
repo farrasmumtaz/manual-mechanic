@@ -7,7 +7,7 @@ import { DangerNowField } from './DangerNowField';
 import { queryClient } from '../queryClient';
 import type { AssessmentChange, Case, CaseApproval, CaseAssessment, CaseReport, Overview, Role, WorkOrder } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
-import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
+import { CASE, CaseBadge, Empty, NotCurrent, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
 import CaseExplanation from './CaseExplanation';
@@ -15,7 +15,7 @@ import SimulationReference from './SimulationReference';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import EmailPreview from './EmailPreview';
-import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
+import { COMPONENT_KEYS, dataProblem, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
 import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
@@ -70,10 +70,10 @@ function conditionText({ status, fault, normal_basis }: CaseAssessment): string 
 }
 /** What was seen at diagnosis and what the last check saw, each with the time its sensor was read. */
 function Conditions({ assessments, highest }: { assessments: CaseAssessment[]; highest?: string | null }) {
-  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<MultipleFaults parts={item.multiple_faults} /><div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}</dd></div>;
+  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<MultipleFaults parts={item.multiple_faults} /><div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}{item === assessments[assessments.length - 1] && <NotCurrent reason={item.stale_reason} />}</dd></div>;
   return <dl className="plain-rows conditions" aria-label="Perbandingan kondisi">
     {row('Saat didiagnosis', assessments[0])}
-    {assessments.length > 1 && row('Sekarang, menurut pemeriksaan terakhir', assessments[assessments.length - 1])}
+    {assessments.length > 1 && row('Pemeriksaan terakhir', assessments[assessments.length - 1])}
     {highest && <div><dt>Risiko tertinggi yang pernah tercatat</dt><dd><RiskBadge risk={highest} /></dd></div>}
   </dl>;
 }
@@ -342,6 +342,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
           {c.summary && problem === c.summary ? <div className="markdown">{formatted(problem)}</div> : <p>{problem}</p>}
           {!c.fault && summary}
           {c.pump_id && <p className="row wrap">Pembacaan sensor sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}
+          {current && dataProblem(current.status) && <p className="sub">{`Kondisi belum bisa dinilai: ${dataProblem(current.status)}.`}</p>}
           {(danger || current?.danger_case) && <p className="sub">Pembacaan sensor yang normal bukan tanda mesin sudah aman.</p>}
           {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}
           {reply && <div className="notice markdown" role="status">{formatted(reply)}</div>}

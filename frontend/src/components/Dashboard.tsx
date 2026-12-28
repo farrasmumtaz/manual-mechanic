@@ -3,13 +3,13 @@ import { api, type DangerNow } from '../api';
 import { DangerNowSheet } from './DangerNowField';
 import type { AssetComponentSummary, Overview, Pump, ReadingsResp } from '../types';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
-import { FAULT, guess, guessText, when } from '../plain';
+import { FAULT, guess, guessText, notCurrent, when } from '../plain';
 import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
 import { CONFIRM_LABEL, PART_STATE } from './ComponentDetailPanel';
-import { Badge, Empty, FreshnessTag, StateBadge, WorkOrderBadge, freshnessOf } from './ui';
+import { Badge, Empty, FreshnessTag, NotCurrent, StateBadge, WorkOrderBadge, freshnessOf } from './ui';
 import { translate, translateList } from '../i18n/translate';
 
 const FAULTS: [string, string][] = [['pump', 'Kebocoran pompa'], ['valve', 'Katup lambat'], ['cooler', 'Pendingin'], ['accumulator', 'Akumulator']];
@@ -124,7 +124,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
       <div className="grid unit-detail">
         {data && <div className="card">
           <div className="card-h"><div><h3>Data sensor</h3><div className="sub">60 pembacaan terakhir. Garis putus-putus adalah nilai saat mesin sehat.</div></div><FreshnessTag freshness={freshnessOf(pump.status)} at={data.latest_ts} /></div>
-          <div className="card-b"><SensorChart data={data} /></div>
+          <div className="card-b"><NotCurrent reason={notCurrent(pump.status)} /><SensorChart data={data} /></div>
         </div>}
         <div className="grid">
           {data && <div className="card"><div className="card-h"><h3>Kondisi tiap bagian</h3></div><div className="card-b"><Health data={data} parts={parts} /></div></div>}

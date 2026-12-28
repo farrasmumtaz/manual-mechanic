@@ -1,7 +1,7 @@
 import type { PumpStatus } from '../types';
 import { componentStatusFromMl, type PartTelemetryState, type SensorTelemetryState, type VisualStatusLevel } from '../scene/useHydraulicMlData';
-import { FAULT, num } from '../plain';
-import { StateBadge } from './ui';
+import { FAULT, notCurrent, num } from '../plain';
+import { NotCurrent, StateBadge } from './ui';
 import { locale } from '../i18n/translate';
 
 const value = (v: number | null, unit: string) => v == null ? 'Belum ada data' : `${num(v, 1)} ${unit}`;
@@ -24,16 +24,16 @@ export default function SensorDetailPanel({ sensor, part, pumpId, pumpStatus, on
   onClose: () => void;
 }) {
   if (sensor) {
-    const { config } = sensor;
+    const { config } = sensor, old = notCurrent(pumpStatus);
     return (
       <section className="component-detail card card-b" aria-label={`Detail sensor ${config.key}`}>
         <div className="facility-panel-head">
           <div><h3>{config.label}</h3><span className="sub"><span className="plate">{pumpId}</span> {config.mountPoint}</span></div>
           <button type="button" className="btn sm" onClick={onClose}>Tutup sensor</button>
         </div>
-        <p><b>{meaning(sensor)}</b></p>
+        {old ? <NotCurrent reason={old} /> : <p><b>{meaning(sensor)}</b></p>}
         <dl className="facility-facts">
-          <div><dt>Sekarang</dt><dd className="num">{value(sensor.mean, config.unit)}</dd></div>
+          <div><dt>{old ? 'Pembacaan terakhir' : 'Sekarang'}</dt><dd className="num">{value(sensor.mean, config.unit)}</dd></div>
           <div><dt>Saat mesin sehat</dt><dd className="num">{value(sensor.nominalMean, config.unit)}</dd></div>
           <div><dt>Dibaca pada</dt><dd>{sensor.ts ? new Date(sensor.ts * 1000).toLocaleString(locale()) : 'Belum ada data'}</dd></div>
         </dl>
@@ -47,7 +47,7 @@ export default function SensorDetailPanel({ sensor, part, pumpId, pumpStatus, on
           <summary>Data teknis</summary>
           <dl className="facility-facts">
             <div><dt>Kode sensor</dt><dd><code>{config.key}</code>{config.virtual ? ', dihitung dari sensor lain' : ''}</dd></div>
-            <div><dt>Simpangan baku sekarang</dt><dd className="num">{value(sensor.std, config.unit)}</dd></div>
+            <div><dt>Simpangan baku pembacaan ini</dt><dd className="num">{value(sensor.std, config.unit)}</dd></div>
             <div><dt>Simpangan baku saat sehat</dt><dd className="num">{value(sensor.nominalStd, config.unit)}</dd></div>
             <div><dt>Skor pola tidak wajar</dt><dd className="num">{pumpStatus?.is_anomaly != null ? `${pumpStatus.anomaly_score} (batas ${pumpStatus.threshold})` : 'Belum dihitung'}</dd></div>
           </dl>

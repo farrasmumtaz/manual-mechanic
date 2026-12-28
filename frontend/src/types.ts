@@ -68,7 +68,7 @@ export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'mult
 /** One saved check of the machine. The three times differ: sensor read, model run, decision made. */
 export interface CaseAssessment {
   id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null; multiple_faults?: string[];
-  reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
+  reading_ts: number | null; /** Why this reading is not the condition now, by the clock of the server. */ stale_reason?: string | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
   /** What an explanation must match; absent on older checks. */
   provenance?: { model_fingerprint: string; background_fingerprint: string; explainer_version: string; snapshot_hash: string } | null;
 }

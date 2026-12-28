@@ -113,14 +113,14 @@ it('shows a recorded danger inspection to the person who must review it', async 
 
 describe('then and now', () => {
   const words: Record<Language, [string, string, string]> = {
-    id: ['Saat didiagnosis', 'Sekarang, menurut pemeriksaan terakhir', 'Normal, dari data simulasi'],
-    en: ['At diagnosis', 'Now, according to the last check', 'Normal, from simulated data'],
-    de: ['Bei der Diagnose', 'Jetzt, laut letzter Prüfung', 'Normal, aus Simulationsdaten'],
-    es: ['En el diagnóstico', 'Ahora, según la última comprobación', 'Normal, según datos simulados'],
-    fr: ['Au moment du diagnostic', "Maintenant, d'après le dernier contrôle", "Normal, d'après des données simulées"],
-    it: ['Al momento della diagnosi', "Ora, secondo l'ultimo controllo", 'Normale, da dati simulati'],
-    ja: ['診断時', '現在（最後の確認による）', '正常（シミュレーションデータ）'],
-    zh: ['诊断时', '现在（根据最近一次检查）', '正常，来自模拟数据'],
+    id: ['Saat didiagnosis', 'Pemeriksaan terakhir', 'Normal, dari data simulasi'],
+    en: ['At diagnosis', 'Last check', 'Normal, from simulated data'],
+    de: ['Bei der Diagnose', 'Letzte Prüfung', 'Normal, aus Simulationsdaten'],
+    es: ['En el diagnóstico', 'Última comprobación', 'Normal, según datos simulados'],
+    fr: ['Au moment du diagnostic', 'Dernier contrôle', "Normal, d'après des données simulées"],
+    it: ['Al momento della diagnosi', 'Ultimo controllo', 'Normale, da dati simulati'],
+    ja: ['診断時', '最後の確認', '正常（シミュレーションデータ）'],
+    zh: ['诊断时', '最近一次检查', '正常，来自模拟数据'],
   };
   it.each(Object.entries(words))('keeps both apart, each with its own sensor time, in %s', async (code, [then, now, simulated]) => {
     await act(() => setLanguage(code as Language));
@@ -134,11 +134,21 @@ describe('then and now', () => {
     if (code !== 'id') expect(container.textContent).not.toMatch(/Sensor dibaca|Dinilai|Pembacaan terbaru|bukan bukti|Periksa kondisi|Rencana belum|Risiko tertinggi/);
   });
 
+  it.each([['data sensor kedaluwarsa (terakhir 3 hari lalu)'], ['waktu pencatatan sensor tidak valid']])('says that the last check is not the condition now, with the reason of the server (%s)', async (stale_reason) => {
+    open({ ...base, assessments: [first, { ...later, stale_reason }] });
+    const last = (await screen.findByText('Pemeriksaan terakhir')).parentElement!, before = screen.getByText('Saat didiagnosis').parentElement!;
+    expect(last.textContent).toContain(`Bukan kondisi sekarang: ${stale_reason}.`);
+    expect(before.textContent).not.toContain('Bukan kondisi sekarang');
+    cleanup(); queryClient.clear();
+    open({ ...base, assessments: [{ ...first, stale_reason }] });
+    expect((await screen.findByText('Saat didiagnosis')).parentElement!.textContent).toContain(`Bukan kondisi sekarang: ${stale_reason}.`);
+  });
+
   it('shows one row when the case was assessed once, and says when the time is unknown', async () => {
     open({ ...base, assessments: [{ ...first, reading_ts: null }] });
     expect(await screen.findByText('Saat didiagnosis')).toBeTruthy();
     expect(screen.getByText('Waktu baca sensor tidak tersimpan')).toBeTruthy();
-    expect(screen.queryByText('Sekarang, menurut pemeriksaan terakhir')).toBeNull();
+    expect(screen.queryByText('Pemeriksaan terakhir')).toBeNull();
   });
 });
 

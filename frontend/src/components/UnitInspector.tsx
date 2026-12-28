@@ -1,5 +1,6 @@
 import type { Overview } from '../types';
 import { FreshnessTag, SourceTag, StateBadge, freshnessOf } from './ui';
+import { dataProblem } from '../plain';
 import { faultName, fmtNum, useUnitReadings } from './ControlDeck';
 
 const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -41,7 +42,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
         </div>
       </div>
 
-      {!reliable && <p className="inspector-note" role="status">{s.stale_reason ?? 'Data sensor tidak baru atau tidak valid.'} Status ini tidak ditampilkan sebagai normal.</p>}
+      {!reliable && <p className="inspector-note" role="status">{`Kondisi belum bisa dinilai: ${dataProblem(s)}.`} Status ini tidak ditampilkan sebagai normal.</p>}
 
       <div className="inspector-tiles">
         {showConfidence

@@ -56,11 +56,15 @@ export const pct = (v: number | null | undefined) => (v == null ? '-' : `${Math.
 
 export type Freshness = 'fresh' | 'stale' | 'invalid' | 'missing';
 const FRESH_LABEL: Record<Freshness, string> = { fresh: 'Data baru', stale: 'Data kedaluwarsa', invalid: 'Data tidak valid', missing: 'Data tidak ada' };
-export const freshnessOf = (status: { stale?: boolean; state?: string } | null | undefined): Freshness =>
-  !status ? 'missing' : status.stale ? 'stale' : status.state === 'sensor' || status.state === 'ml_error' ? 'invalid' : status.state === 'tidak ada data' ? 'missing' : 'fresh';
+/** A reading with a wrong clock has no age, so it is invalid and not old. */
+export const freshnessOf = (status: { stale?: boolean; stale_reason?: string; state?: string } | null | undefined): Freshness =>
+  !status ? 'missing' : status.stale ? /tidak valid/.test(status.stale_reason ?? '') ? 'invalid' : 'stale' : status.state === 'sensor' || status.state === 'ml_error' ? 'invalid' : status.state === 'tidak ada data' ? 'missing' : 'fresh';
 export const FreshnessTag = ({ freshness, at }: { freshness: Freshness; at?: number | null }) => (
   <span className={`fresh-tag is-${freshness}`}>{FRESH_LABEL[freshness]}{at ? <time dateTime={new Date(at * 1000).toISOString()}> · {fmtTime(at)}</time> : null}</span>
 );
+
+/** Goes beside every number that is not the condition now. */
+export const NotCurrent = ({ reason }: { reason?: string | null }) => !reason ? null : <p className="notice warn">{`Bukan kondisi sekarang: ${reason}.`}</p>;
 
 /** Model confidence, never a damage percentage. */
 export const ConfidenceMeter = ({ value, label = 'Keyakinan model' }: { value: number | null | undefined; label?: string }) => (

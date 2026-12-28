@@ -1,4 +1,4 @@
-import type { Case, Pump } from './types';
+import type { Case, Pump, PumpStatus } from './types';
 import { language, locale, translate } from './i18n/translate';
 
 /** Plain-language names for the four faults the model can suspect. Work steps summarise backend/knowledge 01–06. */
@@ -117,6 +117,12 @@ export const num = (value: number, digits = Math.abs(value) >= 100 ? 0 : Math.ab
   value.toLocaleString(locale(), { minimumFractionDigits: 0, maximumFractionDigits: digits });
 export const rupiah = (n: number | null | undefined) => (n == null ? '—' : `Rp${Math.round(n).toLocaleString(locale())}`);
 export const roleName: Record<string, string> = { teknisi: 'Teknisi', supervisor: 'Supervisor', owner: 'Owner', procurement: 'Pengadaan' };
+
+/** Why the reading is not the condition now, or null. The server decides, so a wrong clock on this device changes nothing. */
+export const notCurrent = (status?: PumpStatus | null): string | null => !status?.stale ? null : status.stale_reason ?? 'data sensor tidak baru';
+/** Why the machine cannot be judged now, or null when it can. */
+export const dataProblem = (status?: PumpStatus | null): string | null => notCurrent(status)
+  ?? (!status || status.state === 'tidak ada data' ? 'belum ada data sensor' : status.state === 'sensor' ? 'nilai sensornya tidak masuk akal' : status.state === 'ml_error' ? 'pemeriksaan otomatis sedang tidak tersedia' : null);
 
 /** What the map may show: an old reading never keeps its colour, so a stale machine is drawn as "no data". */
 export function mapPump(pump: Pump): Pump {

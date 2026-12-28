@@ -1,4 +1,5 @@
 import { num } from '../plain';
+import { freshnessOf } from './ui';
 import { useMemo } from 'react';
 import { computeCalloutLayout, type PlacedCallout } from '../scene/calloutLayout';
 import type { SelectedSceneItem, ProjectedCalloutResult } from '../scene/DetailedHydraulicUnit';
@@ -96,7 +97,7 @@ export default function ExplodedCalloutOverlay({
         const sensor = SENSORS_3D.find((s) => s.id === item.id);
         const st = sensorsState[item.id];
         const status = st?.status ?? 'normal';
-        const valText = st?.mean != null ? `${num(st.mean, 1)} ${sensor?.unit ?? ''}` : '—';
+        const valText = st?.old ? freshnessOf({ stale: true, stale_reason: st.old }) === 'invalid' ? 'Data tidak valid' : 'Data lama' : st?.mean != null ? `${num(st.mean, 1)} ${sensor?.unit ?? ''}` : '—';
         const order = sensorIndexMap.get(item.id) ?? 0;
 
         if (isAllMode) {
