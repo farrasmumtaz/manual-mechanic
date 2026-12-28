@@ -5,6 +5,7 @@ import InventoryEditor from '../src/components/InventoryEditor';
 import OrderDetail from '../src/components/OrderDetail';
 import Procurement from '../src/components/Procurement';
 import WorkOrders from '../src/components/WorkOrders';
+import { setLanguage } from '../src/i18n/language';
 import { api } from '../src/api';
 import { queryClient } from '../src/queryClient';
 import { canLeavePage } from '../src/useUnsavedChanges';
@@ -117,4 +118,13 @@ it('guards the page while a stock change is being sent, but not while the stock 
   await act(async () => sent({}));
   await waitFor(() => expect(refresh).toHaveBeenCalled());
   expect(canLeavePage()).toBe(true);
+});
+
+it('shows the part of an order in the chosen language, next to its number', async () => {
+  await act(() => setLanguage('en'));
+  try {
+    vi.spyOn(api, 'purchaseOrder').mockResolvedValue({ ...order, lines: [{ id: 'L1', part_name: 'Kumparan katup proporsional', part_number: 'COIL-PR24-55', qty: 1 }] } as unknown as PurchaseOrder);
+    render(<OrderDetail id="PO-1" role="teknisi" actor="daffa" flash={() => {}} onBack={() => {}} onHome={() => {}} />);
+    await waitFor(() => expect(screen.getByText('Item', { selector: 'dt' }).nextElementSibling?.textContent).toBe('Proportional valve coil (COIL-PR24-55)'));
+  } finally { await act(() => setLanguage('id')); }
 });

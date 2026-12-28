@@ -70,7 +70,7 @@ export default function MyTasks({ role, tasks, ov, flash, onChanged, onOpen, onN
 
   return <div className="page tasks-page">
     <div className="page-head"><div><h1 ref={title} tabIndex={-1} className="task-heading">Tugas saya</h1>
-      <p role="status">{!tasks.ready ? 'Memeriksa pekerjaan Anda…' : tasks.total ? `${tasks.total} ${noun} menunggu Anda. ${tasks.total > 1 ? 'Mulai dari yang paling atas.' : ''}` : tasks.failed.length ? 'Sebagian tugas belum dapat dimuat.' : 'Tidak ada yang menunggu Anda saat ini.'}</p></div></div>
+      <p role="status">{!tasks.ready ? 'Memeriksa pekerjaan Anda…' : tasks.total > 1 ? `${tasks.total} ${noun} menunggu Anda. Mulai dari yang paling atas.` : tasks.total ? `${tasks.total} ${noun} menunggu Anda.` : tasks.failed.length ? 'Sebagian tugas belum dapat dimuat.' : 'Tidak ada yang menunggu Anda saat ini.'}</p></div></div>
     {tasks.failed.length > 0 && <div className="notice bad" role="alert">Sebagian tugas gagal dimuat: {tasks.failed[0].error} <button type="button" className="btn sm" onClick={tasks.refresh}>Coba lagi</button></div>}
     <div className="tasks-grid">
       <div className="tasks-main">
