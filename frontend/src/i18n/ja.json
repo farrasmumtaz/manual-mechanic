@@ -2590,5 +2590,7 @@
  "Suhu": "温度",
  "Efisiensi sistem": "システム効率",
  "naik": "上昇",
- "turun": "低下"
+ "turun": "低下",
+ "Waktu pencatatan sensornya tidak valid, jadi ini bukan kondisi mesin sekarang": "センサーの記録時刻が無効なため、機械の現在の状態ではありません",
+ "Sebutkan nomor mesin dan gejalanya, misalnya \"Pump-03 oli cepat panas\", supaya data sensornya bisa diperiksa.": "センサーのデータを確認できるように、機械の番号と症状を書いてください。例：「Pump-03 油がすぐ熱くなる」。"
 }

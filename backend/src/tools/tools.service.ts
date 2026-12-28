@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, planAdvice, supportingHits, type MaintenancePlan, asObj, now, staleReading } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, planAdvice, supportingHits, type MaintenancePlan, asObj, now, readingTimeValid, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
@@ -79,7 +79,7 @@ export class ToolsService {
     if (!rows.length) return { error: 'belum ada data sensor' };
     const last = rows[rows.length - 1];
     const stale = staleReading(last.ts);
-    return { pump_id: a.pump_id, n: rows.length, ...(stale ? { stale: true, warning: stale } : {}), latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
+    return { pump_id: a.pump_id, n: rows.length, ...(stale ? { stale: true, time_valid: readingTimeValid(last.ts), warning: stale } : {}), latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
   }
 
   /**

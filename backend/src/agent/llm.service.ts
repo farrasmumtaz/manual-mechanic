@@ -13,7 +13,7 @@ import { areaOutsideModel, ESCALATION_FAILED, escalationReason, inspectionOrder,
 import type { EvidenceSummary } from './evidence.analyzer';
 import { LOCKED } from './danger';
 import { DANGER, reportsSymptom, urgentSign } from './observation';
-import { addFacts, addShap, type AnswerChoice, Catalogue, checkChoice, composeAnswer, type ComposedAnswer, menuText, SUBMIT, SUBMIT_SPEC } from './answer-contract';
+import { addFacts, addShap, type AnswerChoice, Catalogue, checkChoice, composeAnswer, type ComposedAnswer, menuText, NAME_UNIT, SUBMIT, SUBMIT_SPEC } from './answer-contract';
 import { PROCEDURES, procedureApplies } from './procedures';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
@@ -512,7 +512,7 @@ export class LlmService {
     // Ajakan bertanya ulang bukan kesimpulan.
     const conclusion = found === ASK_TECHNICIAN ? '' : found;
     const question = readOnly ? saved?.status === 'menunggu_klarifikasi' ? state.question : null : state.next_step === 'clarify' ? state.question : null;
-    const answer = composeAnswer(catalogue, choice, { conclusion, question, probs: state.sensor_probs, notice, hint: state.pump_id ? ASK_TECHNICIAN : '' });
+    const answer = composeAnswer(catalogue, choice, { conclusion, question, probs: state.sensor_probs, notice, hint: state.pump_id ? ASK_TECHNICIAN : '', fresh: !readOnly && !!state.next_step, next: !state.pump_id && reportsSymptom(task) ? NAME_UNIT : '' });
     const needsApproval = state.next_step ? state.next_step === 'approval' : needs;
     if (!readOnly && state.adaptive_plan) {
       state.adaptive_plan = completePlan(

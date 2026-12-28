@@ -2590,5 +2590,7 @@
  "Suhu": "Temperature",
  "Efisiensi sistem": "System efficiency",
  "naik": "up",
- "turun": "down"
+ "turun": "down",
+ "Waktu pencatatan sensornya tidak valid, jadi ini bukan kondisi mesin sekarang": "The sensor time stamp is not valid, so this is not the machine's condition now",
+ "Sebutkan nomor mesin dan gejalanya, misalnya \"Pump-03 oli cepat panas\", supaya data sensornya bisa diperiksa.": "Give the machine number and the symptom, for example \"Pump-03 oil heats up fast\", so its sensor data can be checked."
 }

@@ -12,7 +12,7 @@ const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION', 'KIND_ADVICE', 
 /** Sentences shared by several server files. */
 const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED', 'POTENTIAL', 'POTENTIAL_QUESTION', 'UNCLEAR', 'LOCKED', 'INFO_ONLY', 'LANGUAGE_NOTICE', 'BLOCKED', 'BLOCKED_NOTE', 'DANGER_HOLD', 'UNKNOWN_UNIT_ORDER',
   'REPORT_QUEUED', 'REPORT_SIMULATED', 'REPORT_UNCONFIRMED', 'REPORT_UNKNOWN_UNIT', 'STALE_NOTICE', 'IMAGE_LANGUAGE', 'SENSOR_ONLY', 'ASK_TECHNICIAN',
-  'NOTE', 'NO_MATERIAL', 'NO_PROCEDURE', 'NO_PERMISSION', 'OFF_TOPIC', 'SERVER_ONLY', 'CHECK_ORDER', 'SOURCES_ONLY', 'SOURCES_READ', 'CARD_CLOSED', 'SAFE_ANSWERING', 'DANGER_NOW_REQUIRED', 'NO_STEPS', 'PASSAGES_FOUND']);
+  'NOTE', 'NO_MATERIAL', 'NO_PROCEDURE', 'NO_PERMISSION', 'OFF_TOPIC', 'SERVER_ONLY', 'NAME_UNIT', 'CHECK_ORDER', 'SOURCES_ONLY', 'SOURCES_READ', 'CARD_CLOSED', 'SAFE_ANSWERING', 'DANGER_NOW_REQUIRED', 'NO_STEPS', 'PASSAGES_FOUND']);
 /** Functions whose return value is shown as a sentence. */
 const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'serverAnswer', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
 /** Object fields shown as a sentence, by the file that writes them. */

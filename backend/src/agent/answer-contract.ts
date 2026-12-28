@@ -99,16 +99,17 @@ export const NO_PROCEDURE = 'Belum ada prosedur tervalidasi untuk pekerjaan ini,
 export const NO_PERMISSION = 'ManualMechanic tidak memutuskan boleh atau aman tidaknya suatu pekerjaan. Tanyakan ke supervisor atau teknisi berwenang sebelum melanjutkan.';
 export const OFF_TOPIC = 'Pertanyaan ini di luar perawatan mesin. Tanyakan kondisi mesin, stok, pekerjaan, atau isi manual.';
 export const SERVER_ONLY = 'Asisten belum memberi pilihan yang bisa dipakai, jadi ini hasil pemeriksaan server saja.';
+export const NAME_UNIT = 'Sebutkan nomor mesin dan gejalanya, misalnya "Pump-03 oli cepat panas", supaya data sensornya bisa diperiksa.';
 export const CHECK_ORDER = 'Urutan pemeriksaan yang dipilih asisten (belum terbukti):';
 const OPENING: Record<Outcome, string> = { jawab: '', perlu_info: '', minta_langkah: NO_PROCEDURE, minta_izin: NO_PERMISSION, di_luar_topik: OFF_TOPIC, tidak_ada_materi: NO_MATERIAL };
 
-export interface AnswerParts { conclusion?: string; question?: string | null; probs?: Record<string, number>; notice?: string; hint?: string }
+export interface AnswerParts { conclusion?: string; question?: string | null; probs?: Record<string, number>; notice?: string; hint?: string; /** Penilaian yang baru dibuat: kesimpulannya selalu tampil. */ fresh?: boolean; /** Ajakan server supaya percakapan tidak buntu. Tidak dihitung sebagai jawaban. */ next?: string }
 /** `sumber_saja`: hanya judul dan halaman yang bisa ditampilkan. `terbatas`: tidak ada jawaban atas pertanyaannya. */
 export type AnswerLevel = 'bermakna' | 'sumber_saja' | 'terbatas';
 export interface ComposedAnswer { text: string; level: AnswerLevel }
 
 /** Semua kalimat di sini milik server. `choice` kosong berarti pilihan AI tidak sah atau tidak ada. */
-export function composeAnswer(catalogue: Catalogue, choice: AnswerChoice | null, { conclusion = '', question = null, probs, notice = '', hint = '' }: AnswerParts = {}): ComposedAnswer {
+export function composeAnswer(catalogue: Catalogue, choice: AnswerChoice | null, { conclusion = '', question = null, probs, notice = '', hint = '', fresh = false, next = '' }: AnswerParts = {}): ComposedAnswer {
   // Tanpa pilihan AI, data yang sudah dibaca server tetap ditampilkan supaya pengguna tidak buntu.
   const evidence = choice ? choice.bukti.map((id) => catalogue.evidence.get(id)!) : [...catalogue.evidence.values()].filter((item) => !item.hit).slice(0, LIMITS.bukti);
   const facts = evidence.filter((item) => !item.hit), hits = evidence.flatMap((item) => item.hit ?? []);
@@ -118,7 +119,7 @@ export function composeAnswer(catalogue: Catalogue, choice: AnswerChoice | null,
   const order = choice?.kemungkinan ?? [];
   const closed = choice ? [] : catalogue.hits().slice(0, 2);
   // Pertanyaan stok atau komponen di dalam kasus tidak perlu mengulang diagnosisnya.
-  const diagnostic = !choice || order.length > 0 || !evidence.length || evidence.some((item) => DIAGNOSTIC.includes(item.kind));
+  const diagnostic = fresh || !choice || order.length > 0 || !evidence.length || evidence.some((item) => DIAGNOSTIC.includes(item.kind));
   const asked = question || (choice?.pertanyaan ? QUESTIONS[choice.pertanyaan] : '');
   const useful = facts.length > 0 || order.length > 0 || seen.length > 0 || !!procedure || cards.some(cardIsOpen) || hits.some(maySeeText) || (!!conclusion && diagnostic);
   const opening = choice ? procedure ? '' : OPENING[choice.hasil] : catalogue.pumpId ? SERVER_ONLY : NO_MATERIAL;
@@ -135,12 +136,13 @@ export function composeAnswer(catalogue: Catalogue, choice: AnswerChoice | null,
     notice && hits.length ? notice : '',
     !choice && !conclusion && !facts.length && !asked ? hint : '',
     asked ? `Pertanyaan lanjutan:\n- ${asked}\n- ${SAFE_ANSWERING}` : '',
+    asked ? '' : next,
     NOTE,
   ];
   // Jawaban selalu dibuka kalimat server, bukan judul dokumen.
   if (!blocks.slice(0, 7).some(Boolean) && !cards.length) blocks.unshift(hits.some(maySeeText) ? '' : 'Bagian yang paling cocok sudah ditemukan, tetapi isinya belum bisa ditampilkan.');
   const refused = !!choice && ['minta_langkah', 'minta_izin', 'di_luar_topik', 'tidak_ada_materi'].includes(choice.hasil) && !procedure;
-  const level: AnswerLevel = !choice ? conclusion || asked || facts.length ? 'bermakna' : 'terbatas' : useful && !(refused && !facts.length && !conclusion) ? 'bermakna' : asked && !refused ? 'bermakna' : cards.length || hits.length ? 'sumber_saja' : 'terbatas';
+  const level: AnswerLevel = !choice ? conclusion || asked || facts.length ? 'bermakna' : closed.length ? 'sumber_saja' : 'terbatas' : useful && !(refused && !facts.length && !conclusion) ? 'bermakna' : asked && !refused ? 'bermakna' : cards.length || hits.length ? 'sumber_saja' : 'terbatas';
   return { text: blocks.filter(Boolean).join('\n\n'), level };
 }
 
@@ -157,7 +159,7 @@ export function addFacts(catalogue: Catalogue, tool: string, result: any): strin
   const add = (kind: EvidenceKind, text: string, pump_id?: string | null) => catalogue.add(kind, text, pump_id === undefined ? {} : { pump_id });
   switch (tool) {
     case 'get_sensor_data': return [
-      ...(result.stale ? [add('sensor', 'Pembacaan sensornya sudah lama, jadi bukan kondisi mesin sekarang')] : []),
+      ...(result.stale ? [add('sensor', result.time_valid === false ? 'Waktu pencatatan sensornya tidak valid, jadi ini bukan kondisi mesin sekarang' : 'Pembacaan sensornya sudah lama, jadi bukan kondisi mesin sekarang')] : []),
       ...Object.entries(SENSOR_TEXT).filter(([key]) => Number.isFinite(result.latest?.[key])).map(([key, [label, unit]]) => add('sensor', `${label}: ${result.latest[key]} ${unit}${Number.isFinite(result.nominal?.[key]) ? ` (kondisi sehat ${result.nominal[key]} ${unit})` : ''}`)),
     ];
     case 'check_sensor_validity': return [add('sensor', result.valid ? 'Semua sensor mengirim data yang wajar' : `Sensor yang mencurigakan: ${(result.suspect_sensors ?? []).join(', ')}`)];

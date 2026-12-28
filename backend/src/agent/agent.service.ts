@@ -23,9 +23,9 @@ import {
 import { areaOutsideModel, clarifyingQuestion, escalationReason, ESCALATION_FAILED, inspectionOrder, multipleFaults, nextStep, rank, sensorNotice, sensorOrder, symptomUnexplained } from './decision.policy';
 import { LlmService } from './llm.service';
 import { adviceFor, assessDanger, canonical, DANGER, DANGER_UNIT, type DangerAssessment, type DangerKind, type DangerNow, INFO_ONLY, isHazard, isSupportedText, LANGUAGE_NOTICE, LOCKED, OTHER_UNIT, POTENTIAL, POTENTIAL_QUESTION, UNCLEAR, urgentSign } from './danger';
-import { applyEvidence, type Area, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, weighHypotheses } from './observation';
+import { applyEvidence, type Area, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, reportsSymptom, weighHypotheses } from './observation';
 import { publicHit, showPassages } from './material';
-import { NOTE } from './answer-contract';
+import { NAME_UNIT, NOTE } from './answer-contract';
 import { demoSessionId } from '../demo-scope';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
@@ -1462,7 +1462,7 @@ export class AgentService {
     }
     const hits = await findManualPassages(this.tools, question);
     if (!hits.length) return null;
-    return `${PASSAGES_FOUND}\n\n${showPassages(hits)}\n\n${NOTE}`;
+    return [PASSAGES_FOUND, showPassages(hits), ...(reportsSymptom(question) ? [NAME_UNIT] : []), NOTE].join('\n\n');
   }
 
   private async heatReply(heat: NonNullable<ReturnType<typeof heatTurn>>, message: string): Promise<string> {

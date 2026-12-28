@@ -2,7 +2,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AgentService } from '../src/agent/agent.service';
-import { Catalogue, checkChoice, composeAnswer, NO_PERMISSION, NO_PROCEDURE, NOTE, OUTCOMES } from '../src/agent/answer-contract';
+import { addFacts, Catalogue, checkChoice, composeAnswer, NAME_UNIT, NO_PERMISSION, NO_PROCEDURE, NOTE, OUTCOMES } from '../src/agent/answer-contract';
 import { DANGER, DANGER_NOW_REQUIRED, POTENTIAL } from '../src/agent/danger';
 import { ESCALATION_FAILED } from '../src/agent/decision.policy';
 import { CARDS, cardIsOpen, PASSAGE_REVIEWS } from '../src/agent/material';
@@ -264,5 +264,32 @@ describe('materi yang belum disahkan manusia', () => {
     expect(procedureApplies(procedure, component, now)).toBe(true);
     for (const wrong of [{ document: '' }, { revision: ' ' }, { reviewer: '' }, { prerequisites: [] }, { steps: [] }, { reviewed_at: 'kemarin' }, { reviewed_at: '2027-01-01' }, { valid_until: '2026-12-01' }, { model: 'P2' }, { component_key: 'valve' }]) expect(procedureApplies({ ...procedure, ...wrong }, component, now)).toBe(false);
     for (const wrong of [{ identity_status: 'simulated' }, { identity_status: null }, { series: null }, { manufacturer: 'lain' }]) expect(procedureApplies(procedure, { ...component, ...wrong }, now)).toBe(false);
+  });
+});
+
+describe('percakapan tidak buntu', () => {
+  const hit = { kind: 'manual', source: 'Dokumen uji', heading: 'Judul uji', text: 'Isi uji.', locator: 'bagian 1', score: 1 } as any;
+  const withManual = (pump: string | null) => { const catalogue = new Catalogue(pump); return { catalogue, ids: catalogue.addManual([hit]) }; };
+
+  test('kesimpulan penilaian baru tampil walau AI hanya memilih bagian manual', () => {
+    const { catalogue, ids } = withManual(PUMP), checked = checkChoice({ hasil: 'jawab', bukti: ids }, catalogue);
+    if (!checked.ok) throw new Error(checked.reason);
+    expect(composeAnswer(catalogue, checked.choice, { conclusion: 'belum ada data sensor', fresh: true }).text).toContain('belum ada data sensor');
+    // Pertanyaan lanjutan di dalam kasus tidak mengulang diagnosisnya.
+    expect(composeAnswer(catalogue, checked.choice, { conclusion: 'belum ada data sensor' }).text).not.toContain('belum ada data sensor');
+  });
+
+  test('pilihan AI yang ditolak tetap menunjukkan sumber manual dan ajakan menyebut mesin', () => {
+    const { text, level } = composeAnswer(withManual(null).catalogue, null, { next: NAME_UNIT });
+    expect(text).toContain('Judul uji');
+    expect(text).toContain(NAME_UNIT);
+    expect(text).not.toContain('Isi uji.');
+    expect(level).toBe('sumber_saja');
+  });
+
+  test('waktu sensor yang tidak valid tidak disebut pembacaan lama', () => {
+    const facts = (time_valid: boolean) => { const catalogue = new Catalogue(PUMP); addFacts(catalogue, 'get_sensor_data', { stale: true, time_valid, latest: {} }); return [...catalogue.evidence.values()].map((item) => item.text).join(); };
+    expect(facts(false)).toMatch(/tidak valid/);
+    expect(facts(true)).toMatch(/sudah lama/);
   });
 });
