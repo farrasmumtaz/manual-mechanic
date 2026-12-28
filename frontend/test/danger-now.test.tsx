@@ -100,9 +100,22 @@ it('puts the danger button on every answer and asks the supervisor for a known m
 it.each(LANGUAGES)('reads a composed answer without Indonesian in %s', async (code) => {
   await act(() => setLanguage(code));
   const text = translateReply(['Kesimpulan:', '- Dugaan awal: Kebocoran internal pompa (keyakinan model 91%), risiko sedang. Perbaikan menunggu persetujuan supervisor. Dasar: Manual X.', '', 'Bukti:', '- Tekanan: 150.2 bar (kondisi sehat 162 bar)', '- Efisiensi sistem: 60 %',
-    '- Skor model: Kebocoran internal pompa 91%, Normal 5%', '- Skor Kebocoran internal pompa paling digeser oleh PS1 turun, VS1 naik. Ini penjelasan skor, bukan penyebab kerusakan', '- Kasus C-0001 pada Pump-02: Kebocoran internal pompa', '',
+    '- Skor model: Kebocoran internal pompa 91%, Normal 5%', '- Yang paling memengaruhi skor Kebocoran internal pompa: FS1 menaikkan skor, nilainya lebih rendah dari contoh sehat; VS1 menurunkan skor, naik-turunnya lebih besar dari contoh sehat; PS1 menaikkan skor, nilainya sama dengan contoh sehat. Ini penjelasan skor, bukan penyebab kerusakan',
+    '- Suhu: 48.5 C (data lama, bukan kondisi sekarang)', '- Debit: 6.1 L/mnt (waktu sensornya tidak valid, bukan kondisi sekarang)', '- Getaran: 0 mm/s (sensornya mencurigakan, jangan dipakai menilai)', '- Kasus C-0001 pada Pump-02: Kebocoran internal pompa', '- Kasus C-0002 pada Pump-04 (mesin lain): Pendingin oli tidak efisien', '',
     'Urutan pemeriksaan yang dipilih asisten (belum terbukti):', '- Pendingin oli tidak efisien (skor model 12%)', '', 'Pertanyaan lanjutan:', '- Suara seperti apa yang terdengar dari jarak aman?', '- Jawab dari panel atau jarak aman. Jangan membuka atau menyentuh mesin untuk menjawabnya.', '',
     'Ini informasi, bukan izin atau langkah kerja. Ada bahaya? Tekan Laporkan bahaya.'].join('\n'));
   for (const value of ['150.2 bar', '162 bar', '91%', '12%', 'PS1', 'C-0001', 'Pump-02']) expect(text).toContain(value);
-  expect(text).not.toMatch(/Kesimpulan|Dugaan|Bukti|Tekanan|kondisi|Skor|\b(?:naik|turun|sedang|risiko)\b|Kasus|Kebocoran|Pendingin|Urutan|Pertanyaan|Suara|Jawab|bukan/);
+  expect(text).not.toMatch(/Kesimpulan|Dugaan|Bukti|Tekanan|kondisi|Skor|\b(?:naik|turun|sedang|risiko)\b|Kasus|Kebocoran|Pendingin|Urutan|Pertanyaan|Suara|Jawab|bukan|sehat|data lama|lebih|nilainya|waktu|mesin lain/);
+});
+
+it.each(LANGUAGES)('reads what the server adds about the machine, the photo and off-topic facts in %s', async (code) => {
+  await act(() => setLanguage(code));
+  const text = translateReply(['Laporan bahaya tercatat. Perbaikan di mesin ini ditahan.', '', 'Kondisi mesin menurut server:', '- Data sensor Pump-03 bukan kondisi sekarang: data sensor kedaluwarsa (terakhir 2 jam lalu).', '- Data sensor Pump-03 bukan kondisi sekarang: waktu pencatatan sensor tidak valid.',
+    '- Belum ada data sensor dari Pump-03, jadi kondisinya belum diketahui.', '- Sensor PS1, FS1 di Pump-03 mencurigakan, jadi kondisi mesinnya belum bisa dinilai.', '- Kondisi Pump-03 belum bisa dinilai karena modelnya sedang tidak tersedia.',
+    '- Model menduga gangguan di Pump-03: Kebocoran internal pompa, Pendingin oli tidak efisien (skor model 93%). Belum terbukti, tetapi jangan dianggap normal.', '- Pembacaan sensor Pump-03 menyimpang dari kondisi sehat, tetapi jenis gangguannya belum diketahui.', '- Pembacaan mesin di luar rentang data latih, jadi skor modelnya kurang bisa diandalkan',
+    '- Tidak dipilih asisten, padahal skornya lebih tinggi: Kebocoran internal pompa (skor model 93%)', '', 'Foto tidak bisa memastikan mesinnya aman.', '', 'Mungkin tidak menjawab pertanyaan Anda:', '- Sensornya mengirim data yang wajar. Ini tentang sensornya, bukan kondisi mesin', '- Pola sensor tidak menyimpang dari kondisi sehat. Ini bukan bukti mesinnya aman', '',
+    'Terlihat di foto, belum dikonfirmasi orang:', '- Mungkin ada asap atau api', '', 'Status ini dari sensor, bukan bukti mesinnya aman.', 'Sensor semua unit tidak menunjukkan gangguan.', 'Tidak ada gangguan terdeteksi pada cakupan model untuk Pump-03. Hasil sensor bukan bukti mesinnya aman. Karena ada keluhan, disarankan inspeksi fisik untuk memastikan.',
+    'Penilaian kasus ini memakai pembacaan sensor lama, bukan kondisi mesin sekarang. Alasannya: data sensor kedaluwarsa (terakhir 3 hari lalu).', 'Mesinnya belum dikenali, jadi laporan dicatat tanpa nomor unit.'].join('\n'));
+  for (const value of ['Pump-03', 'PS1, FS1', '93%']) expect(text).toContain(value);
+  expect(text).not.toMatch(/bukan|belum|bahaya|mesin|kondisi|sensornya|gangguan|Kebocoran|Pendingin|skor|terakhir|tidak|orang|asap|latih/i);
 });

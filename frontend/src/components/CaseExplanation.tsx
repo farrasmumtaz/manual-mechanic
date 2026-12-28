@@ -5,7 +5,7 @@ import { locale } from '../i18n/translate';
 import { queryClient } from '../queryClient';
 import { PARTS_3D, SENSORS_3D } from '../scene/hydraulicConfig';
 import type { CaseAssessment, ComponentExplanation, ExplanationReason, SensorContribution, SessionInfo } from '../types';
-import { fmtTime } from './ui';
+import { fmtTime, NotCurrent } from './ui';
 
 const REASON: Record<ExplanationReason, string> = {
   observation_only: 'Kasus ini berasal dari pengamatan tanpa data sensor, jadi tidak ada hasil model untuk dijelaskan.',
@@ -32,6 +32,11 @@ const share = (value: number) => `${number(value * 100)}%`;
 const points = (value: number) => (Math.abs(value) < 0.0005 ? number(0) : `${value < 0 ? '−' : '+'}${number(Math.abs(value) * 100)}`);
 const measured = (value: number, unit: string) => `${number(value, Math.abs(value) >= 100 ? 0 : Math.abs(value) >= 10 ? 1 : 2)} ${unit}`;
 const sensorOf = (id: string) => SENSORS_3D.find((sensor) => sensor.key === id);
+/** Where the value stands, apart from the way it moved the score: flow that dropped can raise a leak score. */
+const side = ({ observed, reference }: { observed: number; reference: number }, swing: boolean) => observed === reference
+  ? swing ? 'Naik-turunnya sama dengan contoh sehat' : 'Nilainya sama dengan contoh sehat'
+  : swing ? observed > reference ? 'Naik-turunnya lebih besar dari contoh sehat' : 'Naik-turunnya lebih kecil dari contoh sehat'
+    : observed > reference ? 'Nilainya lebih tinggi dari contoh sehat' : 'Nilainya lebih rendah dari contoh sehat';
 const opposed = ({ mean, std }: SensorContribution) => mean.contribution * std.contribution < 0 && Math.min(Math.abs(mean.contribution), Math.abs(std.contribution)) >= OPPOSED;
 
 function Component({ item, several, confidence, shifted }: { item: ComponentExplanation; several: boolean; confidence: number | null; shifted: boolean }) {
@@ -51,6 +56,7 @@ function Component({ item, several, confidence, shifted }: { item: ComponentExpl
         <div className="why-top"><b>{info?.label ?? sensor.sensor_id}</b><span className={down ? 'is-down' : 'is-up'}>{down ? 'Mengurangi dugaan model' : 'Mendukung dugaan model'}</span></div>
         <div className={`why-bar ${both ? 'is-both' : ''} ${down ? 'is-down' : 'is-up'}`} aria-hidden="true"><i style={{ width: `${Math.abs(sensor.contribution) / widest * (both ? 50 : 100)}%` }} /></div>
         <div className="sub">{swing ? `Naik-turun ${now}, contoh sehat ${healthy}` : `Rata-rata ${now}, contoh sehat ${healthy}`}</div>
+        <div className="sub">{side(shown, swing)}</div>
         {info?.virtual && <div className="sub">Dihitung dari sensor lain</div>}
       </li>;
     })}</ul>
@@ -64,7 +70,7 @@ function Component({ item, several, confidence, shifted }: { item: ComponentExpl
         <tr className="is-total"><th scope="row">Skor komponen</th><td /><td /><td>{number(item.p_degraded * 100)}</td></tr>
       </tbody></table>
       <p className="sub">Angka dibulatkan, jadi jumlahnya bisa sedikit berbeda.</p>
-      {mixed.length > 0 && <p className="sub">{`Pada ${mixed.map((sensor) => sensor.sensor_id).join(', ')}, rata-rata dan naik-turunnya berlawanan arah. Batang memakai nilai gabungan.`}</p>}
+      {mixed.length > 0 && <p className="sub">{`Pada ${mixed.map((sensor) => sensor.sensor_id).join(', ')}, rata-rata dan naik-turunnya menggeser skor ke arah berlawanan. Batang memakai nilai gabungan.`}</p>}
       {confidence != null && <p className="sub">{`Skor diagnosis ${share(confidence)} dihitung berbeda: semua kemungkinan dibandingkan sekaligus.`}</p>}
       {several && <p className="sub">Skor komponen dihitung terpisah dan tidak dijumlahkan antar komponen.</p>}
       {shifted && <p className="sub">Keluhan teknisi ikut mengubah dugaan. Bagian itu tidak dijelaskan di sini.</p>}
@@ -97,6 +103,8 @@ export default function CaseExplanation({ caseId, assessments }: { caseId: strin
     <button type="button" className="btn" aria-expanded={open} onClick={() => { setOpen(!open); setInitial(false); }}>{open ? 'Tutup alasan model' : 'Lihat alasan model'}</button>
     {open && <section aria-label="Alasan model">
       <p className="sub">{`Penilaian versi ${entry.version}, dinilai ${fmtTime(entry.assessed_at)}`}</p>
+      {entry.reading_ts != null && <p className="sub">{`Sensor dibaca ${fmtTime(entry.reading_ts)}`}</p>}
+      <NotCurrent reason={entry.stale_reason} />
       {initial && <p className="notice">Ini penilaian awal, bukan yang terakhir.</p>}
       <div aria-live="polite">
         {failed ? <p className="notice warn">Alasan model tidak bisa dimuat. {retry}</p>

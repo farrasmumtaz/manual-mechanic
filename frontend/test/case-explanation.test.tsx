@@ -67,7 +67,7 @@ it('adds the rows of the details up to the component score, and keeps opposing p
   // TS1 nets to zero, so only its two parts show what happened.
   expect(rows.find(([name]) => name === 'TS1')).toEqual(['TS1', '+3,0', '−3,0', '0,0']);
   expect(rows.find(([name]) => name === 'Sensor lainnya')).toEqual(['Sensor lainnya', '+10,0', '0,0', '+10,0']);
-  expect(screen.getByText(/Pada TS1, rata-rata dan naik-turunnya berlawanan arah/)).toBeTruthy();
+  expect(screen.getByText(/Pada TS1, rata-rata dan naik-turunnya menggeser skor ke arah berlawanan/)).toBeTruthy();
   const total = rows[rows.length - 1], parts = rows.slice(1, -1);
   expect(total).toEqual(['Skor komponen', '', '', '91,6']);
   expect(Math.abs(parts.reduce((sum, row) => sum + value(row[3]), 0) - value(total[3]))).toBeLessThan(0.3);
@@ -79,6 +79,23 @@ it('uses the combined value for the direction, also when the parts oppose', asyn
   const items = within(await screen.findByRole('list')).getAllByRole('listitem');
   expect(items.map((item) => item.querySelector('.why-top span')!.textContent)).toEqual(['Mendukung dugaan model', 'Mengurangi dugaan model', 'Mendukung dugaan model']);
   expect(table().find(([name]) => name === 'FS1')).toEqual(['FS1', '+5,0', '−30,0', '−25,0']);
+});
+
+it('keeps the direction of the score apart from the direction of the value', async () => {
+  const one = (sensor_id: string, mean: [number, number, number], std: [number, number, number] = [1, 1, 0]) => { const part = ([observed, reference, contribution]: [number, number, number]) => ({ observed, reference, contribution }); return { sensor_id, mean: part(mean), std: part(std), contribution: mean[2] + std[2] }; };
+  // Flow that dropped raises the leak score; pressure that rose lowers it; vibration counts by its swing.
+  await show(result({ components: [{ ...pump, sensors: [one('FS1', [3, 6.5, 0.4]), one('VS1', [9, 1, 0.01], [0.2, 0.9, 0.3]), one('PS1', [170, 160, -0.2])] }] }));
+  const [flow, vibration, pressure] = within(await screen.findByRole('list')).getAllByRole('listitem').map((item) => item.textContent);
+  expect(flow).toContain('Mendukung dugaan model'); expect(flow).toContain('Nilainya lebih rendah dari contoh sehat');
+  expect(vibration).toContain('Naik-turunnya lebih kecil dari contoh sehat');
+  expect(pressure).toContain('Mengurangi dugaan model'); expect(pressure).toContain('Nilainya lebih tinggi dari contoh sehat');
+});
+
+it('says when the explained reading is no longer the condition now', async () => {
+  const reason = 'data sensor kedaluwarsa (terakhir 3 hari lalu)';
+  await show(result(), [{ ...first, stale_reason: reason }]);
+  expect(await screen.findByText(`Bukan kondisi sekarang: ${reason}.`)).toBeTruthy();
+  expect(screen.getByText(/^Sensor dibaca /)).toBeTruthy();
 });
 
 it('shows the accumulator sensitivity without opening the details', async () => {

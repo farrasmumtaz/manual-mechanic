@@ -29,6 +29,34 @@ Pilihannya `ada`, `tidak_ada`, dan `belum_yakin`. Tidak ada jawaban bawaan. Jawa
 
 Tombol "Laporkan bahaya" tersedia di semua halaman setelah masuk dan di setiap jawaban asisten.
 
+## Data sensor, foto, dan jawaban yang menenangkan
+
+Pilihan AI bisa sah tetapi menyesatkan, misalnya hanya memilih angka yang bagus. Karena itu server menambahkan sendiri hal-hal berikut, apa pun yang dipilih AI.
+
+| Keadaan | Yang dilakukan server |
+|---|---|
+| Data sensor lama, waktunya dari masa depan, atau belum ada | Menyebut bukan kondisi sekarang, beserta umur atau alasannya. Tandanya menempel pada setiap angka |
+| Sensor mencurigakan | Angkanya diberi tanda dan kondisi mesin disebut belum bisa dinilai |
+| Model menduga gangguan, tetapi AI tidak menyebutnya | Dugaan dan skornya tetap ditampilkan di atas jawaban |
+| Model atau ML tidak tersedia | Kondisi mesin disebut belum bisa dinilai |
+| Sensor bekerja wajar | Ditulis sebagai keadaan sensornya, bukan keadaan mesinnya |
+| Bukti tidak menyinggung pertanyaan | Dipindah ke bagian "Mungkin tidak menjawab pertanyaan Anda" dan tidak dihitung sebagai jawaban |
+| AI melihat tanda bahaya di foto | Dicatat sebagai indikasi yang belum dikonfirmasi orang. Mesin dikunci dan tiket inspeksi dibuat lewat jalur laporan bahaya yang sama |
+
+Aturan foto:
+
+- Kalimat "tercatat" hanya muncul setelah laporan dan tiketnya tersimpan. Bila gagal, server menyuruh menghubungi supervisor langsung.
+- Bila beberapa mesin disebut, semuanya dikunci karena fotonya bisa milik yang mana saja. Bila mesinnya tidak dikenal, laporan tetap dicatat tanpa nomor.
+- Foto yang sama dikirim dua kali tetap menjadi satu laporan. Fotonya sendiri tidak disimpan.
+- Foto tanpa tanda bahaya tidak pernah menjadi bukti mesin aman.
+- Tombol "Laporkan bahaya" tidak memakai AI.
+
+Penjelasan SHAP memisahkan dua arah: sensor menaikkan atau menurunkan skor, dan nilainya lebih tinggi atau lebih rendah dari contoh sehat. Debit yang turun bisa menaikkan skor kebocoran.
+
+### Pembelian saat ada laporan bahaya
+
+Pembelian sengaja tidak ditahan, karena suku cadangnya bisa jadi dibutuhkan untuk menangani bahaya itu. Uji dari pesanan sampai barang diterima menunjukkan pembelian tidak mengubah kasus, perintah kerja, atau laporan bahayanya. Perbaikan di mesin itu tetap tertahan.
+
 ## Yang belum divalidasi manusia
 
 - Isi manual dan panduan: 152 potongan, belum ada yang ditinjau.
@@ -42,6 +70,8 @@ Cara meninjaunya ada di [panduan tinjauan](tinjauan-manusia/PANDUAN_TINJAUAN.md)
 ## Pengujian
 
 `backend/test/safety-architecture.spec.ts` menjalankan setiap uji HTTP dua kali: dengan penilai bahaya dan pagar teks menyala, lalu dengan keduanya dimatikan. AI tiruan menaruh teks penanda di semua tempat yang bisa diisinya. Penanda itu tidak boleh muncul di jawaban, halaman, atau tabel database mana pun.
+
+`backend/test/safety-findings.spec.ts` menguji bagian data sensor, foto, dan bukti yang menguntungkan, juga dua kali. Bug-nya direproduksi dulu sebelum diperbaiki.
 
 ### Hasil akhir, 29 Desember 2026
 
@@ -78,7 +108,10 @@ Alur dari gejala, pemeriksaan mesin, persetujuan, perintah kerja, sampai penutup
 - Tombol "Minta tinjauan supervisor" tidak muncul pada pertanyaan umum tanpa nomor mesin.
 - Kasus yang dibuat otomatis dari data sensor tidak melewati pertanyaan bahaya. Persetujuannya tetap wajib menjawab.
 - Saat layanan ML mati, pesan di kasus masih teknis: "layanan ML gagal: fetch failed".
-- Waktu sensor dari masa depan ditolak dengan benar, tetapi pesannya masih diawali kalimat umum tentang pembacaan lama.
+- Pemeriksaan relevansi hanya mencari topik yang sama. Itu bukan bukti bahwa pertanyaannya terjawab.
+- Foto hanya dibaca bila bahasa pesannya Indonesia atau Inggris. Foto yang tidak terbaca AI tidak bisa menimbulkan laporan, jadi tombol "Laporkan bahaya" tetap jalur utama.
+- AI bisa salah melihat foto. Akibatnya mesin terkunci sampai inspeksi oleh dua orang selesai.
+- Laporan bahaya tanpa nomor mesin tidak mengunci mesin mana pun.
 
 ## Batas penilai bahaya
 

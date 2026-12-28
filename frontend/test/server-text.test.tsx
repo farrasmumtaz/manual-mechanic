@@ -25,6 +25,11 @@ const ENTRY: Record<string, string[]> = {
   'Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: {0}.': ['Deviasi pembacaan terbaru terhadap rata-rata kondisi sehat: tekanan {0}, daya motor {1}, debit {2}, suhu {3}, getaran {4}, efisiensi pendingin {5}.'],
   'tekanan {0} bar, daya motor {1} W, debit {2} L/mnt, suhu {3} C, getaran {4} mm/s, efisiensi pendingin {5}%': ['tekanan {0} bar, daya motor {1} W, debit {2} L/mnt, suhu {3}, getaran {4} mm/s, efisiensi pendingin {5}%'],
   'Sensor {0}': ['Sensor Pump-{0}'],
+  'Status unit: {0}\nStatus ini dari sensor, bukan bukti mesinnya aman.': ['Status unit: {0}', 'Status ini dari sensor, bukan bukti mesinnya aman.'],
+  // Which way a sensor moved the score, then where its value stands: two facts, looked up apart.
+  ...Object.fromEntries(['menaikkan', 'menurunkan'].flatMap((way) => ['nilainya', 'naik-turunnya'].map((value) => [`{0} ${way} skor, ${value} {1} contoh sehat`, [`{0} ${way} skor, {1}`]]))),
+  'sama dengan': ['Nilainya sama dengan contoh sehat', 'Naik-turunnya sama dengan contoh sehat'], 'lebih tinggi dari': ['Nilainya lebih tinggi dari contoh sehat'], 'lebih rendah dari': ['Nilainya lebih rendah dari contoh sehat'],
+  'lebih besar dari': ['Naik-turunnya lebih besar dari contoh sehat'], 'lebih kecil dari': ['Naik-turunnya lebih kecil dari contoh sehat'],
   'Prediksi normal ({0}%), anomali=ya.': ['Prediksi {0} ({1}%), anomali=ya.'],
   'Prediksi normal ({0}%), anomali=tidak.': ['Prediksi {0} ({1}%), anomali=tidak.'],
   '{0} berstatus identitas unverified.': ['{0} berstatus identitas {1}.'],
@@ -61,7 +66,7 @@ describe('server sentences', () => {
       'agent/agent.service.ts: adviceFor(kinds)', 'agent/agent.service.ts: an.error', 'agent/agent.service.ts: data.error',
       "agent/agent.service.ts: flags.join('; ')", 'agent/agent.service.ts: keep ? c.summary : summary', "agent/agent.service.ts: known.state.danger_level === 'potensi' ? POTENTIAL : DANGER", "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: reason[hold]', 'agent/agent.service.ts: s', 'agent/agent.service.ts: sensorNotice(order.id, pumpId, bad)', 'agent/agent.service.ts: sensorNotice(wo.id, pumpId, bad)', 'agent/agent.service.ts: state.question', 'agent/agent.service.ts: warning',
       // A source line, an options object and a blocker that procurement already wrote.
-      'agent/answer-contract.ts: hit.citation', "agent/answer-contract.ts: text.replace(/\\.$/, '')", 'agent/answer-contract.ts: { hit, pump_id: null }',
+      'agent/answer-contract.ts: hit.citation', "agent/answer-contract.ts: text.replace(/\\.$/, '')", 'agent/answer-contract.ts: { hit, pump_id: null, searched }',
       // The codes the AI chose from the server's own list.
       'agent/llm.service.ts: [choice.hasil, ...choice.kartu, ...choice.bukti, ...choice.kemungkinan, ...choic',
       // Written in planAdvice, domain.ts.
