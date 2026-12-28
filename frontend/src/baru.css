@@ -413,17 +413,18 @@
 @media (max-width: 1360px) { .danger-report-btn .label-long { display: none; } .danger-report-btn .label-short { display: inline; } }
 @media (max-width: 900px) { .danger-report-btn { min-height: 44px; padding: 0 12px; gap: 5px; } }
 /* Small phones: the decorative logo, then the button's icon, give way so the bar stays one row. */
-@media (max-width: 385px) { .topbar-logo { display: none; } }
-/* An owner or supervisor also has the plan and account buttons. On the smallest phones the plan stays reachable through search. */
-@media (max-width: 430px) {
+@media (max-width: 430px) { .topbar-logo { display: none; } }
+/* On phones the search box is an icon, so its label is never cut off. An owner or supervisor also has the plan and account buttons. On the smallest phones the plan stays reachable through search. */
+@media (max-width: 479px) {
   .topbar-in:has(.account-menu) { gap: 3px; padding-inline: 8px; }
   .topbar-in:has(.account-menu) .topbar-logo { display: none; }
-  .topbar-in:has(.account-menu) .palette-trigger { flex: none; width: 40px; padding: 0; justify-content: center; }
-  .topbar-in:has(.account-menu) .palette-trigger .label-short, .topbar-in:has(.account-menu) .danger-report-btn svg { display: none; }
-  .topbar-in:has(.account-menu) .danger-report-btn { margin-left: auto; padding: 0 9px; }
+  .palette-trigger { flex: none; width: 40px; padding: 0; justify-content: center; margin-left: 0; }
+  .palette-trigger .label-short, .topbar-in:has(.account-menu) .danger-report-btn svg { display: none; }
+  .danger-report-btn { margin-left: auto; }
+  .topbar-in:has(.account-menu) .danger-report-btn { padding: 0 9px; }
 }
-@media (max-width: 345px) { .topbar-in:has(.account-menu) .topbar-plan { display: none; } }
-@media (max-width: 345px) { .danger-report-btn { padding: 0 8px; } .danger-report-btn svg { display: none; } }
+@media (max-width: 355px) { .topbar-in:has(.account-menu) .topbar-plan { display: none; } }
+@media (max-width: 355px) { .danger-report-btn { padding: 0 8px; } .danger-report-btn svg { display: none; } }
 .sheet .form-stack :is(.sel, .input) { width: 100%; min-width: 0; }
 
 /* Pertanyaan bahaya: tanpa pilihan bawaan, baris cukup tinggi untuk jari bersarung. */
