@@ -38,8 +38,11 @@ describe('Halaman mesin', () => {
     show(ov(critical), { onOpenCase: open });
     expect(screen.queryByRole('heading', { name: 'Sensor mesin normal' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+    expect(diagnose).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai pemeriksaan' }));
     await waitFor(() => expect(open).toHaveBeenCalledWith('C-002'));
-    expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
+    expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false, 'tidak_ada');
   });
 
   it('names every degraded part, not only the one in the title', () => {

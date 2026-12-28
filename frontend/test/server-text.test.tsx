@@ -35,6 +35,10 @@ const ENTRY: Record<string, string[]> = {
   // The list behind it starts on a new line, and each line is looked up on its own.
   'Laporan bahaya aktif, dahulukan inspeksinya: {0}.{1}': ['Laporan bahaya aktif, dahulukan inspeksinya: {0}.'],
   'Tidak ada gangguan pada unit yang datanya tersedia.{0}': ['Tidak ada gangguan pada unit yang datanya tersedia.'],
+  // A reason code, not a sentence.
+  'Alasan: tidak_memilih.': ['Alasan: {0}.'],
+  // Label and value are looked up apart, see chatReply.ts.
+  '{0}: {1} {2} (kondisi sehat {3} {4})': ['Tekanan', 'Daya motor', 'Debit', 'Suhu', 'Getaran', 'Efisiensi pendingin', 'Daya pendingin', 'Efisiensi sistem', 'kondisi sehat {0}'],
   // The preview shows the first words as the subject.
   'PERSETUJUAN DIPERLUKAN {0}: {1}. Buka dashboard untuk menyetujui atau menolak.': ['{0}: {1}. Buka dashboard untuk menyetujui atau menolak.'],
 };
@@ -55,7 +59,10 @@ describe('server sentences', () => {
     expect([...unknown].sort()).toEqual([
       'agent/agent.service.ts: an.error', 'agent/agent.service.ts: data.error',
       "agent/agent.service.ts: flags.join('; ')", 'agent/agent.service.ts: keep ? c.summary : summary', "agent/agent.service.ts: known.state.danger_level === 'potensi' ? POTENTIAL : DANGER", "agent/agent.service.ts: notes.join('; ')", 'agent/agent.service.ts: reason[hold]', 'agent/agent.service.ts: s', 'agent/agent.service.ts: sensorNotice(order.id, pumpId, bad)', 'agent/agent.service.ts: sensorNotice(wo.id, pumpId, bad)', 'agent/agent.service.ts: state.question', 'agent/agent.service.ts: warning',
-      'agent/llm.service.ts: check(res.text.slice(0, 600), BLOCKED_NOTE).text',
+      // A source line, an options object and a blocker that procurement already wrote.
+      'agent/answer-contract.ts: hit.citation', "agent/answer-contract.ts: text.replace(/\\.$/, '')", 'agent/answer-contract.ts: { hit, pump_id: null }',
+      // The codes the AI chose from the server's own list.
+      'agent/llm.service.ts: [choice.hasil, ...choice.kartu, ...choice.bukti, ...choice.kemungkinan, ...choic',
     ]);
   });
 });

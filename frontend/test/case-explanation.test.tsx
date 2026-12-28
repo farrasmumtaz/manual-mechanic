@@ -193,6 +193,7 @@ it('leaves the case page itself untouched when the explanation fails', async () 
   const load = vi.spyOn(api, 'caseExplanation').mockRejectedValue(new Error('mati'));
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const approve = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(approve.hasAttribute('disabled')).toBe(false));
   expect(load).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: 'Lihat alasan model' }));

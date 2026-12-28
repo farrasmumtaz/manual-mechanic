@@ -350,3 +350,8 @@ export const KIND_ADVICE: Partial<Record<DangerKind, string>> = {
   cedera: 'Hubungi pertolongan medis sekarang.',
 };
 export const adviceFor = (kinds: DangerKind[]) => kinds.flatMap((kind) => KIND_ADVICE[kind] ?? []);
+
+/** Jawaban wajib atas "Ada bahaya sekarang?" saat membuat kasus dan menyetujui rencana. Tidak ada nilai bawaan. */
+export const DANGER_NOW = ['ada', 'tidak_ada', 'belum_yakin'] as const;
+export type DangerNow = typeof DANGER_NOW[number];
+export const DANGER_NOW_REQUIRED = 'Pilih dulu jawaban untuk pertanyaan "Ada bahaya sekarang?".';

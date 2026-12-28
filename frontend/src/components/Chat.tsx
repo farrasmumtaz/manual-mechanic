@@ -3,6 +3,7 @@ import { api } from '../api';
 import type { ChatImage, ChatMsg } from '../types';
 import { CaseBadge, RiskBadge } from './ui';
 import { errorMessage } from '../usePolling';
+import { useAction } from '../useAction';
 import Markdown from 'react-markdown';
 import { readChat, retainChatMessages, writeChat } from '../chatSession';
 import { useUnsavedChanges } from '../useUnsavedChanges';
@@ -18,10 +19,19 @@ const QUESTIONS = ['Bagaimana kondisi semua mesin?', 'Berapa stok seal kit pompa
 const SAFETY = 'Bila ada api, asap, semburan, orang terluka, atau mesin bergerak sendiri, jangan menunggu jawaban di sini. Hentikan mesin bila aman, jauhkan orang, dan hubungi supervisor langsung.';
 const SLOW_MS = 8000;
 
-export default function Chat({ username, useLlm, onOpenCase, onChanged }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void }) {
+/** An answer never holds permission or work steps, so the person who may decide is one press away. */
+function ReviewButton({ pumpId, question }: { pumpId: string; question: string }) {
+  const { busy, error, run } = useAction();
+  const [order, setOrder] = useState('');
+  if (order) return <p className="sub" role="status">{`Permintaan tinjauan tercatat di ${order}. Kalau mendesak, hubungi supervisor langsung.`}</p>;
+  return <><button type="button" className="btn sm" disabled={busy} onClick={() => void run(async () => setOrder((await api.requestReview(pumpId, question)).work_order_id))}>{busy ? 'Mengirim…' : 'Minta tinjauan supervisor'}</button>
+    {error && <p className="form-error" role="alert">{error}</p>}</>;
+}
+
+export default function Chat({ username, useLlm, onOpenCase, onChanged, onReportDanger }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void; onReportDanger?: () => void }) {
   const [saved] = useState(() => readChat(username));
   const [msgs, setMsgs] = useState<ChatMsg[]>(saved.messages.length ? saved.messages : [
-    { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari panduan di buku manual. Perbaikan tetap menunggu keputusan supervisor.' },
+    { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari bagian manual yang terkait. Perbaikan tetap menunggu keputusan supervisor.' },
   ]);
   const [text, setText] = useState(saved.draft);
   const [busy, setBusy] = useState(false);
@@ -70,7 +80,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
   };
 
   const send = async (t: string) => {
-    const m = t.trim() || (attachment ? 'Jelaskan kondisi yang terlihat pada gambar ini dan langkah pemeriksaannya.' : '');
+    const m = t.trim() || (attachment ? 'Jelaskan kondisi yang terlihat pada gambar ini.' : '');
     if (!m || sending.current || readingImage || (attachment && !useLlm)) return;
     const sentAttachment = attachment;
     sending.current = true;
@@ -118,6 +128,10 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged }: { user
                   {!m.actionSummary && <button className="btn sm" onClick={() => onOpenCase((m.case?.id ?? m.caseId)!)}>Buka masalah {m.case?.id ?? m.caseId}</button>}
                 </div>
               )}
+              {m.from === 'agent' && (m.case?.pump_id || onReportDanger) && <div className="row wrap msg-actions">
+                {onReportDanger && <button type="button" className="btn sm danger" onClick={onReportDanger}>Laporkan bahaya</button>}
+                {m.case?.pump_id && <ReviewButton pumpId={m.case.pump_id} question={msgs.slice(0, i).reverse().find((item) => item.from === 'user')?.text.slice(0, 500) ?? ''} />}
+              </div>}
             </div>
           ))}
           {busy && <div className="msg agent sub">Asisten sedang mencari jawaban…</div>}

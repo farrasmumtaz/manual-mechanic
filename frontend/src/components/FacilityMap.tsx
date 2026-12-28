@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { api } from '../api';
+import { api, type DangerNow } from '../api';
+import { DangerNowSheet } from './DangerNowField';
 import { queryClient } from '../queryClient';
 import { errorMessage } from '../usePolling';
 import type { Overview } from '../types';
@@ -62,6 +63,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
   const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [asking, setAsking] = useState<string | null>(null);
   const [analysisError, setAnalysisError] = useState('');
   const [analysisElapsedSec, setAnalysisElapsedSec] = useState(0);
   const pendingAnalysis = useRef(false);
@@ -239,10 +241,11 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     }
   };
 
-  const analyze = async (id: string) => {
+  const analyze = async (id: string, dangerNow: DangerNow) => {
+    setAsking(null);
     if (pendingAnalysis.current) return;
     pendingAnalysis.current = true; setAnalyzing(true); setAnalysisError('');
-    try { const result = await api.diagnose(id, '', false); onChanged?.(); if (mounted.current) onOpenCase(result.id); }
+    try { const result = await api.diagnose(id, '', false, dangerNow); onChanged?.(); if (mounted.current) onOpenCase(result.id); }
     catch (error: unknown) { if (mounted.current) setAnalysisError(errorMessage(error)); }
     finally { pendingAnalysis.current = false; if (mounted.current) setAnalyzing(false); }
   };
@@ -270,6 +273,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   }), [isExplodedView]);
 
   return <div className="page facility-page">
+    {asking && <DangerNowSheet pumpId={asking} onClose={() => setAsking(null)} onConfirm={(value) => void analyze(asking, value)} />}
     <div className="page-head"><div><h1>Ruang kendali</h1><p>Pilih mesin untuk melihat bagian dalamnya.{!demoRole && (ov.simulator || ov.ml.source === 'demo_synthetic') && ' Data sensornya dari simulasi.'}</p></div>
       {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString(locale())}</time></span>)}</div>
     {!ov.ml.ok && <div className="notice bad">Pemeriksaan otomatis sedang tidak tersedia. Kondisi di peta bisa jadi sudah lama.</div>}
@@ -371,7 +375,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Yang tidak wajar:</b> {translateList(pump.status.flags, '; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
-              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => void analyze(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
+              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => setAsking(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
               <button className="btn sm" onClick={() => onOpenUnit(pump.id)}>Lihat detail mesin</button>
             </div>
 

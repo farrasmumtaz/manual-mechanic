@@ -52,7 +52,7 @@ describe('broken machine inside a demo session', () => {
   ];
 
   /** Persetujuan supervisor untuk versi penilaian yang sedang tampil. */
-  const approveShown = async (client: Client, id: string) => post(client, `/cases/${id}/approve`, { version: (await client.get(`/api/cases/${id}`).expect(200)).body.approval.version });
+  const approveShown = async (client: Client, id: string) => post(client, `/cases/${id}/approve`, { version: (await client.get(`/api/cases/${id}`).expect(200)).body.approval.version, danger_now: 'tidak_ada' });
 
   it('shows the same fault everywhere, waits for the supervisor, then removes everything on reset', async () => {
     const before = await operational();
@@ -71,7 +71,7 @@ describe('broken machine inside a demo session', () => {
     expect(valve).toBeDefined();
     expect(valve.health_status ?? valve.status).not.toBe('normal');
 
-    const diagnosed = (await post(a.client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+    const diagnosed = (await post(a.client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
     expect(diagnosed).toMatchObject({ status: 'menunggu_persetujuan', fault: 'valve', risk: 'tinggi' });
     expect(await db.client.workOrder.count({ where: { demo_session_id: a.id } })).toBe(0);
 
@@ -108,7 +108,7 @@ describe('broken machine inside a demo session', () => {
   it('lets several visitors approve the same fault while the technician also has a real job', async () => {
     const first = await start('normal_procurement');
     const approve = async (client: Client) => {
-      const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+      const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
       await supervisor(client);
       expect((await approveShown(client, id)).body.status).toBe('disetujui_dijalankan');
     };

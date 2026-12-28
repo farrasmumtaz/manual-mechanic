@@ -201,7 +201,7 @@ describe('GET /cases/:id/explanation', () => {
   it('menjelaskan kasus, hanya untuk sesinya sendiri, tanpa menulis apa pun atau memanggil Gemini', async () => {
     const owner = await start('normal_procurement'), other = await start('stock_sufficient');
     const calls = jest.spyOn(global, 'fetch');
-    const kase = (await post(owner, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+    const kase = (await post(owner, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
     expect(calls.mock.calls.some(([url]) => String(url).includes('/explain'))).toBe(false);
 
     const before = await everything();
@@ -221,7 +221,7 @@ describe('GET /cases/:id/explanation', () => {
     expect((await owner.get(`/api/cases/${kase.id}/explanation`).expect(200)).body).toMatchObject({ availability: 'unavailable', reason: 'service_unavailable' });
     await post(owner, '/demo/sessions/role', { role: 'supervisor' }).expect(201);
     const { approval } = (await owner.get(`/api/cases/${kase.id}`).expect(200)).body;
-    expect((await post(owner, `/cases/${kase.id}/approve`, { version: approval.version }).expect(201)).body.status).toBe('disetujui_dijalankan');
+    expect((await post(owner, `/cases/${kase.id}/approve`, { version: approval.version, danger_now: 'tidak_ada' }).expect(201)).body.status).toBe('disetujui_dijalankan');
     expect(broken).toHaveBeenCalled();
   });
 
@@ -234,11 +234,11 @@ describe('GET /cases/:id/explanation', () => {
         return identified ? { model_fingerprint, background_fingerprint, explainer_version, ...plain } : plain;
       });
       const client = await start('normal_procurement');
-      const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+      const { id } = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
       expect(!!latestAssessment((await cases.get(id))!.state)!.provenance).toBe(identified);
       await post(client, '/demo/sessions/role', { role: 'supervisor' }).expect(201);
       const { approval } = (await client.get(`/api/cases/${id}`).expect(200)).body;
-      const approved = (await post(client, `/cases/${id}/approve`, { version: approval.version }).expect(201)).body;
+      const approved = (await post(client, `/cases/${id}/approve`, { version: approval.version, danger_now: 'tidak_ada' }).expect(201)).body;
       const orders = (await client.get('/api/work-orders').expect(200)).body, purchases = (await client.get('/api/purchase-requests').expect(200)).body;
       expect(orders).toHaveLength(1);
       expect(purchases).toHaveLength(1);
@@ -261,7 +261,7 @@ describe('GET /cases/:id/explanation', () => {
 
   it('penilaian terakhir yang gagal tidak diganti diam-diam dengan yang pertama; kasus lama tidak diubah', async () => {
     const owner = await start('normal_procurement');
-    const { id } = (await post(owner, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+    const { id } = (await post(owner, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
     const { state } = (await cases.get(id))!;
     const first = latestAssessment(state)!;
     await db.client.maintenanceCase.update({ where: { id }, data: { state: { ...state, assessments: [first, { ...first, id: 'gagal', version: 2, status: 'sensor_invalid' }] } } });

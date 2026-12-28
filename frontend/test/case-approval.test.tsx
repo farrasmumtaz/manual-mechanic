@@ -32,6 +32,7 @@ afterEach(async () => { cleanup(); queryClient.clear(); vi.restoreAllMocks(); vi
 
 const approveButton = async () => {
   const button = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false));
   return button;
 };
@@ -40,7 +41,7 @@ it('approves exactly the plan version on screen', async () => {
   const approve = vi.spyOn(api, 'approve').mockResolvedValue({ ...base, status: 'gagal', summary: 'x' });
   open({ ...base, approval: { ...ready, version: 7 } });
   fireEvent.click(await approveButton());
-  await waitFor(() => expect(approve).toHaveBeenCalledWith('C-001', 7));
+  await waitFor(() => expect(approve).toHaveBeenCalledWith('C-001', { version: 7, danger_now: 'tidak_ada' }));
 });
 
 it.each([['id', 'Katup lambat bereaksi', 'bermasalah bersamaan'], ['en', 'valve', 'Several parts show problems']] as const)('shows every degraded part of a multiple-fault case (%s)', async (language, part, notice) => {
@@ -55,7 +56,7 @@ it.each([
   ['stale', 'Data sensor terlalu lama'], ['danger', 'laporan bahaya'], ['sensor_invalid', 'Sensor mesin ini perlu diperiksa'], ['recovered', 'bukan bukti mesin sudah diperbaiki'],
   ['unavailable', 'belum bisa dipastikan'], ['unversioned', 'perlu diperiksa dulu'], ['no_plan', 'Belum ada rencana'],
 ] as const)('offers only a new check while the plan is held (%s)', async (hold, text) => {
-  const approve = vi.spyOn(api, 'approve').mockResolvedValue({ ...base, approval: { version: null, ready: false, hold, changes: [] }, hold, message: 'x' });
+  const approve = vi.spyOn(api, 'approve'), recheck = vi.spyOn(api, 'recheck').mockResolvedValue({ ...base, approval: { version: null, ready: false, hold, changes: [] }, hold, message: 'x' });
   open({ ...base, approval: { version: null, ready: false, hold, changes: [] } });
   const check = await screen.findByRole('button', { name: 'Periksa kondisi terbaru' });
   expect(screen.queryByRole('button', { name: /Tugaskan/ })).toBeNull();
@@ -63,7 +64,8 @@ it.each([
   fireEvent.click(check);
   await waitFor(() => expect(flash).toHaveBeenCalledWith('Kondisi terbaru sudah diperiksa. Rencana belum bisa disetujui.'));
   // No version is sent, so the server can only check and never carry anything out.
-  expect(approve).toHaveBeenCalledWith('C-001');
+  expect(recheck).toHaveBeenCalledWith('C-001');
+  expect(approve).not.toHaveBeenCalled();
   expect(screen.queryByText('Perintah kerja dibuat')).toBeNull();
 });
 
@@ -87,7 +89,7 @@ it('shows once what changed when an approval is held, then approves the new vers
   expect(screen.queryByRole('alert')).toBeNull();
   expect(flash).not.toHaveBeenCalled();
   fireEvent.click(await approveButton());
-  await waitFor(() => expect(approve).toHaveBeenLastCalledWith('C-001', 2));
+  await waitFor(() => expect(approve).toHaveBeenLastCalledWith('C-001', { version: 2, danger_now: 'tidak_ada' }));
 });
 
 it('still says why when a held approval has nothing else to show', async () => {

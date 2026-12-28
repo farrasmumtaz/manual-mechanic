@@ -37,6 +37,7 @@ export interface CaseReportInput {
     confidence?: number | null;
     risk?: string | null;
     summary?: string | null;
+    legacy_ai_text?: boolean;
     mode?: string | null;
     created_at?: number | null;
     updated_at?: number | null;
@@ -284,7 +285,7 @@ export function buildCaseReport(input: CaseReportInput): CaseReport {
     '',
     '### 1. Ringkasan Kasus',
     '',
-    kase.summary?.trim() || 'Ringkasan kasus belum tersedia.',
+    kase.legacy_ai_text ? 'Catatan AI lama, bukan petunjuk kerja. Buka kasusnya untuk membacanya.' : kase.summary?.trim() || 'Ringkasan kasus belum tersedia.',
     '',
     '### 2. Hasil Machine Learning',
     '',

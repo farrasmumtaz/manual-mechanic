@@ -1,5 +1,5 @@
 import { Injectable, Optional } from '@nestjs/common';
-import { FAULT_LABEL, FAULT_PART, FAULT_QUERY, now } from '../../domain';
+import { COMP_KEYS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, now } from '../../domain';
 import { ModelGatewayService } from '../../llm/model-gateway.service';
 import { ToolsService } from '../../tools/tools.service';
 import {
@@ -8,13 +8,17 @@ import {
   type AdaptivePlan,
 } from '../adaptive-planner';
 import { CaseStore } from '../case.store';
+import { publicHit, QUESTIONS } from '../material';
 import { analyzeEvidence, type EvidenceSummary } from '../evidence.analyzer';
 import { retrieveSimilarCases, type CbrCaseRecord, type CbrResult } from '../cbr/cbr.engine';
 import { InternalMessageDispatcher, type CommunicationSummary } from './message-bus';
 import { runSpecialistLlmStep } from './specialist-runner';
 import { collectScientificEvidence, type ScientificContext } from './scientific-evidence';
 import {
+  CONFLICT_CODES,
   discoverAuthorizedCapabilities,
+  GAP_CODES,
+  NEXT_ACTIONS,
   parseAndValidateStrategicProposal,
   type StrategicDecision,
   type StrategicTerminationStatus,
@@ -192,7 +196,9 @@ export class MultiAgentOrchestrator {
           res.evidence_refs,
         );
       }
-      tasks.push(res);
+      // Yang tersimpan dan keluar lewat API mengikuti aturan materi yang sama. Pemeriksaan di atas tetap memakai isi lengkapnya.
+      const { scientific_context: _context, manual_hits: hits, ...rest } = res.structured_result;
+      tasks.push({ ...res, structured_result: { ...rest, ...(hits ? { manual_hits: hits.map(publicHit) } : {}) } });
       trace.push({
         task_id: task.task_id,
         agent_id: res.assigned_agent,
@@ -265,7 +271,7 @@ export class MultiAgentOrchestrator {
         const orchReq = {
           systemInstruction:
             effectiveMode === 'llm_centric'
-              ? `You are the ManualMechanic Strategic Orchestrator. Return ONLY a JSON object with fields: decision_type, investigation_goal, selected_specialists, selected_tools, used_evidence_refs, decision_summary, termination_status. Capability labels (descriptive only, NOT tool names): ${capList}. selected_specialists must contain only keys from specialist_tools; selected_tools must contain only tool names listed for those specialists.\nspecialist_tools=${JSON.stringify(specialistTools)}\nretrieved_evidence_refs=${JSON.stringify(retrievedEvidenceRefs)}\nused_evidence_refs must be a subset of retrieved_evidence_refs (an empty array is allowed). Do not invent evidence references or claim checks have already run. Never request write tools, override verification, or expose private reasoning.`
+              ? `You are the ManualMechanic Strategic Orchestrator. Return ONLY a JSON object with fields: decision_type, selected_specialists, selected_tools, used_evidence_refs, proposed_hypotheses, missing_evidence, conflicting_evidence, proposed_next_action, clarification_request, termination_status. Every value must be an identifier from the lists below; sentences are discarded. proposed_hypotheses: ${COMP_KEYS.join(', ')}. missing_evidence: ${GAP_CODES.join(', ')}. conflicting_evidence: ${CONFLICT_CODES.join(', ')}. proposed_next_action: ${NEXT_ACTIONS.join(', ')}. clarification_request: one key of ${JSON.stringify(QUESTIONS)}. Capability labels (descriptive only, NOT tool names): ${capList}. selected_specialists must contain only keys from specialist_tools; selected_tools must contain only tool names listed for those specialists.\nspecialist_tools=${JSON.stringify(specialistTools)}\nretrieved_evidence_refs=${JSON.stringify(retrievedEvidenceRefs)}\nused_evidence_refs must be a subset of retrieved_evidence_refs (an empty array is allowed). Do not invent evidence references or claim checks have already run. Never request write tools, override verification, or expose private reasoning.`
               : 'You are the ManualMechanic Orchestrator planning assistant. Suggest a brief strategic focus only. Never approve actions, bypass verification, or invoke write tools.',
           messages: [
             {

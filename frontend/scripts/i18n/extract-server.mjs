@@ -6,16 +6,17 @@ import ts from 'typescript';
  * Sentences the server writes into the system's step notes, the email previews and the assistant's answers.
  * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
  */
-const FILES = ['agent/agent.service.ts', 'agent/danger.ts', 'agent/output-gate.ts', 'agent/assessment.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
+const FILES = ['agent/agent.service.ts', 'agent/danger.ts', 'agent/output-gate.ts', 'agent/assessment.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/answer-contract.ts', 'agent/material.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'domain.ts'];
 /** Lookup tables whose values end up inside a sentence. */
-const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION', 'KIND_ADVICE', 'HAZARD_LABEL']);
+const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION', 'KIND_ADVICE', 'HAZARD_LABEL', 'QUESTIONS', 'status']);
 /** Sentences shared by several server files. */
 const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED', 'POTENTIAL', 'POTENTIAL_QUESTION', 'UNCLEAR', 'LOCKED', 'INFO_ONLY', 'LANGUAGE_NOTICE', 'BLOCKED', 'BLOCKED_NOTE', 'DANGER_HOLD', 'UNKNOWN_UNIT_ORDER',
-  'REPORT_QUEUED', 'REPORT_SIMULATED', 'REPORT_UNCONFIRMED', 'REPORT_UNKNOWN_UNIT', 'STALE_NOTICE', 'IMAGE_LANGUAGE', 'SENSOR_ONLY', 'ASK_TECHNICIAN']);
+  'REPORT_QUEUED', 'REPORT_SIMULATED', 'REPORT_UNCONFIRMED', 'REPORT_UNKNOWN_UNIT', 'STALE_NOTICE', 'IMAGE_LANGUAGE', 'SENSOR_ONLY', 'ASK_TECHNICIAN',
+  'NOTE', 'NO_MATERIAL', 'NO_PROCEDURE', 'NO_PERMISSION', 'OFF_TOPIC', 'SERVER_ONLY', 'CHECK_ORDER', 'SOURCES_ONLY', 'SOURCES_READ', 'CARD_CLOSED', 'SAFE_ANSWERING', 'DANGER_NOW_REQUIRED', 'NO_STEPS', 'PASSAGES_FOUND']);
 /** Functions whose return value is shown as a sentence. */
-const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
+const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'serverAnswer', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice']);
 /** Object fields shown as a sentence, by the file that writes them. */
-const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'], 'tools/tools.service.ts': ['error', 'notice'] };
+const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/material.ts': ['text'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'], 'tools/tools.service.ts': ['error', 'notice'] };
 /** Written by a person, a language model or a manual, so there is no fixed sentence to translate. */
 const FREE_TEXT = new Set(['text', 'note', '...found', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
 
@@ -113,6 +114,9 @@ export function extractServer(root) {
         const call = node.expression.getText();
         if (/(^|\.)trace\.add$|^this\.add$/.test(call)) { take(node.arguments[1]); if (node.arguments[2] && !/^short\(/.test(node.arguments[2].getText())) take(node.arguments[2]); }
         if (call === 'conflict') take(node.arguments[0]);
+        // One fact of an answer: add('sensor', '…'). A card: system('K-…', title, text) or concept('K-…', title, …sources).
+        if (call === 'add' && name === 'agent/answer-contract.ts') take(node.arguments[1]);
+        if (name === 'agent/material.ts' && (call === 'system' || call === 'concept')) node.arguments.slice(1, call === 'system' ? 3 : 2).forEach(take);
         if (call === 'askApproval') take(node.arguments[2]);
         if (/^(notes|flags|acts)\.push$/.test(call)) take(node.arguments[0]);
       }

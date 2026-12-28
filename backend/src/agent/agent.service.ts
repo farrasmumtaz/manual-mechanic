@@ -5,7 +5,7 @@ import { ChatImageDto, type ChatLanguage, validateChatImage } from '../api/chat.
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { visibleInventory } from '../procurement/visible-inventory';
-import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, manualAdvice, QUESTION, UNIT_MENTION, now, staleReading, supportingHits, verifiedManual } from '../domain';
+import { asksForInformation, assessRisk, complaintFrom, FAULT_LABEL, FAULT_PART, FAULT_QUERY, FAULT_SKILL, planAdvice, QUESTION, UNIT_MENTION, now, staleReading, supportingHits } from '../domain';
 import { classifyStatusState, StatusStore } from '../monitor/status.store';
 import { SimService } from '../sim/sim.service';
 import type { Hit } from '../rag/rag.service';
@@ -22,8 +22,10 @@ import {
 } from './evidence.analyzer';
 import { areaOutsideModel, clarifyingQuestion, escalationReason, ESCALATION_FAILED, inspectionOrder, multipleFaults, nextStep, rank, sensorNotice, sensorOrder, symptomUnexplained } from './decision.policy';
 import { LlmService } from './llm.service';
-import { adviceFor, assessDanger, canonical, DANGER, DANGER_UNIT, type DangerAssessment, type DangerKind, INFO_ONLY, isHazard, isSupportedText, LANGUAGE_NOTICE, LOCKED, OTHER_UNIT, POTENTIAL, POTENTIAL_QUESTION, UNCLEAR, urgentSign } from './danger';
+import { adviceFor, assessDanger, canonical, DANGER, DANGER_UNIT, type DangerAssessment, type DangerKind, type DangerNow, INFO_ONLY, isHazard, isSupportedText, LANGUAGE_NOTICE, LOCKED, OTHER_UNIT, POTENTIAL, POTENTIAL_QUESTION, UNCLEAR, urgentSign } from './danger';
 import { applyEvidence, type Area, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, weighHypotheses } from './observation';
+import { publicHit, showPassages } from './material';
+import { NOTE } from './answer-contract';
 import { demoSessionId } from '../demo-scope';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
@@ -32,8 +34,8 @@ const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 const KEY_SENSORS: [string, string][] = [['PS1', 'tekanan'], ['EPS1', 'daya motor'], ['FS1', 'debit'], ['TS1', 'suhu'], ['VS1', 'getaran'], ['CE', 'efisiensi pendingin']];
 
 export { applyEvidence };
-const quote = (hits: Hit[]) => hits.map((hit, i) => `${i + 1}. ${hit.text}\nSumber: ${hit.citation}`).join('\n\n');
 
+export const PASSAGES_FOUND = 'Bagian manual yang paling cocok dengan pertanyaan ini:';
 /** Notifikasi yang masuk antrean belum tentu sampai, dan yang disimulasikan pasti tidak sampai. */
 export const REPORT_QUEUED = 'Laporan bahaya tercatat. Pesan ke supervisor masih dalam antrean dan belum tentu sudah dibaca. Hubungi supervisor langsung bila belum ada jawaban.';
 export const REPORT_SIMULATED = 'Laporan bahaya tercatat di aplikasi, tetapi pesan ke supervisor tidak dikirim (simulasi). Hubungi supervisor langsung.';
@@ -314,6 +316,20 @@ export class AgentService {
     return this.answerInTime(this.reportAll(pump_id ? [pump_id] : [], text, level, kinds, !pump_id), level, kinds);
   }
 
+  /** Jawaban "ada" atau "belum yakin" langsung menjadi laporan bahaya, tanpa menunggu detektor bahasa. */
+  async declareDanger(pumpId: string | null, declared: Exclude<DangerNow, 'tidak_ada'>, context: string, by: string): Promise<{ reply: string; case: any }> {
+    const level = declared === 'ada' ? 'aktif' : 'potensi';
+    const text = [`Pernyataan ${by}: ${declared === 'ada' ? 'ada bahaya sekarang' : 'belum yakin aman'}`, context.trim()].filter(Boolean).join('. ');
+    return this.answerInTime(this.reportAll(pumpId ? [pumpId] : [], text, level, [], !pumpId), level, []);
+  }
+  async recordNoDanger(c: any, by: string, role: string) { if (c?.id) await this.audit(c, by, role, 'danger_declared', 'success', { changes: { danger_now: 'tidak_ada' } }); }
+
+  async requestReview(pumpId: string, question = '') {
+    if (!(await this.tools.getPump(pumpId))) return { error: `${pumpId} tidak terdaftar.` };
+    const saved = await this.tools.escalate_to_senior({ pump_id: pumpId, summary: `Pengguna meminta tinjauan supervisor lewat asisten.${question.trim() ? ` Pertanyaan: ${question.trim()}` : ''}` });
+    return 'error' in saved ? { error: 'Permintaan tinjauan belum tersimpan. Hubungi supervisor langsung.' } : { work_order_id: saved.work_order.id, notification: 'status' in saved.notification ? saved.notification.status : null };
+  }
+
   /** Laporan tetap diproses di belakang; yang dijawab hanya hal yang sudah pasti. */
   private answerInTime(report: Promise<any>, level: 'aktif' | 'potensi', kinds: DangerKind[]): Promise<any> {
     let timer: NodeJS.Timeout;
@@ -383,8 +399,7 @@ export class AgentService {
 
   private adviceFrom(man: any): string {
     if (!man.results?.length) return '';
-    const verified = verifiedManual<Hit>(man.results);
-    return verified ? manualAdvice(verified.text) : 'Referensi umum tersedia. Periksa identitas komponen dan manual yang berlaku bersama teknisi.';
+    return planAdvice(man.results);
   }
 
   private buildQualitativeHypotheses(
@@ -505,7 +520,7 @@ export class AgentService {
         model: validatedComponent.model,
         series: validatedComponent.series,
       } : null,
-      manualHits: manualResults,
+      manualHits: manualResults.map(publicHit),
       historyCases: hist.cases ?? [],
       hasTechnicalVerification: !!techVerification,
       risk,
@@ -739,7 +754,7 @@ export class AgentService {
     }
 
     const elsewhere = (rec.similar ?? []).find((h: { fault?: string; pump_id?: string }) => h.fault === label && h.pump_id !== pumpId);
-    if (!rec.cases?.length && elsewhere) trace.add('reasoning', 'Pengalaman terverifikasi dari unit lain', `${elsewhere.citation} (${elsewhere.pump_id}): ${elsewhere.text}`);
+    if (!rec.cases?.length && elsewhere) trace.add('reasoning', 'Pengalaman terverifikasi dari unit lain', `${elsewhere.citation} (${elsewhere.pump_id}).`);
 
     const man = await trace.tool('search_manual', { pump_id: pumpId, component_id: component?.id, query: FAULT_QUERY[label] ?? 'anomali unit hidrolik', k: 5 });
     man.results = supportingHits<Hit>(man.results, label).slice(0, 3);
@@ -759,7 +774,7 @@ export class AgentService {
         id: component.id, name: component.name, identity_status: component.identity_status,
         manufacturer: component.manufacturer, model: component.model, series: component.series,
       } : null,
-      manualHits: man.results ?? [],
+      manualHits: (man.results ?? []).map(publicHit),
       historyCases: rec.cases ?? [],
       hasTechnicalVerification: !!techVerification,
       risk,
@@ -1137,7 +1152,8 @@ export class AgentService {
         data: {
           id: historyId, work_order_id: woId, ts: now(),
           pump_id: wo.pump_id, component_id: componentId,
-          symptoms: (c?.summary || wo.title).slice(0, 200), fault: c?.fault || 'normal',
+          // Ringkasan AI tidak boleh kembali sebagai bukti lewat riwayat.
+          symptoms: ((c?.mode === 'llm' ? c.state?.complaint : c?.summary) || wo.title).slice(0, 200), fault: c?.fault || 'normal',
           root_cause: rootCause || 'Sesuai diagnosis agent', action: action || String(wo.description).slice(0, 200), duration_min: durationMin,
           part_used: v2Meta?.partUsed || usage.parts.map((item) => item.part_id).join(', ') || null,
           post_check_result: v2Meta?.postCheckResult || null,
@@ -1421,15 +1437,14 @@ export class AgentService {
     // Unit yang sudah diketahui dinilai lewat data sensornya; tanpa unit, lokasi panas ditanyakan dulu.
     const llmAnswers = useLlm && this.llm.enabled;
     const heat = attachment || UNIT_MENTION.test(message) || (caseId && llmAnswers) ? null : heatTurn(message, history);
-    if (heat && (!llmAnswers || (heat.step !== 'area' && language === 'id'))) return { reply: await this.heatReply(heat, message), case: null };
+    if (heat) return { reply: await this.heatReply(heat, message), case: null };
     if (useLlm && this.llm.enabled && (message || '').trim()) {
-      try { return await this.llm.chat(message.trim(), history, attachment, caseId, language); }
+      try { return await this.llm.chat(message.trim(), history, attachment, caseId); }
       catch (e: any) {
         const err = String(e?.message ?? e).slice(0, 200);
         this.log.warn(`Mode LLM gagal pada chat: ${err}`);
         if (attachment) throw new ServiceUnavailableException('Gambar belum berhasil dianalisis. Coba kirim ulang.');
         const hasUnit = UNIT_MENTION.test(message) || (caseId && (await this.cases.get(caseId))?.pump_id);
-        if (!hasUnit && heat) return { reply: await this.heatReply(heat, message), case: null, llm_error: err };
         if (!hasUnit) return { reply: await this.answerFromManual(message) ?? 'Jawaban LLM belum tersedia. Coba lagi nanti; tidak ada tindakan dijalankan.', case: null, llm_error: err };
         return { ...(await this.chatPolicy(message, caseId)), llm_error: err };
       }
@@ -1443,11 +1458,11 @@ export class AgentService {
     if (product) {
       // Satu manual produk hanya berisi beberapa bagian, jadi kecocokan yang lebih lemah masih berguna.
       const relevant = product.results.filter((hit) => hit.score >= 0.05);
-      return `${product.notice}\n\n${relevant.length ? quote(relevant) : `Bagian yang cocok dengan pertanyaan ini belum ditemukan. Manual tersebut memuat:\n${product.sections.map((heading) => `- ${heading}`).join('\n')}`}`;
+      return `${PASSAGES_FOUND}\n\n${product.notice}\n\n${relevant.length ? showPassages(relevant) : `Bagian yang cocok dengan pertanyaan ini belum ditemukan. Manual tersebut memuat:\n${product.sections.map((heading) => `- ${heading}`).join('\n')}`}\n\n${NOTE}`;
     }
     const hits = await findManualPassages(this.tools, question);
     if (!hits.length) return null;
-    return `Bagian manual yang paling cocok:\n\n${quote(hits)}\n\nUntuk pekerjaan pada peralatan bertekanan, ikuti manual pabrikan dan teknisi berkualifikasi.`;
+    return `${PASSAGES_FOUND}\n\n${showPassages(hits)}\n\n${NOTE}`;
   }
 
   private async heatReply(heat: NonNullable<ReturnType<typeof heatTurn>>, message: string): Promise<string> {
@@ -1458,7 +1473,7 @@ export class AgentService {
 
   private async areaReply(area: Area): Promise<string> {
     const manual = hotAreaPassages(await findManualPassages(this.tools, `${area.name} panas`, 10), area).slice(0, 3);
-    const source = manual.length ? `Bagian manual yang paling cocok:\n\n${quote(manual)}` : 'Manual yang tersedia belum membahas panas pada bagian ini, jadi penyebabnya belum bisa dipastikan.';
+    const source = manual.length ? showPassages(manual) : 'Manual yang tersedia belum membahas panas pada bagian ini, jadi penyebabnya belum bisa dipastikan.';
     return `Bagian yang dilaporkan panas: ${area.name}.\n\n${source}\n\nSebutkan suhu yang terbaca, alarm yang muncul, dan nomor unitnya. Batas suhu mengikuti pelat nama atau manual pabrikan.`;
   }
 
@@ -1485,8 +1500,8 @@ export class AgentService {
     if (caseId) {
       const c = await this.cases.get(caseId);
       if (c && /^(?:kenapa|mengapa|jelaskan|apa alasan(?:nya)?)\b/i.test(msg)) {
-        const reasons = c.trace.filter((item: { kind: string; title: string; detail: string }) => item.kind === 'reasoning' && item.title !== 'Pemicu analisis').slice(-3).map((item: { detail: string }) => item.detail);
-        return { reply: `${c.summary || 'Keputusan mengikuti bukti pada kasus ini.'}\n\nDasar keputusan:\n${reasons.length ? reasons.join('\n') : 'Bukti terperinci belum tersedia; buka jejak kasus untuk memeriksa diagnosis dan rencana.'}`, case: c };
+        const reasons = c.trace.filter((item: { kind: string; title: string; detail: string }) => item.kind === 'reasoning' && !['Pemicu analisis', 'Penalaran LLM', 'Pilihan AI'].includes(item.title)).slice(-3).map((item: { detail: string }) => item.detail);
+        return { reply: `${(!c.legacy_ai_text && c.summary) || 'Keputusan mengikuti bukti pada kasus ini.'}\n\nDasar keputusan:\n${reasons.length ? reasons.join('\n') : 'Bukti terperinci belum tersedia; buka jejak kasus untuk memeriksa diagnosis dan rencana.'}`, case: c };
       }
       if (c && c.status === 'menunggu_klarifikasi' && !asksForInformation(msg)) {
         const r = await this.continueCase(caseId, msg, true);

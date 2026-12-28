@@ -10,7 +10,7 @@ function configuredLimit(name: string, fallback: number): number {
 }
 /** Peringatan bahaya disusun setelah penjaga ini, jadi database yang menggantung tidak boleh menahannya terlalu lama. */
 const SAFETY_WAIT_MS = 8000;
-const SAFETY_PATHS = /^\/api\/(?:chat|danger-reports)\/?$/;
+const SAFETY_PATHS = /^\/api\/(?:chat|danger-reports|diagnose|cases\/[^/]+\/approve)\/?$/;
 function inTime<T>(work: Promise<T>, limited: boolean): Promise<T> {
   if (!limited) return work;
   let timer: NodeJS.Timeout;

@@ -371,6 +371,7 @@ export default function SessionGate({
         <button type="button" className="auth-btn ghost" disabled={busy || loggingOut} onClick={() => goToStep('demo')}>Coba demo</button>
 
         <p className="auth-foot">Belum punya akun? <span>Minta ke owner atau supervisor.</span></p>
+        <p className="notice warn">Bila ada bahaya, hentikan mesin bila aman, jauhkan orang, dan hubungi supervisor langsung.</p>
         </>}
         <div className="auth-language"><LanguageSelect /></div>
       </div>

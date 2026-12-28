@@ -153,12 +153,16 @@ it('submits observation-based intake form without sensor data', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Lapor Gangguan (Tanpa Sensor)' }));
   const textarea = screen.getByPlaceholderText(/suara kavitasi/);
   fireEvent.change(textarea, { target: { value: 'pompa berisik dan oli berbusa' } });
+  // Without an answer the form cannot be sent.
+  expect(screen.getByRole('button', { name: 'Buat Investigasi Observasi' }).hasAttribute('disabled')).toBe(true);
+  fireEvent.click(screen.getByLabelText('Belum yakin'));
   fireEvent.click(screen.getByRole('button', { name: 'Buat Investigasi Observasi' }));
 
   await waitFor(() => expect(diagnoseSpy).toHaveBeenCalledWith(
     'Pump-01',
     'pompa berisik dan oli berbusa',
     false,
+    'belum_yakin',
     expect.objectContaining({ investigation_mode: 'observation_based' }),
   ));
 });

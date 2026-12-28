@@ -1,3 +1,4 @@
+import { publicHit } from '../agent/material';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { withHistoryTrust } from '../agent/history-trust';
@@ -261,7 +262,7 @@ export class ComponentsService {
       manual_references: manualRefs.map((h) => ({
         citation: h.citation,
         heading: h.heading,
-        excerpt: h.text.slice(0, 260),
+        excerpt: publicHit(h).text.slice(0, 260),
         score: h.score,
         scope: h.scope,
         provenance: h.provenance,

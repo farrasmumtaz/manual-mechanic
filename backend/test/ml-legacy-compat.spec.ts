@@ -46,14 +46,14 @@ afterAll(async () => { Object.assign(CONFIG, saved); await app?.close(); await n
 async function diagnose() {
   const client = request.agent(app.getHttpServer());
   await post(client, '/demo/sessions', { scenario: 'normal_procurement' }).expect(201);
-  const kase = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+  const kase = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
   expect(kase).toMatchObject({ fault: 'valve', status: 'menunggu_persetujuan' });
   return { client, id: kase.id as string };
 }
 async function approve(client: Client, id: string) {
   await post(client, '/demo/sessions/role', { role: 'supervisor' }).expect(201);
   const { approval } = (await client.get(`/api/cases/${id}`).expect(200)).body;
-  expect((await post(client, `/cases/${id}/approve`, { version: approval.version }).expect(201)).body.status).toBe('disetujui_dijalankan');
+  expect((await post(client, `/cases/${id}/approve`, { version: approval.version, danger_now: 'tidak_ada' }).expect(201)).body.status).toBe('disetujui_dijalankan');
 }
 const explanation = async (client: Client, id: string) => (await client.get(`/api/cases/${id}/explanation`).expect(200)).body;
 

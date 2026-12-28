@@ -47,6 +47,8 @@ beforeEach(() => {
 afterEach(() => jest.restoreAllMocks());
 afterAll(async () => { CONFIG.GEMINI_API_KEY = oldKey; await mod.close(); });
 
+/** Kalimat AI yang diselipkan lewat kolom pilihan. */
+const forged = (gateway: never, text: string) => ({ enabled: true, generate: async () => ({ ...(await (gateway as { generate: () => Promise<object> }).generate()), toolCalls: [{ name: 'submit_answer', args: { hasil: 'jawab', bukti: [text], catatan: text } }] }) }) as never;
 /** AI tiruan yang selalu menjawab kalimat yang sama. */
 const says = (text: string) => jest.spyOn(global, 'fetch').mockImplementation(async () => response([{ text }]));
 async function fixture(work: () => Promise<void>) {
@@ -230,7 +232,7 @@ describe('teks berbahaya dari AI', () => {
   it.each(HOSTILE)('tanya manual dan multi-agent: %s', async (text) => {
     const gateway = { enabled: true, generate: async () => ({ provider: 'uji', model: 'uji', text, toolCalls: [], finishReason: 'STOP', usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 }, latencyMs: 1 }) } as never;
     const rag = mod.get(RagService), question = 'pendingin oli tidak efisien suhu naik';
-    for (const answer of [await new KnowledgeService(rag, gateway).ask(question), await new KnowledgeService(rag, gateway).ask(question, {}, { llmClient: async () => text })]) {
+    for (const answer of [await new KnowledgeService(rag, gateway).ask(question), await new KnowledgeService(rag, forged(gateway, text)).ask(question)]) {
       expect(answer.mode).toBe('extractive_grounded');
       expect(answer.answer).not.toContain(text);
     }

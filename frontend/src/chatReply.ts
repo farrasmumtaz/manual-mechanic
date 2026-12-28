@@ -5,6 +5,9 @@ import { language, translate } from './i18n/translate';
 const ADDED = /^(?:Tindakan tersimpan: |Catatan sistem: |Rencana tindakan menunggu |Khusus .+ Belum tentu cocok |Jawaban AI lengkap sedang gagal )/;
 /** One label with a list behind it, which may be longer than the dictionary accepts as one text. */
 const LIST = /^(Status unit|Stok|Work order terbuka|Sumber|Tindakan tersimpan): (.+?)(\.?)$/;
+/** One sensor value of an answer, and the sentence that says which sensors moved a score. */
+const FACT = /^(Tekanan|Daya motor|Debit|Suhu|Getaran|Efisiensi pendingin|Daya pendingin|Efisiensi sistem): (\S+ \S+)(?: \((kondisi sehat .+)\))?$/;
+const MOVED = /(\b[A-Z]{2,4}\d?) (naik|turun)\b/g;
 const RANKED = /^(\d+\. Pump-\d+) \(([^,]+), (.+)\)$/;
 
 const word = (state: string) => translate(state === 'ml_error' ? 'belum bisa dinilai' : state);
@@ -18,8 +21,12 @@ function item(label: string, text: string): string {
 }
 
 function line(text: string): string {
+  if (text.startsWith('- ')) return `- ${line(text.slice(2))}`;
   const list = LIST.exec(text);
   if (list) return translate(`${list[1]}: …${list[1] === 'Tindakan tersimpan' ? '.' : ''}`).replace('…', () => list[2].split('; ').map((part) => item(list[1], part)).join('; '));
+  const fact = FACT.exec(text);
+  if (fact) return `${translate(fact[1])}: ${fact[2]}${fact[3] ? ` (${translate(fact[3])})` : ''}`;
+  if (/^Skor .+ paling digeser oleh /.test(text)) return translate(text).replace(MOVED, (_, id, way) => `${id} ${translate(way)}`);
   const ranked = RANKED.exec(text);
   if (ranked) return `${ranked[1]} (${word(ranked[2])}, ${translate(ranked[3])})`;
   return translate(text.replace(/: ml_error(?=[ .])/, () => `: ${word('ml_error')}`));

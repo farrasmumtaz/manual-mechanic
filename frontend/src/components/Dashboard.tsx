@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../api';
+import { api, type DangerNow } from '../api';
+import { DangerNowSheet } from './DangerNowField';
 import type { AssetComponentSummary, Overview, Pump, ReadingsResp } from '../types';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
 import { FAULT, guess, guessText, when } from '../plain';
@@ -70,6 +71,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   const orders = workOrders.data?.filter((w) => w.pump_id === selected);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [faultPump, setFaultPump] = useState(selected);
   const [fault, setFault] = useState('cooler');
@@ -87,9 +89,9 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
     setBusy(true);
     try { await fn(); if (mounted.current) { flash(ok); refresh(); void readings.refresh(); void workOrders.refresh(); } } catch (e: unknown) { if (mounted.current) flash(errorMessage(e)); } finally { if (mounted.current) setBusy(false); }
   };
-  const check = async (id: string) => {
-    setChecking(true);
-    await run(async () => { const c = await api.diagnose(id, '', false); if (mounted.current) onOpenCase(c.id); }, 'Pemeriksaan selesai.');
+  const check = async (id: string, dangerNow: DangerNow) => {
+    setAsking(false); setChecking(true);
+    await run(async () => { const c = await api.diagnose(id, '', false, dangerNow); if (mounted.current) onOpenCase(c.id); }, dangerNow === 'tidak_ada' ? 'Pemeriksaan selesai.' : 'Laporan bahaya tercatat.');
     if (mounted.current) setChecking(false);
   };
 
@@ -113,7 +115,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
         </> : <>
-          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
+          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => setAsking(true)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
           <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>
         </>}
       </section>
@@ -152,6 +154,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <button className="btn danger" disabled={busy} onClick={() => setConfirmReset(true)}>Kembalikan semua mesin</button>
         </div>
       </details>}
+      {asking && <DangerNowSheet pumpId={pump.id} onClose={() => setAsking(false)} onConfirm={(value) => void check(pump.id, value)} />}
       {confirmReset && <ConfirmDialog title="Kembalikan simulasi semua mesin?" description="Simulasi kembali ke kondisi normal. Masalah dan perintah kerja tetap tersimpan." confirmLabel="Kembalikan" onCancel={() => setConfirmReset(false)} onConfirm={() => { setConfirmReset(false); void run(() => api.scenarioReset(), 'Simulasi semua mesin kembali normal.'); }} />}
     </div>
   );

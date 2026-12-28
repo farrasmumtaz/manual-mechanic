@@ -1,3 +1,4 @@
+import { publicHit } from '../agent/material';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -488,7 +489,7 @@ export class RagService {
       product: { manufacturer, model, series },
       document: { title: chunks[0].source, manufacturer: manual.manufacturer!, document_number: manual.document_number!, revision: manual.revision!, url: manual.url! },
       coverage_source: referencedCoverage(manual, component)!.source,
-      sections: this.formatHits(snap, new Set(ids), relevant, 'SIMULATION_REFERENCE'),
+      sections: this.formatHits(snap, new Set(ids), relevant, 'SIMULATION_REFERENCE').map(publicHit),
     };
   }
 

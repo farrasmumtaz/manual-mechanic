@@ -22,7 +22,7 @@ const post = (client: Client, path: string, body: object = {}) => client.post(`/
 /** Sesi demo dengan satu kasus dan satu catatan perbaikan terverifikasi miliknya sendiri. */
 async function demo(marker: string) {
   const client = visitor(), session = (await post(client, '/demo/sessions', { scenario: 'normal_procurement' }).expect(201)).body;
-  const kase = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false }).expect(201)).body;
+  const kase = (await post(client, '/diagnose', { pump_id: 'Pump-03', complaint: '', use_llm: false, danger_now: 'tidak_ada' }).expect(201)).body;
   await history(`H-${marker}`, session.id, marker);
   return { client, id: kase.id as string };
 }

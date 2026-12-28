@@ -96,6 +96,8 @@ interface ChatRequest {
   language: Language;
 }
 
+/** Same values as DANGER_NOW in backend/src/agent/danger.ts. */
+export type DangerNow = 'ada' | 'tidak_ada' | 'belum_yakin';
 export type HazardKind = 'api_asap' | 'semburan' | 'injeksi' | 'selang' | 'berputar' | 'jepit' | 'akumulator' | 'tekanan' | 'listrik' | 'gerak_liar' | 'pengaman' | 'panas' | 'cedera' | 'tidak_yakin';
 /** `recorded: null` means the server could not tell in time. */
 interface DangerReportResult { reply: string; danger_report: { recorded: boolean | null; case_id: string | null; pump_id: string | null }[] }
@@ -128,18 +130,23 @@ export const api = {
   caseReport: (id: string, signal?: AbortSignal) => req<CaseReport>(`/cases/${encodeURIComponent(id)}/report`, { signal }),
   workOrdersPage: (query: URLSearchParams, signal?: AbortSignal) => req<WorkOrdersPage>(`/records/work-orders?${query}`, { signal }),
   getCase: (id: string, signal?: AbortSignal) => req<Case>(`/cases/${encodeURIComponent(id)}`, { signal }),
+  /** The server refuses both calls below without the person's own answer to "Ada bahaya sekarang?". */
   diagnose: (
     pump_id: string,
     complaint: string,
     use_llm: boolean,
+    danger_now: DangerNow,
     opts?: {
       investigation_mode?: 'auto' | 'sensor_based' | 'observation_based';
       observation?: { symptoms: string; component_id?: string; severity?: 'rendah' | 'sedang' | 'tinggi'; operating_condition?: string };
     },
-  ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, ...opts }),
+  ) => post<Case>('/diagnose', { pump_id, complaint, use_llm, danger_now, ...opts }),
   chat: (message: string, case_id: string | null, use_llm: boolean, history: { from: string; text: string }[] = [], image?: ChatImage) => post<{ reply: string; case: Case | null; llm_error?: string; action_summary?: ActionSummary | null; action_summary_error?: string }>('/chat', { message, case_id, use_llm, history, image, language: language() } satisfies ChatRequest),
   answer: (id: string, text: string) => post<Case>(`/cases/${encodeURIComponent(id)}/answer`, { text }),
-  approve: (id: string, version?: number | null) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`, version == null ? {} : { version }),
+  approve: (id: string, plan: { version: number | null | undefined; danger_now: DangerNow }) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`, plan),
+  /** Asks for a new assessment of the machine. Without a version nothing can be carried out. */
+  recheck: (id: string) => post<Case>(`/cases/${encodeURIComponent(id)}/approve`),
+  requestReview: (pump_id: string, question: string) => post<{ work_order_id: string; notification: string | null }>('/review-requests', { pump_id, question }),
   reject: (id: string, note: string) => post<Case>(`/cases/${encodeURIComponent(id)}/reject`, { note }),
   triage: () => post<{ ranking: unknown[]; cases: { pump_id: string; case_id?: string | null; status?: string }[] }>('/triage'),
   workOrders: (signal?: AbortSignal) => req<WorkOrder[]>('/work-orders', { signal }),

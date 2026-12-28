@@ -142,19 +142,22 @@ describe('Phase G2: Dual Retrieval Context, Global IDF Audit, & Evidence Q&A', (
       const knowledge = new KnowledgeService(rag);
 
       // Mocked LLM evaluation
-      const mockedAnswer = await knowledge.ask(
+      const selecting = new KnowledgeService(rag, {
+        enabled: true,
+        generate: async (request: any) => {
+          expect(request.messages[0].text).toContain('RE 50170-B');
+          return { text: 'KALIMAT-AI', toolCalls: [{ name: 'submit_answer', args: { hasil: 'jawab', bukti: ['E1'] } }] };
+        },
+      } as any);
+      const mockedAnswer = await selecting.ask(
         'Gas apa yang diizinkan untuk pengisian akumulator HAB seri 4X?',
         { document_number: 'RE 50170-B' },
-        {
-          llmClient: async (prompt) => {
-            expect(prompt).toContain('RE 50170-B');
-            expect(prompt).toContain('teknisi berkualifikasi');
-            return 'Berdasarkan [E1], gas yang diizinkan adalah nitrogen 99,99% volume. Pekerjaan bertekanan harus mengacu dokumentasi resmi Bosch Rexroth dan dilakukan teknisi berkualifikasi.';
-          },
-        },
       );
       expect(mockedAnswer.abstained).toBe(false);
       expect(mockedAnswer.mode).toBe('llm_grounded');
+      expect(mockedAnswer.answer).toContain('RE 50170-B');
+      expect(JSON.stringify(mockedAnswer)).not.toContain('KALIMAT-AI');
+      expect(mockedAnswer.hits.every((hit) => hit.text === '')).toBe(true);
       expect(mockedAnswer.citations[0]?.citation).toContain('RE 50170-B');
       expect(mockedAnswer.safety_notice).toContain('teknisi berkualifikasi');
 

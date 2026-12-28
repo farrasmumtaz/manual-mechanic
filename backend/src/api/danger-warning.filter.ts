@@ -17,7 +17,8 @@ export class DangerWarningFilter extends SafeExceptionFilter {
     const http = host.switchToHttp(), body = (http.getRequest<Request>().body ?? {}) as Record<string, unknown>;
     const text = (value: unknown) => typeof value === 'string' ? value.slice(0, 8000) : '';
     const history = Array.isArray(body.history) ? body.history.slice(-8).filter((item) => item?.from === 'user').map((item) => text(item.text)) : [];
-    const level = body.kind === 'tidak_yakin' ? 'potensi' : body.kind ? 'aktif' : assessDanger(text(body.message), history).level;
+    const declared = body.kind ?? body.danger_now;
+    const level = ['tidak_yakin', 'belum_yakin'].includes(declared as string) ? 'potensi' : declared && declared !== 'tidak_ada' ? 'aktif' : assessDanger(text(body.message ?? body.complaint), history).level;
     if ((status < 500 && status !== 429) || !isHazard(level)) return super.catch(error, host);
     // Penyebabnya hanya masuk log, tanpa isi pesan pelapor.
     this.danger.error(`Laporan bahaya tidak sampai diproses (${status}, ${errorDiagnostic(error)})`);

@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
-import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, manualAdvice, supportingHits, type MaintenancePlan, asObj, now, staleReading, verifiedManual } from '../domain';
+import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, planAdvice, supportingHits, type MaintenancePlan, asObj, now, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
 import { demoScope, demoSessionId } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
@@ -9,7 +9,7 @@ import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGE
 import { trustedHistorySql } from '../agent/history-trust';
 import { randomUUID } from 'node:crypto';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
-import { predictionProvenance } from '../ml/explanation';
+import { explainAssessment, predictionProvenance } from '../ml/explanation';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
 import { eligibleCompatibility } from '../procurement/component-compatibility';
@@ -229,10 +229,9 @@ export class ToolsService {
     const decision = { probs, risk, complaint, clarified, isAnomaly: analysis.is_anomaly, multi, evidence, danger: await this.activeDanger(pumpId) };
     const next = nextStep(decision);
     const confidence = analysis.probs[fault] ?? 0;
-    const verified = verifiedManual(hits);
     const citation = hits[0]?.citation ?? 'belum ada sitasi';
     const citation_section = hits[0]?.heading;
-    const advice = verified ? manualAdvice(verified.text) : 'Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan.';
+    const advice = planAdvice(hits);
     const plan: MaintenancePlan | null = fault === 'normal' || next === 'escalate' ? null : { fault, confidence, risk, citation, citation_section, advice };
     let scope: WorkScope | null = null;
     if (fault !== 'normal') {
@@ -248,6 +247,11 @@ export class ToolsService {
       plan, scope, evidence, normal_basis: fault !== 'normal' ? null : simulated ? 'simulation' : 'sensor',
     });
     return { analysis, plan, fault, confidence, citation, citation_section, advice, decision, next, question: next === 'clarify' ? clarifyingQuestion(decision) : null, assessment };
+  }
+
+  /** SHAP dari pembacaan dan model penilaian itu sendiri. Bukan tool: AI hanya menerima hasilnya sebagai pilihan. */
+  explainAssessment(entry: Assessment) {
+    return explainAssessment(entry, async (features, components) => (await this.ml.explain(features, components)).local_shap_attribution);
   }
 
   // ---------------------------------------------------------- RAG

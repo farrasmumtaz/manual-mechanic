@@ -4,6 +4,7 @@ import { useAction } from '../useAction';
 import { RequestState, usePolling } from '../usePolling';
 import { Empty } from './ui';
 import { translate } from '../i18n/translate';
+import { translateReply } from '../chatReply';
 
 const MATCH: Record<KnowledgeDocumentSummary['applicability_status'], string> = {
   general_reference: 'Panduan umum, tidak khusus satu mesin.',
@@ -18,6 +19,7 @@ interface Result { query: string; hits: KnowledgeHit[]; answer: KnowledgeAskResp
 
 /** The passage repeats its heading, holds "Label: text" lines, and may be cut off by the server. */
 function Passage({ hit }: { hit: KnowledgeHit }) {
+  if (!hit.text.trim()) return <p className="sub">Isinya belum ditinjau orang yang berwenang, jadi hanya judul dan halamannya yang ditampilkan.</p>;
   const text = (hit.text.startsWith(`${hit.heading}.`) ? hit.text.slice(hit.heading.length + 1) : hit.text).trim();
   const lines = text.split(/\r?\n/).filter((line) => line.trim());
   return <>{lines.map((line, i) => {
@@ -73,7 +75,7 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
   const answer = result?.answer;
 
   return <div className="page knowledge-page">
-    <div className="page-head"><div><h1>Basis pengetahuan</h1><p>Cari isi panduan perawatan dan manual pabrikan. Halaman ini hanya untuk membaca.</p></div></div>
+    <div className="page-head"><div><h1>Basis pengetahuan</h1><p>Cari bagian yang tepat di panduan perawatan dan manual pabrikan. Isi yang belum ditinjau hanya tampil judul dan halamannya.</p></div></div>
 
     <section className="card card-b knowledge-search" aria-label="Cari di manual">
       <form onSubmit={submit}>
@@ -81,7 +83,7 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
         <div className="knowledge-bar">
           <input ref={input} id="knowledge-query" className="input" type="search" maxLength={500} disabled={demo} placeholder="Misalnya: tekanan nitrogen akumulator" value={query} onChange={(e) => setQuery(e.target.value)} />
           <button type="submit" className="btn primary" disabled={demo || busy || !query.trim()}>{busy && !asking ? 'Mencari…' : 'Cari'}</button>
-          <button type="button" className="btn" disabled={demo || busy || !query.trim()} onClick={() => search(query, true)}>{busy && asking ? 'Mencari jawaban…' : 'Minta jawaban'}</button>
+          <button type="button" className="btn" disabled={demo || busy || !query.trim()} onClick={() => search(query, true)}>{busy && asking ? 'Memilih bagian…' : 'Pilihkan bagian'}</button>
         </div>
         {demo ? <p className="sub">Pencarian belum tersedia di mode demo. Daftar dokumen di bawah tetap bisa dibuka.</p>
           : <div className="knowledge-examples">{EXAMPLES.map((x) => <button key={x} type="button" className="chip" disabled={busy} onClick={() => { setQuery(x); search(x, false); }}>{x}</button>)}</div>}
@@ -101,14 +103,13 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
       <div className="row wrap knowledge-result-head"><h2 id="knowledge-result-title">{result.hits.length ? `${result.hits.length} bagian paling cocok untuk “${result.query}”` : `Tidak ada hasil untuk “${result.query}”`}</h2>
         <button type="button" className="btn" onClick={() => { setResult(null); setQuery(''); input.current?.focus(); }}>Hapus hasil</button></div>
       {answer && <div className={`card card-b knowledge-answer${answer.abstained ? ' is-unsure' : ''}`}>
-        <h3>{answer.abstained ? 'Manual belum cukup untuk menjawab' : answer.mode === 'llm_grounded' ? 'Jawaban AI dari manual' : 'Kutipan langsung dari manual'}</h3>
-        <p className="knowledge-text">{answer.mode === 'extractive_grounded' ? 'Tidak ada jawaban yang disusun AI. Baca bagian manual yang paling cocok di bawah ini.' : answer.answer}</p>
-        {answer.mode === 'llm_grounded' && <p className="sub">Tanda seperti [E1] menunjuk ke bagian manual di bawah.</p>}
+        <h3>{answer.abstained ? 'Manual belum cukup untuk menjawab' : 'Bagian manual yang paling cocok'}</h3>
+        <p className="knowledge-text">{translateReply(answer.answer)}</p>
       </div>}
       {result.hits.length > 0 ? <>
         <p className="notice warn">{answer?.safety_notice ?? 'Isi ini belum tentu cocok dengan mesin Anda. Pastikan dulu tipe komponennya sebelum dipakai untuk bekerja.'}</p>
         <ol className="card knowledge-hits">{result.hits.map((hit, i) => <li key={`${hit.source}-${hit.locator}-${i}`}>
-          <h3>{answer?.mode === 'llm_grounded' && <span className="mono">E{i + 1} </span>}{hit.heading}</h3>
+          <h3>{hit.heading}</h3>
           <p className="sub">{hit.citation}{hit.document?.url && <>. <a href={hit.document.url} target="_blank" rel="noreferrer">Buka sumbernya (tab baru)</a></>}</p>
           <p className="sub">{hit.scope === 'specific' ? 'Manual pabrikan. Kecocokan dengan mesin Anda belum dipastikan di sini.' : MATCH.general_reference}</p>
           <Passage hit={hit} />

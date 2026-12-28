@@ -28,9 +28,19 @@ test('says so when the manual cannot answer', async () => {
   vi.spyOn(api, 'knowledgeAsk').mockResolvedValue({ ...base, abstained: true, mode: 'abstention', answer: 'Bukti tidak cukup.', safety_notice: 'Hati-hati.', citations: [], hits: [] });
   render(<KnowledgeBase />);
   fireEvent.change(screen.getByLabelText('Apa yang ingin Anda cari?'), { target: { value: 'harga kopi' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Minta jawaban' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Pilihkan bagian' }));
   expect(await screen.findByText('Manual belum cukup untuk menjawab')).toBeTruthy();
   expect(screen.getByText('Bukti tidak cukup.')).toBeTruthy();
+});
+
+test('shows only the title and page of a passage nobody has reviewed', async () => {
+  vi.spyOn(api, 'knowledgeAsk').mockResolvedValue({ ...base, abstained: false, mode: 'llm_grounded', answer: 'Bagian manual terkait (isinya belum ditinjau, jadi hanya sumbernya yang ditampilkan):\n- Gas pengisian (HAB, bagian 2.2)', safety_notice: 'Hati-hati.', citations: [], hits: [{ ...hit, text: '' }] });
+  render(<KnowledgeBase />);
+  fireEvent.change(screen.getByLabelText('Apa yang ingin Anda cari?'), { target: { value: 'nitrogen' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Pilihkan bagian' }));
+  expect(await screen.findByRole('heading', { name: 'Gas pengisian' })).toBeTruthy();
+  expect(screen.getByText(/Isinya belum ditinjau orang yang berwenang/)).toBeTruthy();
+  expect(screen.queryByText(/Jawaban AI/)).toBeNull();
 });
 
 test('a failed library load offers a retry instead of an empty list', async () => {

@@ -53,19 +53,9 @@ export function supportingHits<T extends { heading?: string; text: string; scope
   return verified ? [verified, ...rest] : rest;
 }
 
-export const MANUAL_REVIEW = 'Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.';
-const ACTION = /^(?:periksa|pastikan|bersihkan|ganti|isi|buang|matikan|hentikan|lepas|tutup|saring|amati|kencangkan|siapkan|pasang|tunggu|jaga|cari|uji|mulai dari|jangan)\b/i;
-/** Kutipan apa adanya dari manual. Bagian tanpa kalimat tindakan meminta tinjauan teknis, bukan mengarang langkah. */
-export function manualAdvice(text: string, max = 600): string {
-  const labelled = text.match(/Tindakan:\s*([\s\S]*?)(?:\sSpare part|\sRisiko|$)/)?.[1].trim();
-  const sentences = (labelled || text).split(/(?<=[.!?])\s+/);
-  let quote = '';
-  for (const sentence of sentences) {
-    if (quote.length + sentence.length >= max) break;
-    quote += `${quote && ' '}${sentence}`;
-  }
-  return quote && (labelled || sentences.some((sentence) => ACTION.test(sentence) && quote.includes(sentence))) ? quote : MANUAL_REVIEW;
-}
+/** Isi manual belum disahkan sebagai langkah kerja, jadi rencana hanya menyebut sumbernya. */
+export const NO_STEPS = 'Langkah kerjanya tidak disertakan karena belum ada prosedur tervalidasi. Supervisor menentukan prosedur yang dipakai.';
+export const planAdvice = (hits: { scope?: string; provenance?: string }[] = []) => verifiedManual(hits) ? NO_STEPS : `Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan. ${NO_STEPS}`;
 export const KEYWORDS: Record<string, string[]> = {
   pump: ['bocor', 'kebocoran', 'pompa berisik', 'suara pompa', 'oli cepat panas', 'siklus lama', 'siklus lambat', 'tekanan sulit naik', 'tekanan tidak naik'],
   valve: ['katup lambat', 'respon lambat', 'respons lambat', 'tersendat', 'macet', 'telat bergerak', 'gerak lambat', 'katup'],

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { api, ApiError, type HazardKind } from '../api';
 import { translateReply } from '../chatReply';
@@ -16,7 +16,7 @@ const EMPTY = { kind: '' as HazardKind | '', pumpId: '', location: '', note: '' 
 type Outcome = { state: 'recorded' | 'failed' | 'unsure'; text: string; caseId: string | null };
 
 /** The form lives here, not in the sheet, so closing the sheet or a failed send never loses what was typed. */
-export default function DangerReport({ units, onOpenCase, onSent }: { units: string[]; onOpenCase: (id: string) => void; onSent: () => void }) {
+export default function DangerReport({ units, onOpenCase, onSent, opened = 0 }: { units: string[]; onOpenCase: (id: string) => void; onSent: () => void; /** Counts presses of the same button elsewhere, such as under an answer of the assistant. */ opened?: number }) {
   const online = useConnectivity();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY);
@@ -39,6 +39,7 @@ export default function DangerReport({ units, onOpenCase, onSent }: { units: str
       setOutcome({ state: !navigator.onLine || error instanceof ApiError ? 'failed' : 'unsure', text: errorMessage(error), caseId: null });
     } finally { setBusy(false); }
   };
+  useEffect(() => { if (opened) setOpen(true); }, [opened]);
   const close = () => { setOpen(false); if (outcome?.state === 'recorded') setOutcome(null); };
 
   return <>
