@@ -64,6 +64,8 @@ describe.each([['detektor biasa', false], ['detektor dimatikan', true]])('%s', (
   afterAll(async () => {
     mockDetector.off = false; global.fetch = realFetch; Object.assign(CONFIG, saved);
     RATES.forEach((key, index) => { if (env[index] === undefined) delete process.env[key]; else process.env[key] = env[index]; });
+    // Basis data uji dipakai bersama; jatah login yang dihabiskan di sini tidak boleh menahan tes lain.
+    await db?.x('DELETE FROM request_limits');
     await app?.close();
   });
 
