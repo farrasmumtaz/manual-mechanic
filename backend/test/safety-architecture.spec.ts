@@ -290,8 +290,8 @@ describe('percakapan tidak buntu', () => {
   });
 
   test('waktu sensor yang tidak valid tidak disebut pembacaan lama', () => {
-    const facts = (time_valid: boolean) => { const catalogue = new Catalogue(PUMP); addFacts(catalogue, 'get_sensor_data', { stale: true, time_valid, latest: {} }); return [...catalogue.evidence.values()].map((item) => item.text).join(); };
-    expect(facts(false)).toMatch(/tidak valid/);
-    expect(facts(true)).toMatch(/sudah lama/);
+    const facts = (time_valid: boolean) => { const catalogue = new Catalogue(PUMP); addFacts(catalogue, 'get_sensor_data', { stale: true, time_valid, latest: { PS1: 160 } }); return [...catalogue.evidence.values()].map((item) => item.text).join(); };
+    expect(facts(false)).toMatch(/waktu sensornya tidak valid, bukan kondisi sekarang/);
+    expect(facts(true)).toMatch(/data lama, bukan kondisi sekarang/);
   });
 });

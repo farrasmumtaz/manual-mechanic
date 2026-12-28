@@ -8,6 +8,7 @@ import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyze
 import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_HOLD, dangerPumps, DANGER_SQL, UNKNOWN_UNIT_ORDER, type Assessment, type WorkScope } from '../agent/assessment';
 import { trustedHistorySql } from '../agent/history-trust';
 import { randomUUID } from 'node:crypto';
+import type { MachineView } from '../agent/answer-contract';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
 import { explainAssessment, predictionProvenance } from '../ml/explanation';
 import { Analysis, MlService } from '../ml/ml.service';
@@ -75,11 +76,11 @@ export class ToolsService {
     if (!(await this.getPump(a.pump_id))) return { error: `unit tidak ditemukan: ${a.pump_id}` };
     const rawWindow = Math.trunc(Number(a.window ?? CONFIG.WINDOW));
     const n = Math.max(1, Math.min(Number.isFinite(rawWindow) && rawWindow > 0 ? rawWindow : CONFIG.WINDOW, 300));
-    const rows = await this.sim.recent(a.pump_id, n);
+    const read = await this.sim.recent(a.pump_id, Math.max(n, 5)), rows = read.slice(-n);
     if (!rows.length) return { error: 'belum ada data sensor' };
     const last = rows[rows.length - 1];
-    const stale = staleReading(last.ts);
-    return { pump_id: a.pump_id, n: rows.length, ...(stale ? { stale: true, time_valid: readingTimeValid(last.ts), warning: stale } : {}), latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
+    const stale = staleReading(last.ts), suspect_sensors = this.suspects(read.slice(-5));
+    return { pump_id: a.pump_id, n: rows.length, ...(suspect_sensors.length ? { suspect_sensors } : {}), ...(stale ? { stale: true, time_valid: readingTimeValid(last.ts), warning: stale } : {}), latest: this.sim.display(last.features), nominal: this.sim.nominalDisplay(), rows };
   }
 
   /**
@@ -102,7 +103,13 @@ export class ToolsService {
   }
 
   async check_sensor_validity(a: { pump_id: string }) {
-    const rows = await this.sim.recent(a.pump_id, 5);
+    const rows = await this.sim.recent(a.pump_id, 5), last = rows.at(-1);
+    const suspect_sensors = this.suspects(rows), stale = last && staleReading(last.ts);
+    // Data lama atau kosong tidak membuktikan sensornya berfungsi sekarang.
+    return { valid: suspect_sensors.length === 0, suspect_sensors, ...(!last ? { no_data: true } : stale ? { stale: true, warning: stale } : {}) };
+  }
+
+  private suspects(rows: { features: Record<string, number> }[]): string[] {
     const bad: string[] = [];
     if (rows.length) {
       const zeroable = this.zeroableSensors();
@@ -119,7 +126,21 @@ export class ToolsService {
         if (missing || allZero || stuck || latest < min || latest > max) bad.push(s);
       }
     }
-    return { valid: bad.length === 0, suspect_sensors: bad };
+    return bad;
+  }
+
+  /** Keadaan mesin menurut server sendiri. Dipakai setiap jawaban AI, apa pun bukti yang dipilihnya. */
+  async machineView(pump_id: string): Promise<MachineView> {
+    const latest = await this.latestSnapshot(pump_id);
+    if (!latest) return { pump_id, no_data: true };
+    const stale = staleReading(latest.ts);
+    if (stale) return { pump_id, stale };
+    const { suspect_sensors } = await this.check_sensor_validity({ pump_id });
+    if (suspect_sensors.length) return { pump_id, suspect_sensors };
+    const found = await this.analyze(pump_id);
+    if ('error' in found) return { pump_id };
+    const faults = [...new Set([...(found.label === 'normal' ? [] : [found.label]), ...multipleFaults(found.components ?? {})])];
+    return { pump_id, model: { faults, score: found.probs[found.label] ?? found.confidence, abnormal: faults.length > 0 || found.flags.length > 0 || found.is_anomaly, out_of_range: !!found.out_of_range?.length } };
   }
 
   private snapshotId(pumpId: string, reading: { id?: string; ts: number }) { return `${pumpId}:${reading.id ?? reading.ts}`; }

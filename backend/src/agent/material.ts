@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Hit } from '../rag/rag.service';
+import type { DangerKind } from './danger';
 import { unsafeReasons } from './output-gate';
 
 /**
@@ -91,7 +92,7 @@ export const QUESTIONS: Record<string, string> = {
 export const SAFE_ANSWERING = 'Jawab dari panel atau jarak aman. Jangan membuka atau menyentuh mesin untuk menjawabnya.';
 
 /** Hasil baca gambar. AI hanya memilih; tulisan di dalam gambar tidak pernah disalin. */
-export const OBSERVATIONS: Record<string, { text: string; danger?: true }> = {
+export const OBSERVATIONS: Record<string, { text: string; danger?: DangerKind }> = {
   oli_menetes: { text: 'Tampak seperti tetesan oli' },
   oli_menggenang: { text: 'Tampak seperti genangan oli' },
   karat: { text: 'Tampak seperti karat' },
@@ -101,7 +102,7 @@ export const OBSERVATIONS: Record<string, { text: string; danger?: true }> = {
   tidak_ada_kelainan_terlihat: { text: 'Tidak ada kelainan yang terlihat jelas di gambar' },
   gambar_tidak_jelas: { text: 'Gambarnya kurang jelas untuk dinilai' },
   bukan_mesin: { text: 'Gambar ini tampaknya bukan mesin atau komponennya' },
-  mungkin_asap_api: { text: 'Mungkin ada asap atau api', danger: true },
-  mungkin_semburan: { text: 'Mungkin ada semburan oli', danger: true },
-  pelindung_terbuka: { text: 'Pelindung bagian bergerak tampak terbuka', danger: true },
+  mungkin_asap_api: { text: 'Mungkin ada asap atau api', danger: 'api_asap' },
+  mungkin_semburan: { text: 'Mungkin ada semburan oli', danger: 'semburan' },
+  pelindung_terbuka: { text: 'Pelindung bagian bergerak tampak terbuka', danger: 'berputar' },
 };

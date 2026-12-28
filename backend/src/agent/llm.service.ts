@@ -13,7 +13,7 @@ import { areaOutsideModel, ESCALATION_FAILED, escalationReason, inspectionOrder,
 import type { EvidenceSummary } from './evidence.analyzer';
 import { LOCKED } from './danger';
 import { DANGER, reportsSymptom, urgentSign } from './observation';
-import { addFacts, addShap, type AnswerChoice, Catalogue, checkChoice, composeAnswer, type ComposedAnswer, menuText, NAME_UNIT, SUBMIT, SUBMIT_SPEC } from './answer-contract';
+import { addFacts, addShap, type AnswerChoice, Catalogue, checkChoice, composeAnswer, type ComposedAnswer, hazardsIn, type MachineView, menuText, NAME_UNIT, SUBMIT, SUBMIT_SPEC } from './answer-contract';
 import { PROCEDURES, procedureApplies } from './procedures';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 import { ModelMessage, ModelProviderError, ModelProviderName, ModelResponse } from '../llm/model-provider.interface';
@@ -46,6 +46,8 @@ const isFollowUp = (question: string) => {
 };
 /** Penjelasan SHAP hanya tambahan, jadi tidak boleh menahan jawaban. */
 const SHAP_WAIT_MS = 4000;
+/** Peringatan mesin wajib ada: bila tidak terbaca pada waktunya, jawabannya menyebut kondisinya belum bisa dinilai. */
+const VIEW_WAIT_MS = 4000;
 const DEADLINE_MESSAGE = 'Agent mencapai batas waktu. Periksa jejak tindakan sebelum mencoba ulang.';
 const READ_ONLY_TOOLS = new Set([
   'get_sensor_data',
@@ -158,6 +160,7 @@ interface LlmCaseState {
   answer_contract?: 1;
 }
 interface AnswerRoute { fallback?: ModelProviderName }
+type OnHazard = (codes: string[]) => void;
 export interface LlmConnectionStatus {
   state: 'unconfigured' | 'unchecked' | 'ready' | 'error';
   checkedAt: number | null;
@@ -364,8 +367,8 @@ export class LlmService {
     return null;
   }
 
-  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, { history = [], image, readOnly = false, checkSensors = false, context = '', saved }: {
-    history?: { from: string; text: string }[]; image?: ChatImageDto; readOnly?: boolean; checkSensors?: boolean; context?: string; saved?: { status: string; mode?: string; summary?: string | null };
+  private async loop(task: string, trace: Trace, state: LlmCaseState, deadline: number, { history = [], image, onHazard, readOnly = false, checkSensors = false, context = '', saved }: {
+    history?: { from: string; text: string }[]; image?: ChatImageDto; /** Dipanggil begitu tanda bahaya terlihat, sebelum apa pun lain bisa gagal. */ onHazard?: OnHazard; readOnly?: boolean; checkSensors?: boolean; context?: string; saved?: { status: string; mode?: string; summary?: string | null };
   } = {}) {
     const catalogue = new Catalogue(state.pump_id, !!image);
     /** Semua yang pernah dilihat AI dari server atau pengguna. ID di luar ini dianggap karangan. */
@@ -402,6 +405,8 @@ export class LlmService {
         if (!nudged) throw error;
         break;
       }
+      const hazards = res.toolCalls.filter((item) => item.name === SUBMIT).flatMap((item) => hazardsIn(item.args, catalogue));
+      if (hazards.length) onHazard?.([...new Set(hazards)]);
       messages.push({ role: 'assistant', text: res.text || undefined, toolCalls: res.toolCalls, rawParts: res.rawParts });
       if (!res.toolCalls.length) {
         if (!res.text.trim()) throw new Error('Provider LLM tidak mengembalikan jawaban. Periksa jejak sebelum mencoba ulang.');
@@ -512,7 +517,8 @@ export class LlmService {
     // Ajakan bertanya ulang bukan kesimpulan.
     const conclusion = found === ASK_TECHNICIAN ? '' : found;
     const question = readOnly ? saved?.status === 'menunggu_klarifikasi' ? state.question : null : state.next_step === 'clarify' ? state.question : null;
-    const answer = composeAnswer(catalogue, choice, { conclusion, question, probs: state.sensor_probs, notice, hint: state.pump_id ? ASK_TECHNICIAN : '', fresh: !readOnly && !!state.next_step, next: !state.pump_id && reportsSymptom(task) ? NAME_UNIT : '' });
+    const answer = composeAnswer(catalogue, choice, { conclusion, question, probs: state.sensor_probs, notice, hint: state.pump_id ? ASK_TECHNICIAN : '', fresh: !readOnly && !!state.next_step, next: !state.pump_id && reportsSymptom(task) ? NAME_UNIT : '',
+      machine: state.pump_id ? await this.machineNow(state.pump_id) : null, asks: [task, ...history.filter((item) => item.from === 'user').slice(-2).map((item) => item.text)].join(' ') });
     const needsApproval = state.next_step ? state.next_step === 'approval' : needs;
     if (!readOnly && state.adaptive_plan) {
       state.adaptive_plan = completePlan(
@@ -533,6 +539,16 @@ export class LlmService {
     /** Stok, unit, dan kasus berubah terus; hanya pilihan kartu dan manual yang boleh dipakai ulang. */
     const reusable = !!choice && [...attempted].every((name) => name === 'search_manual') && choice.kartu.length + choice.bukti.length > 0;
     return { answer, needs: needsApproval, escalated, sensorBlocked, escalationFailed, actions, reusable };
+  }
+
+  /** Tidak bergantung pada pilihan AI, isi pertanyaan, atau detektor bahasa. */
+  private async machineNow(pump_id: string): Promise<MachineView | null> {
+    if (typeof this.tools.machineView !== 'function') return { pump_id };
+    let timer: NodeJS.Timeout | undefined;
+    const late = new Promise<MachineView>((resolve) => { timer = setTimeout(() => resolve({ pump_id }), VIEW_WAIT_MS); });
+    try { return await Promise.race([this.tools.machineView(pump_id), late]); }
+    catch { return { pump_id }; }
+    finally { clearTimeout(timer); }
   }
 
   /** SHAP untuk penilaian yang tersimpan. Gagal atau lambat berarti pilihannya tidak ada, bukan jawabannya batal. */
@@ -556,25 +572,28 @@ export class LlmService {
     return { mode: 'llm', fault, conf: fault && state.sensor_probs ? state.sensor_probs[fault] ?? 0 : undefined, risk: state.risk };
   }
 
-  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null) {
+  async chat(message: string, history: { from: string; text: string }[] = [], image?: ChatImageDto, caseId?: string | null, onHazard?: OnHazard) {
     const units = [...message.matchAll(new RegExp(UNIT_MENTION, 'gi'))].map((m) => `Pump-${m[1].padStart(2, '0')}`);
-    if (new Set(units).size > 1) return { reply: 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.', case: null };
     const current = caseId ? await this.cases.get(caseId) : null;
     const pumpId: string | null = units[0] ?? current?.pump_id ?? null;
-    if (pumpId && !(await this.tools.getPump(pumpId))) return { reply: `${pumpId} tidak terdaftar.`, case: null };
+    const reply = new Set(units).size > 1 ? 'Pilih satu unit dahulu agar diagnosis dan tindakannya tetap berada pada kasus yang tepat.'
+      : pumpId && !(await this.tools.getPump(pumpId)) ? `${pumpId} tidak terdaftar.` : '';
+    if (reply && !image) return { reply, case: null };
+    // Fotonya tetap dibaca: tanda bahaya di dalamnya tidak boleh hilang karena nomor mesinnya belum jelas.
+    if (reply) { const read = await this.respond(message, null, null, history, image, undefined, false, onHazard); return { ...read, reply: `${reply}\n\n${read.reply}` }; }
     const closedStatuses = ['selesai', 'ditolak', 'tidak_ada_gangguan', 'sensor_bermasalah', 'dipantau'];
     const reuseClosed = current && closedStatuses.includes(current.status) && !asksForInformation(message) && units.length > 0;
-    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image);
+    return this.respond(message, pumpId, current?.pump_id === pumpId && !reuseClosed ? current : null, history, image, undefined, false, onHazard);
   }
 
-  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto, complaint = complaintFrom(task), checkSensors = false): Promise<{ reply: string; case: any; answer?: { level: ComposedAnswer['level'] } }> {
+  private async respond(task: string, pumpId: string | null, current: Awaited<ReturnType<CaseStore['get']>> = null, history: { from: string; text: string }[] = [], image?: ChatImageDto, complaint = complaintFrom(task), checkSensors = false, onHazard?: OnHazard): Promise<{ reply: string; case: any; answer?: { level: ComposedAnswer['level'] } }> {
     const deadline = Date.now() + LLM_BUDGET_MS;
     if (!pumpId) {
       const key = answerKey(task);
       const firstQuestion = !history.some((item) => item.from === 'user');
       const saved = !image && (firstQuestion || !isFollowUp(task)) ? this.answers.get(key) : undefined;
       if (saved && Date.now() - saved.at < ANSWER_TTL_MS) return { reply: saved.answer.text, case: null, answer: { level: saved.answer.level } };
-      const { answer, reusable } = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, { history, image, readOnly: true });
+      const { answer, reusable } = await this.loop(task, this.cases.trace(''), { pump_id: null }, deadline, { history, image, onHazard, readOnly: true });
       if (!image && firstQuestion && !isFollowUp(task) && reusable) {
         this.answers.delete(key);
         if (this.answers.size >= ANSWER_LIMIT) this.answers.delete(this.answers.keys().next().value!);
@@ -610,7 +629,7 @@ export class LlmService {
         // Teks AI dari versi lama tidak ikut menjadi bahan jawaban baru.
         const context = { id: current.id, pump_id: current.pump_id, status: current.status, risk: current.risk, ...(legacy ? {} : { summary: current.summary }), state: { ...current.state, assessments: undefined, ...(legacy ? { question: undefined } : {}) } };
         const trace = this.cases.trace(id, [...current.trace]);
-        const { answer } = await this.loop(`Pertanyaan terbaru: ${task}`, trace, { ...current.state, pump_id: pumpId, ...(legacy ? { question: null } : {}) }, deadline, { history, image, readOnly: true, context: JSON.stringify(context), saved: current });
+        const { answer } = await this.loop(`Pertanyaan terbaru: ${task}`, trace, { ...current.state, pump_id: pumpId, ...(legacy ? { question: null } : {}) }, deadline, { history, image, onHazard, readOnly: true, context: JSON.stringify(context), saved: current });
         if (pumpId && await this.tools.activeDanger(pumpId)) return { reply: LOCKED, case: await this.cases.get(id) };
         return { reply: answer.text, case: await this.cases.get(id), answer: { level: answer.level } };
       }
@@ -625,7 +644,7 @@ export class LlmService {
     const notifyApproval = async () => { if (state.plan && pumpId) await askApproval(trace, pumpId, `${FAULT_LABEL[state.plan.fault] ?? state.plan.fault} (${Math.round(state.plan.confidence * 100)}%), risiko ${state.plan.risk}`); };
     await this.cases.save(id, trace, 'diproses', state, this.metadata(state));
     let result: Awaited<ReturnType<LlmService['loop']>>;
-    try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, { history, image, checkSensors }); }
+    try { result = await this.loop(pumpId ? `Konteks kasus ${id}, unit ${pumpId}. ${task}` : task, trace, state, deadline, { history, image, onHazard, checkSensors }); }
     catch (error: unknown) {
       // Jawaban teknisi tidak boleh hilang: kasus kembali menunggu, lalu AgentService melanjutkannya tanpa Gemini.
       if (answering && current) {
