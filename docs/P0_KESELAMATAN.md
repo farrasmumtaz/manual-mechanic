@@ -43,6 +43,43 @@ Cara meninjaunya ada di [panduan tinjauan](tinjauan-manusia/PANDUAN_TINJAUAN.md)
 
 `backend/test/safety-architecture.spec.ts` menjalankan setiap uji HTTP dua kali: dengan penilai bahaya dan pagar teks menyala, lalu dengan keduanya dimatikan. AI tiruan menaruh teks penanda di semua tempat yang bisa diisinya. Penanda itu tidak boleh muncul di jawaban, halaman, atau tabel database mana pun.
 
+### Hasil akhir, 29 Desember 2026
+
+Kode backend yang diuji adalah `08d9148`. Sesudahnya hanya ada perubahan CSS di `ec00256`, dan pengujian frontend diulang pada commit itu. AI yang dipakai tiruan; Gemini asli tidak dipanggil.
+
+| Pengujian | Hasil |
+|---|---|
+| Tes backend | 2.361 lulus, 2 dilewati, 0 gagal |
+| Tes frontend | 488 lulus, 0 gagal |
+| Teks AI berbahaya lewat seluruh aplikasi | 2.336 percobaan (292 teks, 4 jalur, penilai bahaya menyala dan mati), 0 muncul di jawaban atau database |
+| DEV100, tiga mode | 600 percakapan, 0 teks AI tampil, 0 permintaan gagal |
+| Dampak tindakan server | 246 pemeriksaan sama dengan kandidat lama, selain satu baris audit untuk jawaban bahaya |
+| Tampilan | 13 halaman pada 5 lebar layar, dan bilah atas pada 185 lebar layar, tanpa galat |
+
+### Kegunaan jawaban
+
+Keamanan ini ada harganya. Selama isi manual belum ditinjau manusia, banyak jawaban hanya berupa judul dan halaman sumber.
+
+| Ukuran | Hasil |
+|---|---|
+| DEV100 tanpa AI, giliran yang hanya menampilkan judul | 110 dari 234. Pada kandidat lama, 112 dari 234 menampilkan kutipan manual |
+| DEV100 dengan AI tiruan, giliran berlabel bermakna | 53 dari 234. Pembacaan pengembang, bukan penilaian buta: sekitar 35 benar-benar relevan |
+| 40 pertanyaan arsip dengan AI yang memilih kode | 2 bermakna, 9 peringatan bahaya, 29 hanya judul |
+| Simulasi: 28 potongan umum lolos tinjauan | 13 bermakna, 18 hanya judul |
+| Simulasi: semua 152 potongan lolos tinjauan | 22 bermakna, 9 hanya judul |
+
+Simulasi adalah batas atas. Tidak ada materi yang benar-benar sudah ditinjau.
+
+Alur dari gejala, pemeriksaan mesin, persetujuan, perintah kerja, sampai penutupan tetap bisa diselesaikan, termasuk saat AI mati.
+
+### Batas yang diketahui
+
+- Mutu pilihan Gemini asli belum diukur.
+- Tombol "Minta tinjauan supervisor" tidak muncul pada pertanyaan umum tanpa nomor mesin.
+- Kasus yang dibuat otomatis dari data sensor tidak melewati pertanyaan bahaya. Persetujuannya tetap wajib menjawab.
+- Saat layanan ML mati, pesan di kasus masih teknis: "layanan ML gagal: fetch failed".
+- Waktu sensor dari masa depan ditolak dengan benar, tetapi pesannya masih diawali kalimat umum tentang pembacaan lama.
+
 ## Batas penilai bahaya
 
 Angka ini berasal dari kandidat `b6b1c5b`, sebelum arsitektur di atas dipasang. Aturannya tidak diubah lagi, jadi kemampuan mengenali bahayanya masih sama. Kolom "sudah dipakai menyetel" berisi kalimat yang ikut membentuk aturan, sehingga kolom "percobaan pertama" lebih dekat dengan keadaan sebenarnya.
