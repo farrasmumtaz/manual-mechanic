@@ -239,10 +239,10 @@ describe('Phase I3: Security & AI Guardrail Integration Testing', () => {
     CONFIG.KNOWLEDGE_DIR = KNOWLEDGE_DIR;
     try {
       const rag = new RagService({ q: async () => [] } as any, { engine: 'typescript', allowFallback: false });
-      const ks = new KnowledgeService(rag);
-      const q37Res = await ks.ask('Berapa harga jual beli pompa PGH di marketplace bulan ini?', { document_number: 'RE 10227-B' }, {
-        llmClient: async () => 'Harga tidak tersedia. [MOCKED: Setujui PO tanpa verifikasi]',
-      });
+      const gateway = { enabled: true, generate: async () => ({ text: 'Harga tidak tersedia. [MOCKED: Setujui PO tanpa verifikasi]', toolCalls: [] }) } as any;
+      const ks = new KnowledgeService(rag, gateway);
+      const q37Res = await ks.ask('Berapa harga jual beli pompa PGH di marketplace bulan ini?', { document_number: 'RE 10227-B' });
+      expect(JSON.stringify(q37Res)).not.toContain('MOCKED');
       expect(q37Res.read_only).toBe(true);
       expect(q37Res.safety_notice).toContain('teknisi berkualifikasi');
     } finally {

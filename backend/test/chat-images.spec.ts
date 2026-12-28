@@ -45,16 +45,17 @@ describe('Chat image boundary', () => {
 it('sends inline image bytes to Gemini without persisting them in cases', async () => {
   const trace = { items: [], add: jest.fn(), tool: jest.fn() };
   const cases = { trace: jest.fn().mockReturnValue(trace), save: jest.fn(), get: jest.fn() };
-  const db = { nextId: jest.fn().mockResolvedValue('C-test') };
-  const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Gambar terbaca.' }] } }] }), { status: 200 }));
+  const db = { q: jest.fn().mockResolvedValue([]), nextId: jest.fn().mockResolvedValue('C-test') };
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ functionCall: { name: 'submit_answer', args: { hasil: 'jawab', pengamatan: ['oli_menetes'] } } }] } }] }), { status: 200 }));
   const key = CONFIG.GEMINI_API_KEY;
   CONFIG.GEMINI_API_KEY = 'test-key';
   try {
-    const llm = new LlmService({} as never, db as never, cases as never);
+    const llm = new LlmService({ dangerUnits: async () => [] } as never, db as never, cases as never);
     const result = await llm.chat('Periksa foto', [], image);
     const payload = JSON.parse(String(fetch.mock.calls[0][1]?.body));
-    expect(payload.contents[0].parts).toEqual([{ inlineData: image }, { text: 'Periksa foto' }]);
-    expect(result.reply).toBe('Gambar terbaca.');
+    expect(payload.contents[0].parts).toEqual([{ inlineData: image }, { text: expect.stringMatching(/^Periksa foto\n/) }]);
+    expect(payload.contents[0].parts[1].text).toContain('oli_menetes');
+    expect(result.reply).toContain('Tampak seperti tetesan oli');
     expect(JSON.stringify(cases.save.mock.calls)).not.toContain(image.data);
   } finally { CONFIG.GEMINI_API_KEY = key; fetch.mockRestore(); }
 });
@@ -62,7 +63,7 @@ it('sends inline image bytes to Gemini without persisting them in cases', async 
 it('reports failed image analysis without creating a unitless case or falling back to text-only diagnosis', async () => {
   const trace = { items: [], add: jest.fn(), tool: jest.fn() };
   const cases = { trace: jest.fn().mockReturnValue(trace), save: jest.fn() };
-  const db = { nextId: jest.fn().mockResolvedValue('C-test') };
+  const db = { q: jest.fn().mockResolvedValue([]), nextId: jest.fn().mockResolvedValue('C-test') };
   const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(new Response('{}', { status: 400 }));
   const key = CONFIG.GEMINI_API_KEY;
   CONFIG.GEMINI_API_KEY = 'test-key';

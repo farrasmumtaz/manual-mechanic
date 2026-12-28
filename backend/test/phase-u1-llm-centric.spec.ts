@@ -124,11 +124,13 @@ describe('Phase U.1 — LLM-Centric Strategic Decision Architecture', () => {
       expect(validated.decision.selected_specialists).toEqual(['diagnosis']);
       expect(validated.decision.selected_tools).toEqual(['check_sensor_validity']);
       expect(validated.decision.used_evidence_refs).toEqual(['EV-CASE']);
-      expect(validated.decision.rejected_proposals).toContain('CROSS_CASE_DENIED:C-OTHER');
+      expect(validated.decision.rejected_proposals).toContain('CROSS_CASE_DENIED');
       expect(validated.decision.rejected_proposals).toContain('WRITE_TOOL_DENIED:dispatch_supplier_po');
-      expect(validated.decision.rejected_proposals).toContain('UNKNOWN_TOOL_DENIED:unknown_tool');
-      expect(validated.decision.rejected_proposals).toContain('INVALID_SPECIALIST:fake_agent');
-      expect(validated.decision.rejected_proposals).toContain('UNSUPPORTED_EVIDENCE_REF:EV-HALLUCINATED');
+      expect(validated.decision.rejected_proposals).toContain('UNKNOWN_TOOL_DENIED');
+      expect(validated.decision.rejected_proposals).toContain('INVALID_SPECIALIST');
+      expect(validated.decision.rejected_proposals).toContain('UNSUPPORTED_EVIDENCE_REF');
+      // Nama karangan dan kalimat AI tidak ikut tersimpan.
+      expect(JSON.stringify(validated.decision)).not.toMatch(/C-OTHER|unknown_tool|fake_agent|HALLUCINATED|Assess cooler/);
     }
   });
 

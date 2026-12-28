@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { dataProblem, notCurrent } from '../plain';
 import type { PumpStatus, ReadingsResp } from '../types';
 import { PARTS_3D, SENSORS_3D, type MlComponentTarget, type Part3DConfig, type Sensor3DConfig } from './hydraulicConfig';
 
@@ -20,6 +21,8 @@ export interface SensorTelemetryState {
   nominalStd: number | null;
   ts: number | null;
   suspect: boolean;
+  /** Why the value is not the condition now, or null. */
+  old: string | null;
   status: VisualStatusLevel;
   statusLabel: string;
 }
@@ -46,10 +49,10 @@ export function componentStatusFromMl(mlTarget: MlComponentTarget | null, status
   severity: number | null;
 } {
   if (!mlTarget) return { level: 'neutral', confidence: null, severity: null };
-  if (!status || status.state === 'sensor' || status.state === 'ml_error' || status.state === 'tidak ada data') {
+  if (dataProblem(status)) {
     return { level: 'unavailable', confidence: null, severity: null };
   }
-  const comp = status.components?.[mlTarget];
+  const comp = status?.components?.[mlTarget];
   if (!comp) return { level: 'unavailable', confidence: null, severity: null };
   if (comp.severity >= 1 && comp.confidence >= 0.6) {
     return { level: 'kritis', confidence: comp.confidence, severity: comp.severity };
@@ -89,7 +92,7 @@ export function useHydraulicMlData(pumpStatus?: PumpStatus | null, readings?: Re
       const isSuspect = suspectSet.has(sensor.key);
 
       let status: VisualStatusLevel = 'normal';
-      if (isSuspect || pumpStatus?.state === 'ml_error' || pumpStatus?.state === 'tidak ada data' || meanVal == null) {
+      if (isSuspect || dataProblem(pumpStatus) || meanVal == null) {
         status = 'unavailable';
       } else {
         // Inherit worst ML status among related component targets (only from model output)
@@ -109,6 +112,7 @@ export function useHydraulicMlData(pumpStatus?: PumpStatus | null, readings?: Re
         nominalStd: nomStd != null ? Math.round(nomStd * 1000) / 1000 : null,
         ts: latestTs ?? null,
         suspect: isSuspect,
+        old: notCurrent(pumpStatus),
         status,
         statusLabel: STATUS_LABELS[status],
       };

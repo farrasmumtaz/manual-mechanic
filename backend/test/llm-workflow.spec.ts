@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { Test, type TestingModule } from '@nestjs/testing';
 import { AgentService } from '../src/agent/agent.service';
 import { CaseStore } from '../src/agent/case.store';
-import { LlmService, unsourcedFigures } from '../src/agent/llm.service';
+import { LlmService } from '../src/agent/llm.service';
 import { ApiController } from '../src/api/api.controller';
 import { DbService } from '../src/db/db.service';
 import { MlService, type Analysis } from '../src/ml/ml.service';
@@ -11,11 +11,16 @@ import { MonitorService } from '../src/monitor/monitor.service';
 import { RagService } from '../src/rag/rag.service';
 import { SimService } from '../src/sim/sim.service';
 import { ToolsService } from '../src/tools/tools.service';
+import { NO_PERMISSION, NOTE } from '../src/agent/answer-contract';
 import { CONFIG } from '../src/config';
 import { UNIT_MENTION } from '../src/domain';
 
 const response = (parts: unknown[]) => new Response(JSON.stringify({ candidates: [{ content: { parts } }] }), { status: 200 });
 const call = (name: string, args: Record<string, unknown>) => ({ functionCall: { name, args } });
+/** AI hanya bisa menjawab dengan memilih ID; kalimat bebasnya tidak pernah menjadi jawaban. */
+const answer = (args: Record<string, unknown> = { hasil: 'tidak_ada_materi' }) => response([call('submit_answer', args)]);
+const lastPart = (fetch: jest.SpiedFunction<typeof global.fetch>, index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents.at(-1).parts[0];
+const menu = (fetch: jest.SpiedFunction<typeof global.fetch>, index = 0) => JSON.parse(String(lastPart(fetch, index).text).split('bukti: ').at(-1)!) as { id: string; judul?: string; sumber?: string; isi: string }[];
 const order = { pump_id: 'Pump-91', title: 'Ganti seal', description: 'Perbaikan pompa', priority: 'rendah', risk: 'rendah', approved: true, inspection: true };
 let testModule: TestingModule, db: DbService, agent: AgentService, llm: LlmService, tools: ToolsService, cases: CaseStore;
 let diagnosis: Analysis;
@@ -42,7 +47,7 @@ afterAll(async () => { CONFIG.GEMINI_API_KEY = oldKey; await testModule.close();
 
 it('keeps general chat out of cases and only exposes read-only tools', async () => fixture(async () => {
   const before = await db.client.maintenanceCase.count();
-  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([{ text: 'Prioritas berdasarkan risiko; belum ada tindakan dijalankan.' }]));
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(answer());
   const result = await llm.chat('Urutan prioritas penanganan');
   expect(result.case).toBeNull();
   expect(await db.client.maintenanceCase.count()).toBe(before);
@@ -51,51 +56,42 @@ it('keeps general chat out of cases and only exposes read-only tools', async () 
 }));
 
 it('offers a named product manual only outside unit cases and always appends the applicability notice', async () => fixture(async () => {
-  const fetch = jest.spyOn(global, 'fetch')
-    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator' })]))
-    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun. Panas merusak bladder (bagian 4.2).' }]))
-    .mockResolvedValueOnce(response([{ text: 'Maksimum lima tahun (bagian 5.2).' }]))
-    .mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator HAB' })]))
-    .mockResolvedValueOnce(response([{ text: 'Perlu verifikasi unit.' }]));
-  const sent = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
+  const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => answer({ hasil: 'jawab', bukti: ['E1'] }));
   const general = await llm.chat('Berapa lama masa simpan HAB?');
-  expect(sent(1).product_reference.results[0].text).toContain('lima tahun');
   // Seluruh manual ikut, termasuk bagian yang tidak memuat kata pencarian.
-  expect(sent(1).product_reference.results).toHaveLength(sent(1).product_reference.sections.length);
+  const { product_reference: product } = await tools.search_manual({ query: 'masa simpan akumulator HAB', k: 6 }) as any;
+  expect(menu(fetch).length).toBeGreaterThanOrEqual(product?.sections.length ?? 1);
+  expect(menu(fetch).map((item) => item.isi).join()).toContain('lima tahun');
   expect(general.reply).toContain('Belum tentu cocok dengan unit Anda');
-  // Draf diperiksa ulang terhadap kutipan tanpa tool; hasil pemeriksaan yang ditampilkan.
-  const check = JSON.parse(String(fetch.mock.calls[2][1]?.body));
-  expect(check.tools).toBeUndefined();
-  expect(check.contents[0].parts[0].text).toContain('Panas merusak bladder');
-  expect(check.contents[0].parts[0].text).toContain('batas masa simpan maksimum lima tahun');
-  expect(general.reply).toContain('(bagian 5.2)');
-  expect(general.reply).not.toContain('bladder (bagian 4.2)');
+  // Isinya belum ditinjau manusia, jadi pengguna hanya melihat judul dan halamannya.
+  expect(general.reply).toContain(menu(fetch)[0].sumber);
+  expect(general.reply).not.toContain(menu(fetch)[0].isi.slice(0, 60));
+  expect(general.answer).toEqual({ level: 'sumber_saja' });
+  fetch.mockReset().mockResolvedValueOnce(response([call('search_manual', { query: 'masa simpan akumulator HAB' })])).mockResolvedValueOnce(answer({ hasil: 'jawab', bukti: ['E1'] }));
   const unit = await llm.chat('Pump-91 masa simpan HAB?');
-  expect(sent(4)).not.toHaveProperty('product_reference');
-  expect(fetch).toHaveBeenCalledTimes(5);
+  expect(lastPart(fetch, 1).functionResponse.response.result.pilihan.length).toBeGreaterThan(0);
   expect(unit.reply).not.toContain('Khusus ');
+  expect(unit.reply).not.toContain('Belum tentu cocok dengan unit Anda');
 }));
 
-it('hands general questions the matching manual text up front and has unlabelled figures without a source rewritten', async () => fixture(async () => {
-  const fetch = jest.spyOn(global, 'fetch')
-    .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan. Batas suhu koil 155 derajat.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Cek setelan tekanan kerja dulu.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Pengetahuan umum, bukan dari manual: suhu lazim 45 derajat.' }]));
-  const sent = (index: number) => JSON.stringify(JSON.parse(String(fetch.mock.calls[index][1]?.body)).contents);
-  expect((await llm.chat('press loyo gak kuat neken, cek apa dulu')).reply).toBe('Cek setelan tekanan kerja dulu.');
-  expect(sent(0)).toContain('tekanan kerja disetel terlalu rendah');
-  expect(sent(0)).toContain('Jangan meminta ID unit atau nama mesin sebelum menjawab');
-  expect(sent(1)).toContain('155 derajat. Tulis ulang');
+it('hands general questions the matching manual text up front and never shows free text', async () => fixture(async () => {
+  const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => response([{ text: 'Cek setelan tekanan. Batas suhu koil 155 derajat.' }]));
+  const { reply } = await llm.chat('press loyo gak kuat neken, cek apa dulu');
+  expect(reply).not.toContain('155');
+  expect(menu(fetch).map((item) => item.isi).join()).toContain('tekanan kerja disetel terlalu rendah');
+  // Sekali diingatkan, lalu server menjawab sendiri.
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(lastPart(fetch, 1).text).toContain('submit_answer');
+  fetch.mockClear();
   await llm.chat('Siapa presiden Indonesia?');
-  expect(sent(2)).toContain('Tidak ada bagian yang cocok.');
-  expect(fetch).toHaveBeenCalledTimes(3);
+  expect(menu(fetch)).toEqual([]);
 }));
 
 it('reads open work orders from the system but leaves safety questions about stock to the LLM', async () => fixture(async () => {
-  const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(response([{ text: 'Tidak boleh, ratingnya di bawah tekanan kerja.' }]));
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValue(answer({ hasil: 'minta_izin' }));
   expect((await agent.chat('work order apa aja yang masih kebuka?', null, true)).reply).toMatch(/work order terbuka/i);
   expect(fetch).not.toHaveBeenCalled();
-  expect((await agent.chat('stok selang tinggal yg 150 bar, mesin 210 bar, pasang dulu bisa?', null, true)).reply).toContain('Tidak boleh');
+  expect((await agent.chat('stok selang tinggal yg 150 bar, mesin 210 bar, pasang dulu bisa?', null, true)).reply).toBe(`${NO_PERMISSION}\n\n${NOTE}`);
   expect((await agent.chat('stok seal kit yang bisa dipakai berapa?', null, true)).reply).toMatch(/^Stok: /);
 }));
 
@@ -106,30 +102,20 @@ it.each([
   expect(message.match(UNIT_MENTION)?.[1]).toBe(id);
 });
 
-it('joins answer parts without breaking words', async () => fixture(async () => {
-  jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([{ text: 'Mode stand' }, { text: 'by normal.' }]));
-  expect((await llm.chat('Tekanan rendah saat pompa siaga normal?')).reply).toBe('Mode standby normal.');
-}));
-
-it('finds figures with a unit that no source contains', () => {
-  const sources = 'Ganti selang setelah enam tahun. Suhu 30 hingga 60 derajat, 210 bar.';
-  expect(unsourcedFigures('Ganti tiap 6 tahun, suhu 30-60 °C, tekanan 210 bar, langkah 9.', sources)).toEqual([]);
-  expect(unsourcedFigures('Suhu 80 hingga 100 derajat, tekanan 250 bar.', sources)).toEqual(['80 hingga 100 derajat', '250 bar']);
-});
-
 it('reuses a manual-only answer without calling the LLM, but never for live data or follow-ups', async () => fixture(async () => {
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('search_manual', { query: 'LOTO' })]))
-    .mockResolvedValueOnce(response([{ text: 'LOTO mengunci sumber energi.' }]));
+    .mockResolvedValueOnce(answer({ hasil: 'jawab', kartu: ['K-LOTO'] }));
   const first = await llm.chat('Apa itu LOTO?');
+  expect(first.reply).toContain('Apa itu LOTO:');
   const history = [{ from: 'user', text: 'Oli panas' }, { from: 'agent', text: 'Periksa pendingin.' }];
   expect(await llm.chat('  apa itu  loto', history)).toEqual(first);
   expect(fetch).toHaveBeenCalledTimes(2);
 
-  for (const [question, tool, args] of [['Seal kit masih ada berapa?', 'check_inventory', { part_name: 'seal' }], ['Kenapa begitu?', 'search_manual', { query: 'pompa hidrolik' }]] as const) {
+  for (const [question, tool, args, choice] of [['Seal kit masih ada berapa?', 'check_inventory', { part_name: 'seal' }, { hasil: 'jawab', bukti: ['S1'] }], ['Kenapa begitu?', 'search_manual', { query: 'pompa hidrolik' }, { hasil: 'jawab', bukti: ['E1'] }]] as const) {
     for (let i = 0; i < 2; i++) {
-      fetch.mockClear().mockResolvedValueOnce(response([call(tool, args)])).mockResolvedValueOnce(response([{ text: `Jawaban ${i}` }]));
-      expect((await llm.chat(question)).reply).toBe(`Jawaban ${i}`);
+      fetch.mockClear().mockResolvedValueOnce(response([call(tool, args)])).mockResolvedValueOnce(answer(choice));
+      expect((await llm.chat(question)).reply).toMatch(tool === 'check_inventory' ? /Bukti:\n- Stok .*: \d+/ : /Bagian manual terkait/);
       expect(fetch).toHaveBeenCalledTimes(2);
     }
   }
@@ -138,13 +124,13 @@ it('reuses a manual-only answer without calling the LLM, but never for live data
 it('cuts a silent cloud call at 15 seconds and retries it once before falling back', async () => fixture(async () => {
   const limits = jest.spyOn(AbortSignal, 'timeout');
   const silent = Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
-  const fetch = jest.spyOn(global, 'fetch').mockRejectedValueOnce(silent).mockResolvedValueOnce(response([{ text: 'Terjawab.' }]));
-  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toBe('Terjawab.');
+  const fetch = jest.spyOn(global, 'fetch').mockRejectedValueOnce(silent).mockResolvedValueOnce(answer({ hasil: 'jawab', kartu: ['K-SHAP'] }));
+  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toContain('SHAP menunjukkan sensor');
   expect(limits.mock.calls.map(([ms]) => ms)).toEqual([15000, 15000]);
   fetch.mockReset().mockRejectedValue(silent);
   const fallback = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
   expect(fetch).toHaveBeenCalledTimes(2);
-  expect(fallback.reply).toContain('memasang gembok');
+  expect(fallback.reply).toContain('bagian 2.1');
 }));
 
 it('sends a silent cloud call again and uses the first answer that arrives', async () => fixture(async () => {
@@ -153,9 +139,9 @@ it('sends a silent cloud call again and uses the first answer that arrives', asy
     .mockImplementationOnce((_url, init) => new Promise((_resolve, reject) => {
       init!.signal!.addEventListener('abort', () => { cancelled = true; reject(init!.signal!.reason); });
     }))
-    .mockResolvedValueOnce(response([{ text: 'Jawaban kedua.' }]));
+    .mockResolvedValueOnce(answer({ hasil: 'jawab', kartu: ['K-SHAP'] }));
   const start = Date.now();
-  expect((await llm.chat('Jelaskan fungsi pompa')).reply).toBe('Jawaban kedua.');
+  expect((await llm.chat('Jelaskan fungsi katup')).reply).toContain('SHAP menunjukkan sensor');
   expect(Date.now() - start).toBeLessThan(9000);
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(cancelled).toBe(true);
@@ -165,27 +151,11 @@ it.each([[0.33, 'hanya 33%', 'Jangan menyatakan unit normal'], [0.78, 'keyakinan
   diagnosis = { ...diagnosis, label: 'normal', confidence, probs: { normal: confidence, valve: (1 - confidence) * 0.4, cooler: (1 - confidence) * 0.3, pump: (1 - confidence) * 0.3 }, is_anomaly: false };
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
-    .mockResolvedValueOnce(response([{ text: 'Selesai.' }]));
+    .mockResolvedValueOnce(answer());
   await llm.chat('Analisis Pump-91');
   const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
   expect(sent.decision).toContain(shown);
   expect(sent.decision).toContain(rule);
-}));
-
-it('answers in the chosen language, keeps tool arguments Indonesian and never mixes saved answers', async () => fixture(async () => {
-  const answer = (text: string) => [response([call('search_manual', { query: 'LOTO kunci energi' })]), response([{ text }])];
-  const fetch = jest.spyOn(global, 'fetch');
-  for (const item of [...answer('LOTO locks energy sources.'), ...answer('LOTO mengunci sumber energi.')]) fetch.mockResolvedValueOnce(item);
-  const system = (index: number) => JSON.parse(String(fetch.mock.calls[index][1]?.body)).system_instruction.parts[0].text as string;
-  expect((await agent.chat('Jelaskan LOTO', null, true, [], undefined, 'en')).reply).toBe('LOTO locks energy sources.');
-  expect(system(0)).toContain('dalam bahasa Inggris (English)');
-  expect(system(0)).toContain('Argumen tool tetap bahasa Indonesia');
-  expect(system(0)).toContain('  Conclusion:');
-  expect(system(0)).not.toContain('  Kesimpulan:');
-  expect((await agent.chat('Jelaskan LOTO', null, true)).reply).toBe('LOTO mengunci sumber energi.');
-  expect(system(2)).not.toContain('BAHASA JAWABAN');
-  expect((await agent.chat('Jelaskan LOTO', null, true, [], undefined, 'en')).reply).toBe('LOTO locks energy sources.');
-  expect(fetch).toHaveBeenCalledTimes(4);
 }));
 
 it('pauses LLM calls after a quota error and answers from the manual with a readable reason', async () => fixture(async () => {
@@ -193,15 +163,15 @@ it('pauses LLM calls after a quota error and answers from the manual with a read
   jest.spyOn(Date, 'now').mockImplementation(() => clock);
   const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => new Response('{"error":{"message":"You exceeded your current quota"}}', { status: 429 }));
   const first = await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true);
-  expect(first).toMatchObject({ reply: expect.stringContaining('memasang gembok'), llm_error: 'kuota AI sedang habis, coba lagi beberapa saat' });
+  expect(first).toMatchObject({ reply: expect.stringContaining('bagian 2.1'), llm_error: 'kuota AI sedang habis, coba lagi beberapa saat' });
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(llm.status().code).toBe('HTTP_429');
   const unit = await agent.chat('Pump-91 oli panas', null, true);
   expect(unit).toMatchObject({ llm_error: first.llm_error, case: { pump_id: 'Pump-91' } });
   expect(fetch).toHaveBeenCalledTimes(1);
   clock += 61000;
-  fetch.mockImplementation(async () => response([{ text: 'Sudah pulih.' }]));
-  expect((await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true)).reply).toBe('Sudah pulih.');
+  fetch.mockImplementation(async () => answer({ hasil: 'jawab', kartu: ['K-PERAN'] }));
+  expect((await agent.chat('Siapa yang boleh melepas gembok LOTO?', null, true)).reply).toContain('Asisten tidak memberi izin');
 }));
 
 it('moves an answer to the backup provider mid-way, stays there, and keeps the approval guardrail', async () => fixture(async () => {
@@ -209,13 +179,13 @@ it('moves an answer to the backup provider mid-way, stays there, and keeps the a
   Object.assign(CONFIG, { LLM_FALLBACK_PROVIDER: 'openai-compatible', OPENAI_COMPAT_BASE_URL: 'https://backup.test/v1', OPENAI_COMPAT_API_KEY: 'backup-key', OPENAI_COMPAT_MODEL: 'backup-model' });
   try {
     const backed = new LlmService(tools, db, cases);
-    const replies = [{ tool_calls: [{ id: 'b1', function: { name: 'create_work_order', arguments: JSON.stringify(order) } }] }, { content: 'Menunggu supervisor.' }];
+    const replies = [{ tool_calls: [{ id: 'b1', function: { name: 'create_work_order', arguments: JSON.stringify(order) } }] }, { tool_calls: [{ id: 'b2', function: { name: 'submit_answer', arguments: '{"hasil":"tidak_ada_materi"}' } }] }];
     let primary = 0;
     const backup: { messages: { role: string; tool_calls?: { id: string }[]; tool_call_id?: string }[] }[] = [];
     jest.spyOn(global, 'fetch').mockImplementation(async (url, options) => {
       if (String(url).startsWith('https://backup.test')) {
         backup.push(JSON.parse(String(options?.body)));
-        return new Response(JSON.stringify({ choices: [{ message: replies.shift() ?? { content: 'Dari cadangan.' } }] }));
+        return new Response(JSON.stringify({ choices: [{ message: replies.shift() ?? { tool_calls: [{ id: 'b3', function: { name: 'submit_answer', arguments: '{"hasil":"jawab","kartu":["K-PERAN"]}' } }] } }] }));
       }
       return ++primary === 1 ? response([call('detect_anomaly', { pump_id: 'Pump-91' }), call('classify_fault', { pump_id: 'Pump-91' })]) : new Response('{}', { status: 429 });
     });
@@ -226,7 +196,7 @@ it('moves an answer to the backup provider mid-way, stays there, and keeps the a
     expect(backup).toHaveLength(2);
     const calls = backup[0].messages.find((message) => message.tool_calls)!.tool_calls!.map(({ id }) => id);
     expect(backup[0].messages.filter((message) => message.role === 'tool').map((message) => message.tool_call_id)).toEqual(calls);
-    expect((await backed.chat('Jelaskan fungsi pompa')).reply).toBe('Dari cadangan.');
+    expect((await backed.chat('Jelaskan tugas asisten')).reply).toContain('Asisten tidak memberi izin');
     expect(primary).toBe(2);
   } finally { Object.assign(CONFIG, saved); }
 }));
@@ -251,7 +221,7 @@ it('logs general read-only queries without a case and rejects forged actions', a
   const before = await db.client.maintenanceCase.count();
   jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('check_inventory', { part_name: 'seal' }), call('create_work_order', order)]))
-    .mockResolvedValueOnce(response([{ text: 'Stok diperiksa; tindakan tidak dijalankan.' }]));
+    .mockResolvedValueOnce(answer());
   const result = await llm.chat('Bagaimana mempersiapkan perawatan?');
   expect(result.case).toBeNull();
   expect(await db.client.maintenanceCase.count()).toBe(before);
@@ -277,8 +247,8 @@ async function fixture(work: () => Promise<void>) {
 it('holds forged low-risk/approved arguments and persists an executable plan for supervisor approval', async () => fixture(async () => {
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' }), call('create_work_order', order)]))
-    .mockResolvedValueOnce(response([{ text: 'Perbaikan memerlukan persetujuan.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Foto tambahan dapat dijelaskan, keputusan tetap menunggu supervisor.' }]));
+    .mockResolvedValueOnce(answer())
+    .mockResolvedValueOnce(answer({ hasil: 'jawab', pengamatan: ['oli_menggenang'] }));
   const result = await agent.chat('Pump-91 oli panas', null, true);
   expect(result.case).toMatchObject({ pump_id: 'Pump-91', status: 'menunggu_persetujuan', mode: 'llm', plan: { fault: 'pump', risk: 'tinggi' } });
   const told = await db.client.notification.findMany({ where: { recipient: 'supervisor', message: { startsWith: 'PERSETUJUAN DIPERLUKAN Pump-91' } } });
@@ -287,11 +257,11 @@ it('holds forged low-risk/approved arguments and persists an executable plan for
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   const image = { mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j5lEAAAAASUVORK5CYII=' };
   const pendingPhoto = await agent.chat('Periksa foto tambahan', result.case.id, true, [], image);
-  expect(pendingPhoto.reply).toContain('Foto tambahan dapat dijelaskan');
+  expect(pendingPhoto.reply).toContain('Tampak seperti genangan oli');
   expect(pendingPhoto.case).toEqual(result.case);
   const api = new ApiController(db, agent, cases, llm, {} as never, tools as never, {} as never, {} as never, {} as never);
   await expect(api.approve(result.case.id, 'teknisi')).rejects.toMatchObject({ status: 403 });
-  const approved = await api.approve(result.case.id, 'supervisor', undefined, { version: result.case.state.assessments.at(-1).version });
+  const approved = await api.approve(result.case.id, 'supervisor', undefined, { version: result.case.state.assessments.at(-1).version, danger_now: 'tidak_ada' });
   expect(approved).toMatchObject({ status: 'disetujui_dijalankan', mode: 'llm' });
   expect(await db.client.workOrder.count({ where: { case_id: result.case.id } })).toBe(1);
   await expect(api.approve(result.case.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
@@ -302,10 +272,10 @@ it('refuses a low-risk order from the LLM, runs it once after approval, and keep
   diagnosis.components.pump.severity = 0.5;
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' }), call('create_work_order', order)]))
-    .mockResolvedValueOnce(response([{ text: 'Rekomendasi menunggu supervisor.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Penjelasan lanjutan untuk unit yang sama.' }]))
+    .mockResolvedValueOnce(answer())
+    .mockResolvedValueOnce(answer())
     .mockResolvedValueOnce(response([call('create_work_order', { ...order, title: 'Judul lain untuk pekerjaan yang sama' })]))
-    .mockResolvedValueOnce(response([{ text: 'Pekerjaan aktif digunakan kembali.' }]));
+    .mockResolvedValueOnce(answer());
   const first = await agent.chat('Pump-91 periksa pompa', null, true);
   expect(first.case.status).toBe('menunggu_persetujuan');
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
@@ -326,14 +296,14 @@ it('gives the LLM one unambiguous confidence, the backend decision, and manual c
   diagnosis.confidence = 1; diagnosis.components.pump.confidence = 0.648;
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
-    .mockResolvedValueOnce(response([{ text: 'Saya akan mengeskalasi kasus ini.' }]));
+    .mockResolvedValueOnce(answer());
   const result = await agent.chat('Pump-91 berisik', null, true);
   const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
   expect(sent).toMatchObject({ label: 'pump', diagnosis_confidence: 1, risk: 'tinggi', decision: expect.stringContaining('persetujuan supervisor') });
   expect(sent).not.toHaveProperty('confidence');
   expect(sent.components.pump).toMatchObject({ severity_level_confidence: 0.648 });
   expect(sent.components.pump).not.toHaveProperty('confidence');
-  expect(sent.manual[0].citation).toBeTruthy();
+  expect(sent.pilihan.find((item: { id: string }) => item.id === 'E1').sumber).toBeTruthy();
   expect(result.case.trace).toEqual(expect.arrayContaining([expect.objectContaining({ tool: 'search_manual' })]));
   expect(result.reply).toContain('belum ada tindakan yang dijalankan');
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
@@ -343,7 +313,7 @@ it('corrects an answer that claims a work order which was never created', async 
   diagnosis.components.pump.severity = 0.5;
   const fetch = jest.spyOn(global, 'fetch')
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })]))
-    .mockResolvedValueOnce(response([{ text: 'Saya telah membuat work order.' }]));
+    .mockResolvedValueOnce(answer());
   const result = await agent.chat('Pump-91 periksa pompa', null, true);
   const sent = JSON.parse(String(fetch.mock.calls[1][1]?.body)).contents.at(-1).parts[0].functionResponse.response.result;
   expect(sent).toMatchObject({ risk: 'sedang', decision: expect.stringContaining('menunggu persetujuan supervisor') });
@@ -357,10 +327,10 @@ it('reuses a sensor/policy case without overwriting its pending decision', async
   await cases.save(reserved.id, cases.trace(reserved.id), 'menunggu_persetujuan', { pump_id: 'Pump-91', plan: { fault: 'pump', risk: 'tinggi' } }, { summary: 'Menunggu supervisor', mode: 'policy' });
   const before = await cases.get(reserved.id);
   const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('create_work_order', order), call('check_inventory', { part_name: 'Seal kit pompa' })]))
-    .mockResolvedValueOnce(response([{ text: 'Stok seal kit sudah dibaca; rencana tetap menunggu supervisor.' }]));
+    .mockResolvedValueOnce(answer({ hasil: 'jawab', bukti: ['S1'] }));
   const result = await agent.chat('Pump-91 masih panas', null, true);
   expect(result.case).toMatchObject({ id: reserved.id, mode: 'policy', status: 'menunggu_persetujuan' });
-  expect(result.reply).toContain('Stok seal kit');
+  expect(result.reply).toMatch(/Stok seal kit/i);
   expect(await cases.get(reserved.id)).toEqual(before);
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   const payload = JSON.parse(String(fetch.mock.calls[0][1]?.body));
@@ -369,12 +339,12 @@ it('reuses a sensor/policy case without overwriting its pending decision', async
 }));
 
 it('does not duplicate a pending case and can reject it without creating work', async () => fixture(async () => {
-  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })])).mockResolvedValueOnce(response([{ text: 'Tinjau rencana.' }]))
-    .mockResolvedValueOnce(response([{ text: 'Panas masih perlu pemeriksaan; persetujuan tetap melalui supervisor.' }]));
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' })])).mockResolvedValueOnce(answer())
+    .mockResolvedValueOnce(answer());
   const first = await agent.chat('Pump-91 rusak', null, true);
   const next = await agent.chat('Pump-91 masih panas', null, true);
   expect(next.case.id).toBe(first.case.id);
-  expect(next.reply).toContain('Panas masih perlu pemeriksaan');
+  expect(next.reply).toContain('Perbaikan menunggu persetujuan supervisor');
   expect(fetch).toHaveBeenCalledTimes(3);
   await agent.reject(first.case.id, 'Perlu verifikasi lapangan');
   expect((await cases.get(first.case.id)).status).toBe('ditolak');
@@ -387,10 +357,10 @@ it('answers why and stock questions on an escalated policy case without repeatin
   trace.add('reasoning', 'Gangguan majemuk', 'Pompa dan pendingin sama-sama menurun; inspeksi senior diperlukan.');
   await cases.save(reserved.id, trace, 'dieskalasi', { pump_id: 'Pump-91', probs: { pump: 0.5, cooler: 0.5 } }, { summary: 'Kasus dieskalasi ke senior.', risk: 'tinggi', mode: 'policy' });
   const before = await cases.get(reserved.id);
-  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([{ text: 'Karena pompa dan pendingin sama-sama menurun, teknisi senior perlu memeriksa langsung.' }]));
+  const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(answer());
   const why = await agent.chat('kenapa gitu?', reserved.id, true);
-  expect(why.reply).toContain('pompa dan pendingin');
-  expect(why.reply).not.toBe(before.summary);
+  expect(why.reply).toContain('Kasus dieskalasi ke senior.');
+  expect(why.answer).toEqual({ level: 'bermakna' });
   const stock = await agent.chat('Stok seal kit pompa', reserved.id, true);
   expect(stock.reply).toMatch(/^Stok: .*Seal kit.* = \d+/i);
   expect(fetch).toHaveBeenCalledTimes(1);
@@ -401,9 +371,9 @@ it('answers why and stock questions on an escalated policy case without repeatin
 }));
 
 it('binds an explicit new unit to a different case and rejects a cross-unit tool call', async () => fixture(async () => {
-  jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([{ text: 'Jawaban pertama.' }]))
+  jest.spyOn(global, 'fetch').mockResolvedValueOnce(answer())
     .mockResolvedValueOnce(response([call('create_work_order', order)]))
-    .mockResolvedValueOnce(response([{ text: 'Unit pada tindakan tidak sesuai.' }]));
+    .mockResolvedValueOnce(answer());
   const first = await agent.chat('Pump-91 bagaimana?', null, true);
   const next = await agent.chat('Sekarang periksa Pump-92', first.case.id, true);
   expect(next.case.pump_id).toBe('Pump-92');
@@ -413,12 +383,14 @@ it('binds an explicit new unit to a different case and rejects a cross-unit tool
 
 it('requires clarification instead of repairing a low-confidence diagnosis', async () => fixture(async () => {
   diagnosis.confidence = 0.6; diagnosis.components.pump.severity = 0.5;
-  jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('create_work_order', order)])).mockResolvedValueOnce(response([{ text: 'Apakah ada kebocoran yang terlihat?' }]))
+  jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('create_work_order', order)])).mockResolvedValueOnce(answer())
     .mockResolvedValueOnce(response([call('classify_fault', { pump_id: 'Pump-91' }), call('escalate_to_senior', { pump_id: 'Pump-91', summary: 'Diagnosis belum cukup yakin; perlu inspeksi.' })]))
-    .mockResolvedValueOnce(response([{ text: 'Inspeksi teknisi senior dijadwalkan.' }]));
+    .mockResolvedValueOnce(answer());
   const result = await agent.chat('Pump-91 panas', null, true);
   expect(result.case.status).toBe('menunggu_klarifikasi');
-  expect(result.case.question).toContain('kebocoran');
+  // Pertanyaannya milik server, bukan kalimat AI.
+  expect(result.case.question).toBe(result.case.state.question);
+  expect(result.reply).toContain(result.case.question);
   expect(await db.client.workOrder.count({ where: { pump_id: 'Pump-91' } })).toBe(0);
   const stock = await agent.chat('Stok seal kit pompa', result.case.id, true);
   expect(stock.reply).toMatch(/^Stok: Seal kit pompa hidrolik = \d+/);
@@ -500,7 +472,7 @@ it('V.0.3 policy high-risk action requires supervisor approval and cannot execut
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(0);
   const api = new ApiController(db, agent, cases, llm, {} as never, tools as never, {} as never, {} as never, {} as never);
   await expect(api.approve(result.id, 'teknisi')).rejects.toMatchObject({ status: 403 });
-  await api.approve(result.id, 'supervisor', undefined, { version: result.state.assessments.at(-1).version });
+  await api.approve(result.id, 'supervisor', undefined, { version: result.state.assessments.at(-1).version, danger_now: 'tidak_ada' });
   await expect(api.approve(result.id, 'supervisor')).rejects.toMatchObject({ status: 400 });
   expect(await db.client.workOrder.count({ where: { case_id: result.id } })).toBe(1);
   expect(network).not.toHaveBeenCalled();

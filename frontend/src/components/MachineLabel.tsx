@@ -36,7 +36,7 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect, o
   const stateName = danger ? 'Bahaya belum selesai' : stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
   const shortState = danger ? 'Bahaya' : stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
   const mode = labelMode(state, hovered);
-  const reason = danger ? 'Laporan bahaya belum selesai diperiksa' : labelReason(pump.status);
+  const reason = danger ? 'Laporan bahaya belum selesai diperiksa' : state === 'normal' ? (pump.is_demo ? 'Normal, dari data simulasi' : 'Sensor mesin normal') : labelReason(pump.status);
   return (
     <button
       type="button"
@@ -44,7 +44,7 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect, o
       style={dimmed ? { opacity: 0.4 } : undefined}
       data-status={state}
       aria-pressed={active}
-      aria-label={`${pump.id}, ${translate(stateName)}`}
+      aria-label={`${pump.id}, ${translate(stateName)}${pump.is_demo ? `, ${translate('data simulasi')}` : ''}`}
       onClick={(event) => { event.stopPropagation(); onSelect(pump.id); }}
       onPointerEnter={() => onHover?.(true)}
       onPointerLeave={() => onHover?.(false)}
@@ -52,6 +52,7 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect, o
       <span className="unit-card-head">
         <span className="unit-chip-symbol" aria-hidden="true">{SYMBOL[state] ?? '◆'}</span>
         <span className="unit-chip-id">{pump.id}{(stale || state !== 'normal') && <span className="unit-chip-status"> {shortState}</span>}</span>
+        {pump.is_demo && <span className="unit-chip-sim">Simulasi</span>}
       </span>
       {mode === 'card' && (
         <span className="unit-card-body">

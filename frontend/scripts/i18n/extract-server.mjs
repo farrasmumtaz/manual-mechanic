@@ -6,15 +6,17 @@ import ts from 'typescript';
  * Sentences the server writes into the system's step notes, the email previews and the assistant's answers.
  * Values become {0}, {1}… and every choice inside a sentence gives its own variant.
  */
-const FILES = ['agent/agent.service.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'procurement/procurement.math.ts', 'procurement/components.service.ts', 'tools/technician-assignment.ts', 'domain.ts'];
+const FILES = ['agent/agent.service.ts', 'agent/danger.ts', 'agent/output-gate.ts', 'agent/assessment.ts', 'agent/case.store.ts', 'agent/llm.service.ts', 'agent/answer-contract.ts', 'agent/material.ts', 'agent/evidence.analyzer.ts', 'agent/decision.policy.ts', 'agent/observation.ts', 'agent/case-lifecycle.builder.ts', 'tools/tools.service.ts', 'ml/ml.service.ts', 'procurement/demo-session.service.ts', 'procurement/procurement.math.ts', 'procurement/components.service.ts', 'tools/technician-assignment.ts', 'domain.ts'];
 /** Lookup tables whose values end up inside a sentence. */
-const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION']);
+const TABLES = new Set(['FAULT_LABEL', 'FAULT_PART', 'QUESTION', 'KIND_ADVICE', 'HAZARD_LABEL', 'QUESTIONS', 'status']);
 /** Sentences shared by several server files. */
-const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED', 'advice', 'recommendationBasis']);
+const TEXTS = new Set(['HEAT_QUESTION', 'HEAT_SAFETY', 'DANGER', 'DANGER_UNIT', 'ESCALATION_FAILED', 'POTENTIAL', 'POTENTIAL_QUESTION', 'UNCLEAR', 'LOCKED', 'INFO_ONLY', 'LANGUAGE_NOTICE', 'BLOCKED', 'BLOCKED_NOTE', 'DANGER_HOLD', 'UNKNOWN_UNIT_ORDER',
+  'REPORT_QUEUED', 'REPORT_SIMULATED', 'REPORT_UNCONFIRMED', 'REPORT_UNKNOWN_UNIT', 'STALE_NOTICE', 'IMAGE_LANGUAGE', 'SENSOR_ONLY', 'ASK_TECHNICIAN',
+  'NOTE', 'NO_MATERIAL', 'NO_PROCEDURE', 'NO_PERMISSION', 'OFF_TOPIC', 'SERVER_ONLY', 'NAME_UNIT', 'CHECK_ORDER', 'SOURCES_ONLY', 'SOURCES_READ', 'CARD_CLOSED', 'SAFE_ANSWERING', 'DANGER_NOW_REQUIRED', 'NO_STEPS', 'PASSAGES_FOUND', 'PHOTO_LIMIT', 'MACHINE_STATE', 'OFF_QUESTION', 'OUT_OF_RANGE', 'SENSOR_SCOPE', 'PHOTO_SEEN', 'advice', 'recommendationBasis']);
 /** Functions whose return value is shown as a sentence. */
-const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice', 'technicianReason', 'unassignedReason']);
+const WRITERS = new Set(['short', 'staleReading', 'summaryAfter', 'adviceFrom', 'savedAction', 'serverAnswer', 'fleetStatus', 'clarifyingQuestion', 'escalationReason', 'sensorNotice', 'technicianReason', 'unassignedReason', 'planAdvice', 'machineAlert', 'movedBy']);
 /** Object fields shown as a sentence, by the file that writes them. */
-const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'], 'tools/tools.service.ts': ['error', 'notice'], 'procurement/procurement.math.ts': [], 'procurement/components.service.ts': ['status_text'], 'tools/technician-assignment.ts': [] };
+const FIELDS = { 'agent/agent.service.ts': ['message', 'error', 'summary', 'citation'], 'agent/case.store.ts': ['message'], 'agent/material.ts': ['text'], 'agent/evidence.analyzer.ts': ['message', 'source', 'summary'], 'agent/case-lifecycle.builder.ts': ['label', 'detail', 'reason', 'root_cause', 'action'], 'procurement/demo-session.service.ts': ['summary'], 'tools/tools.service.ts': ['error', 'notice'], 'procurement/procurement.math.ts': [], 'procurement/components.service.ts': ['status_text'], 'tools/technician-assignment.ts': [] };
 /** Written by a person, a language model or a manual, so there is no fixed sentence to translate. */
 const FREE_TEXT = new Set(['text', 'note', '...found', 'final', 'res.text', 'c.root_cause', 'elsewhere.text']);
 
@@ -112,6 +114,9 @@ export function extractServer(root) {
         const call = node.expression.getText();
         if (/(^|\.)trace\.add$|^this\.add$/.test(call)) { take(node.arguments[1]); if (node.arguments[2] && !/^short\(/.test(node.arguments[2].getText())) take(node.arguments[2]); }
         if (call === 'conflict') take(node.arguments[0]);
+        // One fact of an answer: add('sensor', '…'). A card: system('K-…', title, text) or concept('K-…', title, …sources).
+        if (call === 'add' && name === 'agent/answer-contract.ts') take(node.arguments[1]);
+        if (name === 'agent/material.ts' && (call === 'system' || call === 'concept')) node.arguments.slice(1, call === 'system' ? 3 : 2).forEach(take);
         if (call === 'askApproval') take(node.arguments[2]);
         if (/^(notes|flags|acts)\.push$/.test(call)) take(node.arguments[0]);
         if (call === 'assumptions.push') node.arguments.forEach(take);
@@ -137,6 +142,8 @@ export function extractServer(root) {
       }
       if (ts.isVariableDeclaration(node) && TABLES.has(node.name.getText()) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) node.initializer.properties.forEach((p) => take(p.initializer));
       if (ts.isVariableDeclaration(node) && TEXTS.has(node.name.getText())) take(node.initializer);
+      // A writer in one line: const planAdvice = (hits) => ….
+      if (ts.isVariableDeclaration(node) && WRITERS.has(node.name.getText()) && node.initializer && ts.isArrowFunction(node.initializer) && !ts.isBlock(node.initializer.body)) keep(forms(node.initializer.body) ?? []);
       // How two suppliers were compared: a list of fixed notes.
       if (ts.isVariableDeclaration(node) && ['assumptions', 'limitations'].includes(node.name.getText()) && node.initializer && ts.isArrayLiteralExpression(node.initializer)) node.initializer.elements.forEach(take);
       if (ts.isVariableDeclaration(node) && node.name.getText() === 'text' && node.initializer && ts.isConditionalExpression(node.initializer)) keepLines(forms(node.initializer) ?? []);

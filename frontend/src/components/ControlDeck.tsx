@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../api';
 import { queryClient } from '../queryClient';
 import type { Case, Overview, Pump, ReadingsResp } from '../types';
-import { alertState, FAULT, guess, nextStep, problemTitle } from '../plain';
+import { alertState, dataProblem, FAULT, guess, nextStep, problemTitle } from '../plain';
 import { caseJourney } from './Route';
 import { locale, translate } from '../i18n/translate';
 
@@ -54,7 +54,7 @@ export function HeroReadouts({ ov, id }: { ov: Overview; id: string | null }) {
           <b>{fmtNum(lastValue(readings.data!, s.key))}<small>{s.unit}</small></b>
         </div>
       ))}
-      {stale && <p className="hero-readout-note">Data tidak baru, angka ini tidak dipakai untuk menilai.</p>}
+      {stale && <p className="hero-readout-note">{`Angka ini tidak dipakai untuk menilai: ${dataProblem(pump.status)}.`}</p>}
     </div>
   );
 }
@@ -263,7 +263,7 @@ export default function ControlDeck({ ov, focusId, onOpenCase, onOpenCases, onSe
             : !top || top.status.state === 'normal'
             ? 'Semua mesin terbaca normal.'
             : topStale
-              ? `${top.status.stale_reason ?? 'Data sensor tidak baru'}. Data lama atau tidak valid tidak dipakai sebagai dasar keputusan.`
+              ? `Belum bisa dinilai: ${dataProblem(top.status)}. Data lama atau tidak valid tidak dipakai sebagai dasar keputusan.`
               : `${topFault ?? 'Perlu dicek'}. Skor model ${Math.round((top.status.confidence ?? 0) * 100)}% (eksperimental), bukan ukuran ketepatan diagnosis. Belum divalidasi di mesin nyata.`}
         </p>
       </section>

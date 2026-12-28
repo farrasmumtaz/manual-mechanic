@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../api';
+import { api, type DangerNow } from '../api';
+import { DangerNowSheet } from './DangerNowField';
 import type { AssetComponentSummary, Overview, Pump, ReadingsResp } from '../types';
 import { RequestState, usePolling, errorMessage } from '../usePolling';
-import { FAULT, guess, guessText, when } from '../plain';
+import { FAULT, guess, guessText, notCurrent, when } from '../plain';
 import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import SensorChart from './SensorChart';
 import ConfirmDialog from './ConfirmDialog';
 import { CONFIRM_LABEL, PART_STATE } from './ComponentDetailPanel';
-import { Badge, Empty, StateBadge, WorkOrderBadge } from './ui';
+import { Badge, Empty, FreshnessTag, NotCurrent, StateBadge, WorkOrderBadge, freshnessOf } from './ui';
 import { translate, translateList } from '../i18n/translate';
 
 const FAULTS: [string, string][] = [['pump', 'Kebocoran pompa'], ['valve', 'Katup lambat'], ['cooler', 'Pendingin'], ['accumulator', 'Akumulator']];
@@ -54,7 +55,7 @@ function verdict(pump: Pump, labels: Record<string, string>, flagged: boolean): 
   const fault = label ? FAULT[label] : undefined;
   if (state === 'normal' && (pump.open_case || pump.open_work_orders)) return ['Sensor mesin normal', 'Masih ada masalah atau pekerjaan yang belum selesai di mesin ini.'];
   if (state === 'normal' && flagged) return ['Sensor mesin normal', 'Teknisi menandai salah satu bagian mesin ini. Lihat Kondisi tiap bagian.'];
-  if (state === 'normal') return ['Mesin berjalan normal', 'Tidak ada yang perlu dilakukan sekarang.'];
+  if (state === 'normal') return ['Sensor mesin normal', pump.is_demo ? 'Angka sensornya dari simulasi, bukan dari mesin asli.' : 'Tidak ada gangguan yang terbaca sensor. Ini bukan bukti mesin sudah diperiksa langsung.'];
   return [fault?.problem ?? (label && label !== 'normal' ? labels[label] ?? label : 'Ada pembacaan yang tidak wajar'), fault?.symptom ?? (flags?.length ? `${flags.join('; ')}.` : 'Sensornya berbeda dari saat mesin sehat.')];
 }
 
@@ -70,6 +71,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   const orders = workOrders.data?.filter((w) => w.pump_id === selected);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [faultPump, setFaultPump] = useState(selected);
   const [fault, setFault] = useState('cooler');
@@ -87,9 +89,9 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
     setBusy(true);
     try { await fn(); if (mounted.current) { flash(ok); refresh(); void readings.refresh(); void workOrders.refresh(); } } catch (e: unknown) { if (mounted.current) flash(errorMessage(e)); } finally { if (mounted.current) setBusy(false); }
   };
-  const check = async (id: string) => {
-    setChecking(true);
-    await run(async () => { const c = await api.diagnose(id, '', false); if (mounted.current) onOpenCase(c.id); }, 'Pemeriksaan selesai.');
+  const check = async (id: string, dangerNow: DangerNow) => {
+    setAsking(false); setChecking(true);
+    await run(async () => { const c = await api.diagnose(id, '', false, dangerNow); if (mounted.current) onOpenCase(c.id); }, dangerNow === 'tidak_ada' ? 'Pemeriksaan selesai.' : 'Laporan bahaya tercatat.');
     if (mounted.current) setChecking(false);
   };
 
@@ -101,7 +103,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   return (
     <div className="page machine-page">
       {back}
-      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} /></div>
+      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} simulated={pump.is_demo} /></div>
 
       <section className={`card card-b machine-answer${abnormal || pump.open_case || pump.danger_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
         <h2 id="machine-answer">{title}</h2>
@@ -113,7 +115,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <button className="btn primary big" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah {pump.open_case}</button>
           <p className="sub">Masalah ini dicatat sebelumnya, jadi dugaannya bisa berbeda dari kondisi sensor sekarang.</p>
         </> : <>
-          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => void check(pump.id)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
+          <button className={`btn big${abnormal ? ' primary' : ''}`} disabled={busy} onClick={() => setAsking(true)}>{checking ? 'Memeriksa…' : 'Periksa mesin ini'}</button>
           <p className="sub">Sistem membaca sensor, mencari panduan di manual, lalu menyarankan langkahnya.</p>
         </>}
       </section>
@@ -121,8 +123,8 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
       <RequestState {...readings} retry={readings.refresh} />
       <div className="grid unit-detail">
         {data && <div className="card">
-          <div className="card-h"><div><h3>Data sensor</h3><div className="sub">60 pembacaan terakhir. Garis putus-putus adalah nilai saat mesin sehat.</div></div></div>
-          <div className="card-b"><SensorChart data={data} /></div>
+          <div className="card-h"><div><h3>Data sensor</h3><div className="sub">60 pembacaan terakhir. Garis putus-putus adalah nilai saat mesin sehat.</div></div><FreshnessTag freshness={freshnessOf(pump.status)} at={data.latest_ts} /></div>
+          <div className="card-b"><NotCurrent reason={notCurrent(pump.status)} /><SensorChart data={data} /></div>
         </div>}
         <div className="grid">
           {data && <div className="card"><div className="card-h"><h3>Kondisi tiap bagian</h3></div><div className="card-b"><Health data={data} parts={parts} /></div></div>}
@@ -152,6 +154,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
           <button className="btn danger" disabled={busy} onClick={() => setConfirmReset(true)}>Kembalikan semua mesin</button>
         </div>
       </details>}
+      {asking && <DangerNowSheet pumpId={pump.id} onClose={() => setAsking(false)} onConfirm={(value) => void check(pump.id, value)} />}
       {confirmReset && <ConfirmDialog title="Kembalikan simulasi semua mesin?" description="Simulasi kembali ke kondisi normal. Masalah dan perintah kerja tetap tersimpan." confirmLabel="Kembalikan" onCancel={() => setConfirmReset(false)} onConfirm={() => { setConfirmReset(false); void run(() => api.scenarioReset(), 'Simulasi semua mesin kembali normal.'); }} />}
     </div>
   );

@@ -5,6 +5,7 @@ import ControlDeck, { HeroReadouts, MachineSwitcher, worstUnit } from './compone
 import UnitInspector from './components/UnitInspector';
 import ControlSide from './components/ControlSide';
 import AccountMenu from './components/AccountMenu';
+import DangerReport from './components/DangerReport';
 import NotificationBell from './components/NotificationBell';
 import ServiceStatus from './components/ServiceStatus';
 import { canSupervise } from './types';
@@ -219,6 +220,7 @@ function Workspace({
   const facility = ov && isMap ? <FacilityMap ov={ov} updated={overview.updated} freshness={<RequestState {...overview} retry={refresh} />} demoRole={!user || !!demoSession} selected={selectedMachine ?? (tab === 'tampilan3d' ? pumpId : null)} onSelect={(id) => { if (tab === 'tampilan3d') navigate('ringkasan'); setSelectedMachine(id); }} onOpenCase={openCase} onOpenUnit={(id) => navigate('ringkasan', id, true)} onOpenProcurement={openProcurement} onOpenGuide={() => setGuideOpen(true)} onChanged={refresh} zonePages={visibleTabs.map(([id, label]) => ({ id, label }))} onOpenPage={go} /> : null;
   const pageTitle = tab === 'ringkasan' ? (pumpId ? `Mesin ${pumpId}` : 'Ruang kendali') : tab === 'tampilan3d' ? 'Peta 3D' : tab === 'profil' ? 'Profil' : tab === 'performance' ? 'Performance Lab' : tab === 'hilang' ? 'Halaman tidak ditemukan' : TABS.find(([k]) => k === tab)?.[1] ?? '';
   useEffect(() => { document.title = [translate(pageTitle), 'ManualMechanic'].filter(Boolean).join(', '); }, [pageTitle, lang]);
+  const [dangerOpened, setDangerOpened] = useState(0);
   const commands: PaletteCommand[] = [
     ...visibleTabs.map(([k, l]) => ({ id: `go:${k}`, group: 'Halaman', label: l, keywords: { kasus: 'kasus', wo: 'work order wo', inventaris: 'inventaris gudang sparepart', pengadaan: 'pengadaan po supplier', ringkasan: 'dashboard peta 3d unit' }[k as string] ?? '', run: () => go(k) })),
     ...(canSupervise(role) && !demoSession ? [{ id: 'go:performance', group: 'Pengembang', label: 'Performance Lab (RAG Benchmark)', keywords: 'performance lab rust benchmark', run: () => go('performance') }] : []),
@@ -272,6 +274,7 @@ function Workspace({
             <kbd>Ctrl K</kbd>
           </button>
           <span className="spacer" />
+          <DangerReport units={ov?.pumps.map((pump) => pump.id) ?? []} onOpenCase={openCase} onSent={() => void refresh()} opened={dangerOpened} />
           <button type="button" className="btn sm topbar-guide-btn" onClick={() => setGuideOpen(true)} aria-label="Buka panduan penggunaan">
             <span>Panduan</span>
           </button>
@@ -357,7 +360,7 @@ function Workspace({
       {tab === 'wo' && <WorkOrders role={role} demo={!!demoSession} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {tab === 'inventaris' && <Inventory role={role} onBuy={uiRole === 'procurement' ? undefined : (target) => { if (target) openProcurement(target.pumpId, target.componentId, target.caseId); else { setProcTarget(null); navigate('pengadaan'); } }} />}
       {tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} initialCaseId={procTarget?.caseId} flash={flash} />}
-      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} /></div>}
+      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} onReportDanger={() => setDangerOpened((n) => n + 1)} /></div>}
       </Suspense>
       </main>
       </div>

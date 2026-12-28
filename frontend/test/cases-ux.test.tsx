@@ -42,6 +42,7 @@ it('does not claim a technician was scheduled when approved actions fail', async
   vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'gagal', summary: 'Persetujuan diberikan tetapi tindakan gagal dijalankan.' });
   render(<Cases role="supervisor" labels={{}} flash={flash} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const review = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(review.hasAttribute('disabled')).toBe(false));
   expect(screen.getAllByText(/tekanan -20%/)[0]).toBeTruthy();
   expect(screen.getByText(/Seal kit pompa hidrolik \(stok 0\)/)).toBeTruthy();
@@ -75,6 +76,7 @@ it('keeps a failed approval visible inside the confirmation', async () => {
   vi.spyOn(api, 'approve').mockRejectedValue(new Error('Koneksi terputus'));
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const review = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(review.hasAttribute('disabled')).toBe(false));
   fireEvent.click(review);
   expect((await screen.findByRole('alert')).textContent).toContain('Koneksi terputus');
@@ -128,6 +130,7 @@ it('names the technician from the reloaded case when the lookup right after appr
   vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
   vi.mocked(api.caseContext).mockRejectedValueOnce(new Error('Server belum merespons.')).mockResolvedValue({ ...context, orders: [{ id: 'WO-1', pump_id: 'Pump-01', case_id: 'C-001', title: 'Perbaikan pompa', description: '', priority: 'tinggi', status: 'terjadwal', technician: 'Fajar', technician_id: 'T-06', scheduled_at: null, part: '', created_at: 1700000000 }] });
   fireEvent.click(assign);
@@ -139,6 +142,7 @@ it('does not claim that no technician is available when the assignment cannot be
   vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
   vi.mocked(api.caseContext).mockRejectedValue(new Error('Server belum merespons.'));
   fireEvent.click(assign);
@@ -152,6 +156,7 @@ it('says that no technician is available when the new work order has none', asyn
   vi.spyOn(api, 'approve').mockResolvedValue({ ...testCase, status: 'disetujui_dijalankan' });
   render(<Cases role="supervisor" labels={{}} flash={vi.fn()} selected="C-001" onSelect={vi.fn()} onClear={vi.fn()} onChanged={vi.fn()} />);
   const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(assign.hasAttribute('disabled')).toBe(false));
   vi.mocked(api.caseContext).mockResolvedValue({ ...context, orders: [{ id: 'WO-1', pump_id: 'Pump-01', case_id: 'C-001', title: 'Perbaikan pompa', description: '', priority: 'tinggi', status: 'terbuka', technician: null, technician_id: null, scheduled_at: null, part: '', created_at: 1700000000 }] });
   fireEvent.click(assign);

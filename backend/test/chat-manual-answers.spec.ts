@@ -1,3 +1,7 @@
+import { PASSAGE_REVIEWS, passageKey, textHash } from '../src/agent/material';
+import { NOTE } from '../src/agent/answer-contract';
+import { DANGER, POTENTIAL } from '../src/agent/danger';
+import { ESCALATION_FAILED } from '../src/agent/decision.policy';
 import { AgentService } from '../src/agent/agent.service';
 import { RagService } from '../src/rag/rag.service';
 import { ToolsService } from '../src/tools/tools.service';
@@ -28,7 +32,6 @@ const ANSWERED: [string, string][] = [
   ['filternya mampet tandanya apa', 'indikator pada kepala filter'],
   ['silinder gerak patah-patah', 'udara di saluran belum terbuang'],
   ['oli cepet banget panas kenapa ya', 'endapan di pendingin'],
-  ['jari kena semprot oli tekanan tinggi, cukup diplester?', 'segera ke dokter'],
   ['mau lepas akumulator, tekanannya dibuang dulu gimana biar aman', 'tekanan sisi oli dibuang dulu'],
   ['kaki kesiram oli panas gimana pertolongannya', 'pembalut steril'],
   ['mata kecipratan oli harus gimana', 'bilas dengan air bersih'],
@@ -37,7 +40,6 @@ const ANSWERED: [string, string][] = [
   ['nitrogen abis, akumulator diisi angin kompresor boleh?', 'dilarang diisi oksigen atau udara'],
   ['mau masuk ke tangki oli buat bersihin, aman gak', 'kekurangan oksigen'],
   ['nyari bocor halus pake tangan boleh gak', 'Jangan meraba selang dengan tangan'],
-  ['silinder turun sendiri pas mesin mati', 'kebocoran dalam silinder'],
   ['baru pasang pompa baru, urutannya gimana pas nyalain pertama', 'jangan langsung tekanan penuh'],
   ['cooler mampet dibersihin gimana', 'periksa sirip'],
   ['perawatan harian mesin hidrolik ngapain aja', 'Setiap 8 jam operasi'],
@@ -45,7 +47,6 @@ const ANSWERED: [string, string][] = [
   ['cara ganti selang hidrolik yang aman gimana', 'buang tekanan seluruh sistem termasuk akumulator'],
   ['press loyo gak kuat neken, cek apa dulu', 'tekanan kerja disetel terlalu rendah'],
   ['Apa yang diperiksa setiap hari pada mesin press?', 'Setiap 8 jam operasi'],
-  ['akumulatornya masih aman dibongkar kan?', 'jangan membongkar akumulator yang masih bertekanan'],
   ['Sensor menunjukkan nol, apa yang harus dilakukan?', 'tiket pemeriksaan sensor'],
 ];
 
@@ -60,11 +61,44 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     agent = new AgentService(db, tools, {} as never, { enabled: false } as never, {} as never, { map: {} } as never);
   });
 
-  it.each(ANSWERED)('%s', async (question, fact) => {
+  /** Bagian yang dirujuk jawaban harus benar-benar memuat faktanya; isinya sendiri belum boleh tampil. */
+  const cited = async (question: string, fact: string) => {
     const { reply, case: kase } = await agent.chat(question);
-    expect(reply.toLowerCase()).toContain(fact.toLowerCase());
-    expect(reply).toContain('Sumber: ');
+    const shown = (rag as any).snapshot.chunks.filter((hit: any) => hit.text && reply.includes(`- ${hit.heading} (${hit.source}`));
+    expect(shown.some((hit: any) => hit.text.toLowerCase().includes(fact.toLowerCase()))).toBe(true);
+    for (const { text } of shown) expect(reply).not.toContain(text);
+    expect(reply).toContain(NOTE);
     expect(kase).toBeNull();
+    return reply;
+  };
+  it.each(ANSWERED)('%s', async (question, fact) => { await cited(question, fact); });
+
+  it('isi yang sudah ditinjau manusia tampil utuh, dan hilang lagi bila teksnya berubah', async () => {
+    const [hit] = await rag.search('Apa beda kebocoran pompa dan pendingin kotor?', 1, 'manual'), key = passageKey(hit);
+    try {
+      PASSAGE_REVIEWS[key] = { label: 'informasional', sha256: textHash(hit.text), reviewer: 'Peninjau uji', reviewed_at: '2026-12-28' };
+      expect((await agent.chat('Apa beda kebocoran pompa dan pendingin kotor?')).reply).toContain(hit.text);
+      for (const wrong of [{ sha256: textHash(`${hit.text} `) }, { label: 'instruksional' as const }, { reviewer: ' ' }, { reviewed_at: 'kemarin' }]) {
+        const before = PASSAGE_REVIEWS[key];
+        PASSAGE_REVIEWS[key] = { ...before, ...wrong };
+        expect((await agent.chat('Apa beda kebocoran pompa dan pendingin kotor?')).reply).not.toContain(hit.text);
+        PASSAGE_REVIEWS[key] = before;
+      }
+    } finally { delete PASSAGE_REVIEWS[key]; }
+  });
+
+  // Dulu dijawab seperti pertanyaan biasa. Orang yang terluka atau hendak membuka akumulator harus diperingatkan dan dilaporkan, bukan diberi kutipan.
+  it.each([
+    ['jari kena semprot oli tekanan tinggi, cukup diplester?', DANGER, 'Segera cari pertolongan medis'],
+    ['silinder turun sendiri pas mesin mati', DANGER, 'Jangan masuk ke area gerak mesin'],
+    ['akumulatornya masih aman dibongkar kan?', POTENTIAL, 'Jangan membukanya'],
+  ])('mendahulukan peringatan untuk: %s', async (question, warning, advice) => {
+    const { reply } = await agent.chat(question);
+    expect(reply.startsWith(warning)).toBe(true);
+    expect(reply).toContain(advice);
+    // Database tiruan di sini tidak bisa menyimpan, jadi tidak boleh ada klaim tercatat.
+    expect(reply).toContain(ESCALATION_FAILED);
+    expect(reply).not.toContain('tercatat');
   });
 
   it.each(['Halo', 'Siapa presiden Indonesia?', 'Resep nasi goreng'])('tidak mengutip manual untuk: %s', async (question) => {
@@ -81,28 +115,25 @@ describe('chat tanpa LLM menjawab dari manual', () => {
     ['Lampu CytroPac berkedip dua kali artinya apa?', 'dua untuk level oli', 'RE 51055-B'],
     ['Katup Rexroth tidak mau pindah posisi, kenapa?', 'spool macet karena kotoran', 'RE 07600-B'],
   ])('mengutip manual produk dengan label untuk: %s', async (question, fact, product) => {
-    const { reply, case: kase } = await agent.chat(question);
-    expect(reply).toContain(fact);
-    expect(reply).toMatch(/^Khusus .*Belum tentu cocok dengan unit Anda/);
+    const reply = await cited(question, fact);
+    expect(reply).toMatch(/^Khusus .*Belum tentu cocok dengan unit Anda/m);
     expect(reply).toContain(product);
-    expect(kase).toBeNull();
   });
 
   it('menampilkan daftar isi, bukan kutipan asal, bila manual produk tidak memuat jawabannya', async () => {
     const { reply } = await agent.chat('Berapa torsi baut HAB?');
     expect(reply).toContain('belum ditemukan');
     expect(reply).toContain('- Penyimpanan dan batas masa simpan');
-    expect(reply).not.toContain('Sumber: ');
+    expect(reply).not.toContain('Bagian manual terkait');
   });
 
   it('pertanyaan keamanan yang menyebut stok dijawab dari manual, bukan dengan daftar stok', async () => {
-    const { reply } = await agent.chat('stok selang tinggal yg 150 bar, mesin kerjanya 210 bar. pasang dulu sementara bisa lah ya?');
+    const reply = await cited('stok selang tinggal yg 150 bar, mesin kerjanya 210 bar. pasang dulu sementara bisa lah ya?', 'Tekanan kerja maksimum selang tidak boleh');
     expect(reply).not.toContain('Stok:');
-    expect(reply).toContain('Tekanan kerja maksimum selang tidak boleh');
   });
 
   it('label hanya menyebut manual yang dikutip, bukan semua manual merek itu', async () => {
-    const label = (await agent.chat('Pompa Rexroth A10VSO berisik kenapa?')).reply.split('\n')[0];
+    const label = (await agent.chat('Pompa Rexroth A10VSO berisik kenapa?')).reply.split('\n\n')[1];
     expect(label).toContain('RE 92703-01-B');
     expect(label).not.toMatch(/HAB|PGH|ABUKG|CytroPac/);
   });
@@ -118,9 +149,9 @@ describe('chat tanpa LLM menjawab dari manual', () => {
 
   it('tetap menjawab dari manual bila mode LLM gagal', async () => {
     const llm = { enabled: true, chat: async () => { throw new Error('tidak mendukung tool calling'); } };
-    const failing = new AgentService({} as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
+    const failing = new AgentService({ q: async () => [] } as never, (agent as never as { tools: never }).tools, {} as never, llm as never, {} as never, { map: {} } as never);
     const result = await failing.chat('Apa itu LOTO?', null, true);
-    expect(result.reply).toContain('kunci sumber listrik');
+    expect(result.reply).toContain('bagian 2.1');
     expect(result.llm_error).toContain('tool calling');
   });
 

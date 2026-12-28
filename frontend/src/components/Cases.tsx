@@ -2,11 +2,12 @@ import { useUrlFilters } from '../useUrlFilters';
 import Markdown from 'react-markdown';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api } from '../api';
+import { api, type DangerNow } from '../api';
+import { DangerNowField } from './DangerNowField';
 import { queryClient } from '../queryClient';
 import type { AssessmentChange, Case, CaseApproval, CaseAssessment, CaseReport, Overview, Role, WorkOrder } from '../types';
 import { COMPONENT_LINE, Route, caseJourney } from './Route';
-import { CASE, CaseBadge, Empty, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
+import { CASE, CaseBadge, Empty, NotCurrent, RiskBadge, StateBadge, WO_LABEL, fmtTime, pct } from './ui';
 import Pagination from './Pagination';
 import SearchField from './SearchField';
 import CaseExplanation from './CaseExplanation';
@@ -14,7 +15,7 @@ import SimulationReference from './SimulationReference';
 import TechnicianPicker from './TechnicianPicker';
 import WorkOrderAssignment from './WorkOrderAssignment';
 import EmailPreview from './EmailPreview';
-import { COMPONENT_KEYS, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
+import { COMPONENT_KEYS, dataProblem, FAULT, guess, guessText, nextStep, problemText, problemTitle, roleName, when } from '../plain';
 import { MultipleFaults } from './MultipleFaults';
 import { jobTitle } from '../tasks';
 import { useDebounced } from '../useDebounced';
@@ -69,10 +70,10 @@ function conditionText({ status, fault, normal_basis }: CaseAssessment): string 
 }
 /** What was seen at diagnosis and what the last check saw, each with the time its sensor was read. */
 function Conditions({ assessments, highest }: { assessments: CaseAssessment[]; highest?: string | null }) {
-  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<MultipleFaults parts={item.multiple_faults} /><div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}</dd></div>;
+  const row = (title: string, item: CaseAssessment) => <div><dt>{title}</dt><dd>{conditionText(item)}<MultipleFaults parts={item.multiple_faults} /><div className="sub">{item.reading_ts ? `Sensor dibaca ${fmtTime(item.reading_ts)}` : 'Waktu baca sensor tidak tersimpan'}</div>{assessments.length > 1 && <div className="sub">{`Dinilai ${fmtTime(item.assessed_at)}`}</div>}{item === assessments[assessments.length - 1] && <NotCurrent reason={item.stale_reason} />}</dd></div>;
   return <dl className="plain-rows conditions" aria-label="Perbandingan kondisi">
     {row('Saat didiagnosis', assessments[0])}
-    {assessments.length > 1 && row('Sekarang, menurut pemeriksaan terakhir', assessments[assessments.length - 1])}
+    {assessments.length > 1 && row('Pemeriksaan terakhir', assessments[assessments.length - 1])}
     {highest && <div><dt>Risiko tertinggi yang pernah tercatat</dt><dd><RiskBadge risk={highest} /></dd></div>}
   </dl>;
 }
@@ -98,6 +99,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const [reply, setReply] = useState('');
   const [note, setNote] = useState('');
   const [chosen, setChosen] = useState('');
+  const [dangerNow, setDangerNow] = useState<DangerNow | null>(null);
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState('');
@@ -111,6 +113,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   const rejectRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { setReportData(null); setReportOpen(false); setReportError(''); setReply(''); }, [id]);
+  // The answer is about this moment and this plan, so a new plan asks again.
+  useEffect(() => { setDangerNow(null); }, [id, c?.approval?.version]);
   useEffect(() => { if (rejecting) rejectRef.current?.focus(); }, [rejecting]);
   useEffect(() => { if (assigned) doneRef.current?.focus(); }, [assigned]);
   const canClarify = c?.status === 'menunggu_klarifikasi' && !!c.question;
@@ -173,13 +177,15 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
   });
   const reject = () => run(async (saved) => { await api.reject(c.id, note); saved(); setNote(''); setRejecting(false); await refresh(); flash('Dugaan ditolak. Alasan Anda tersimpan.'); });
   const recheck = () => run(async (saved) => {
-    const result = await api.approve(c.id);
+    const result = await api.recheck(c.id);
     saved(); await refresh();
     if (result.status === 'menunggu_persetujuan') flash(result.approval?.ready ? 'Kondisi terbaru sudah diperiksa. Tinjau rencananya sebelum menyetujui.' : 'Kondisi terbaru sudah diperiksa. Rencana belum bisa disetujui.');
     else setActionError(result.message ?? result.summary ?? '');
   });
-  const approve = () => run(async (saved) => {
-    const result = await api.approve(c.id, approval?.version);
+  const approve = async () => dangerNow && run(async (saved) => {
+    const result = await api.approve(c.id, { version: approval?.version, danger_now: dangerNow });
+    setDangerNow(null);
+    if (dangerNow !== 'tidak_ada') { saved(); await refresh(); flash('Laporan bahaya tercatat. Perbaikan di mesin ini ditahan.'); return; }
     if (!pick || result.status !== 'disetujui_dijalankan') saved();
     if (result.status !== 'disetujui_dijalankan') {
       await refresh();
@@ -287,7 +293,8 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {preview.purchase_request === 'will_create' && <p>Setelah disetujui, sistem mencatat permintaan pembelian internal. Pesanan ke supplier belum dibuat sampai suku cadangnya diverifikasi dan pembeliannya disetujui.</p>}
         {preview.purchase_request === 'held' && <p>Permintaan pembelian tidak akan dibuat dulu karena ada bukti yang bertentangan. Selesaikan konflik buktinya lebih dulu.</p>}</div></>}
     {actionError && <p className="form-error" role="alert">{actionError}</p>}
-    <button className="btn primary big" disabled={busy || !preview || !!context.error}>{busy ? 'Menugaskan…' : pick ? `Tugaskan ${pick.name}` : 'Tugaskan teknisi'}</button>
+    <DangerNowField value={dangerNow} onChange={setDangerNow} disabled={busy} />
+    <button className={`btn big ${dangerNow && dangerNow !== 'tidak_ada' ? 'danger' : 'primary'}`} disabled={busy || !dangerNow || (dangerNow === 'tidak_ada' && (!preview || !!context.error))}>{dangerNow && dangerNow !== 'tidak_ada' ? busy ? 'Mengirim…' : 'Kirim laporan bahaya' : busy ? 'Menugaskan…' : pick ? `Tugaskan ${pick.name}` : 'Tugaskan teknisi'}</button>
     <button type="button" className="btn big" disabled={busy} onClick={() => { setActionError(''); setRejecting(true); }}>Saya rasa bukan ini masalahnya</button>
   </form>;
   else if (canDecide) action = <section><h2>Menunggu supervisor</h2><p>{authenticated ? 'Supervisor perlu memutuskan siapa yang memeriksa mesin ini.' : 'Ganti peran ke Supervisor untuk memutuskan.'} Anda tidak perlu melakukan apa pun sekarang.</p></section>;
@@ -329,11 +336,13 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     <div className={asking ? 'detail-grid is-single' : 'detail-grid'}>
       <div className="detail-main">
         <section className="card card-b"><h2>Apa yang terjadi?</h2>
+          {c.legacy_ai_text && <p className="notice warn"><b>Catatan AI lama, bukan petunjuk kerja.</b> <span>Sebagian teks di masalah ini ditulis AI dan belum ditinjau orang.</span></p>}
           {(danger || current?.danger_case) && <div className="notice bad" role="status"><p><b>Mesin ini belum dinyatakan aman.</b> {HOLD.danger}</p>{danger?.danger_inspection ? <><p>{`Hasil inspeksi ${danger.danger_inspection.work_order} sudah dicatat. Supervisor atau owner lain perlu meninjau dan menutup tiketnya.`}</p>
             <ul><li>Penyebab: {danger.danger_inspection.root_cause}</li><li>Tindakan: {danger.danger_inspection.action}</li><li>Pemeriksaan akhir: {danger.danger_inspection.post_check_result}</li></ul></> : null}</div>}
           {c.summary && problem === c.summary ? <div className="markdown">{formatted(problem)}</div> : <p>{problem}</p>}
           {!c.fault && summary}
           {c.pump_id && <p className="row wrap">Pembacaan sensor sekarang: {current ? <StateBadge state={current.status.state} stale={current.status.stale} /> : 'belum tersedia'}{updated != null && <span className="sub">per {new Date(updated).toLocaleTimeString(locale())}</span>}{onOpenUnit && <button type="button" className="link-button" onClick={() => onOpenUnit(c.pump_id!)}>Lihat mesin</button>}</p>}
+          {current && dataProblem(current.status) && <p className="sub">{`Kondisi belum bisa dinilai: ${dataProblem(current.status)}.`}</p>}
           {(danger || current?.danger_case) && <p className="sub">Pembacaan sensor yang normal bukan tanda mesin sudah aman.</p>}
           {checked.length > 0 && <Conditions assessments={checked} highest={c.state?.highest_observed_risk} />}
           {reply && <div className="notice markdown" role="status">{formatted(reply)}</div>}
@@ -518,21 +527,22 @@ export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProp
   const [obsPump, setObsPump] = useState('Pump-01');
   const [obsSymptoms, setObsSymptoms] = useState('');
   const [obsSeverity, setObsSeverity] = useState<'rendah' | 'sedang' | 'tinggi'>('sedang');
+  const [obsDanger, setObsDanger] = useState<DangerNow | null>(null);
   const [obsBusy, setObsBusy] = useState(false);
   useEffect(() => {
     if (overview?.pumps?.length && !overview.pumps.some((p) => p.id === obsPump)) setObsPump(overview.pumps[0].id);
   }, [overview?.pumps, obsPump]);
   const submitObservation = async () => {
-    if (obsSymptoms.trim().length < 3) return;
+    if (obsSymptoms.trim().length < 3 || !obsDanger) return;
     setObsBusy(true);
     try {
-      const created = await api.diagnose(obsPump, obsSymptoms.trim(), false, {
+      const created = await api.diagnose(obsPump, obsSymptoms.trim(), false, obsDanger, {
         investigation_mode: 'observation_based',
         observation: { symptoms: obsSymptoms.trim(), severity: obsSeverity },
       });
-      setObsSymptoms('');
+      setObsSymptoms(''); setObsDanger(null);
       setObsOpen(false);
-      flash(`Investigasi observasi ${created.id} dibuat.`);
+      flash(obsDanger === 'tidak_ada' ? `Investigasi observasi ${created.id} dibuat.` : 'Laporan bahaya tercatat. Perbaikan di mesin ini ditahan.');
       await result.refresh();
       onChanged();
       if (created.id) onSelect(created.id);
@@ -556,8 +566,9 @@ export default function Cases({ selected, onSelect, onClear, ...rest }: CaseProp
           <label className="field">Keparahan dilaporkan<select className="sel" value={obsSeverity} onChange={(e) => setObsSeverity(e.target.value as any)}><option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option></select></label>
         </div>
         <label className="field" style={{ marginTop: 8 }}>Gejala / observasi lapangan<textarea className="textarea" placeholder="Contoh: terdengar suara kavitasi pada pompa utama dan oli tampak berbusa" value={obsSymptoms} onChange={(e) => setObsSymptoms(e.target.value)} /></label>
+        <DangerNowField value={obsDanger} onChange={setObsDanger} disabled={obsBusy} />
         <div className="row wrap" style={{ marginTop: 8 }}>
-          <button type="button" className="btn primary" disabled={obsBusy || obsSymptoms.trim().length < 3} onClick={() => void submitObservation()}>{obsBusy ? 'Mengirim…' : 'Buat Investigasi Observasi'}</button>
+          <button type="button" className="btn primary" disabled={obsBusy || !obsDanger || obsSymptoms.trim().length < 3} onClick={() => void submitObservation()}>{obsBusy ? 'Mengirim…' : 'Buat Investigasi Observasi'}</button>
         </div>
       </section>
     )}

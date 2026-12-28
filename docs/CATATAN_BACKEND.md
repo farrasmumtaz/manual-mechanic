@@ -152,9 +152,15 @@ Ditambahkan 20 Desember 2026, dari commit `6193938`.
 
 **Perbaikan sementara (20 Desember 2026, dikerjakan di branch `yafi` atas permintaan Yafi).** Pengaturan baru `SIM_ON_READ`:
 - `SimService.topUp()` di `backend/src/sim/sim.service.ts`. Bila `SIM_ON_READ=true` dan `SIM_ENABLED=false`, setiap kali `recent()` membaca data, pompa `is_demo` yang bacaan terakhirnya lebih dari 30 detik lalu diisi sampai 40 bacaan sehat (cukup untuk jendela model `CONFIG.WINDOW`), berjarak `TICK_SECONDS`, berakhir di waktu sekarang. Pompa yang bukan `is_demo` tidak pernah disentuh.
-- Paling sering sekali tiap 30 detik per instance. `pg_try_advisory_xact_lock(157002)` mencegah dua instance mengisi bersamaan. Bila gagal, hanya dicatat di log dan tidak menggagalkan request.
+- Paling sering sekali tiap 30 detik per instance. Kunci advisory `157002` mencegah dua instance mengisi bersamaan. Bila gagal, hanya dicatat di log dan tidak menggagalkan request.
 - Data lama dipangkas ke 240 bacaan per pompa demo, sama seperti simulator biasa (`prune()`).
 - `backend/vercel.json` sekarang mengisi `"SIM_ON_READ": "true"`. `overview.simulator` bernilai true, jadi Ruang kendali menulis "Data sensornya dari simulasi".
 - Tes: `backend/test/sim-on-read.spec.ts`.
+
+**Perbaikan balapan (26 Desember 2026).** Sebelumnya pembaca kedua tidak menunggu pengisian yang sedang berjalan, jadi sebagian mesin (biasanya Pump-02 dan Pump-03) sempat tampil "Data lama" pada muat pertama.
+- Semua pembaca di luar transaksi sekarang menunggu pengisian selesai, juga bila instance lain yang mengisi (paling lama 5 detik). Pembaca di dalam transaksi tidak menunggu, supaya tidak saling mengunci.
+- Bila pengisian gagal, data lama tetap tampil sebagai data lama dan dicoba lagi setelah 5 detik.
+- Waktu sensor yang lebih maju dari 60 detik atau bukan angka wajar tidak lagi dianggap segar (`staleReading()`). Batas 10 menit tidak berubah.
+- Tes: `backend/test/sensor-freshness.spec.ts`. PGlite menjalankan transaksi satu per satu, jadi balapan antar koneksi hanya teruji penuh bila `SENSOR_TEST_DATABASE_URL` diisi PostgreSQL sementara yang sudah dimigrasi. Data sensor di database itu dihapus.
 
 **Batasan.** Bacaan yang diisi selalu sehat, jadi mesin online akan tampil normal. Gangguan dari skenario simulator tidak tersimpan antar-request di serverless. Ini tetap simulasi, bukan pengganti endpoint data sensor sungguhan (pilihan 1 di atas).

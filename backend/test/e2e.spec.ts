@@ -62,7 +62,7 @@ afterAll(async () => {
 /** Persetujuan supervisor untuk versi penilaian yang sedang tampil. */
 const approve = async (id: string) => {
   const { approval } = (await api().get(`/api/cases/${id}`)).body;
-  return api().post(`/api/cases/${id}/approve`).set(SUP).send({ version: approval?.version });
+  return api().post(`/api/cases/${id}/approve`).set(SUP).send({ version: approval?.version, danger_now: 'tidak_ada' });
 };
 const run = (name: string, fn: () => Promise<void>) => it(name, fn);
 
@@ -71,8 +71,8 @@ describe('ManualMechanic end-to-end', () => {
     await api().post('/api/auto').send({ enabled: false }).expect(403);
     await api().post('/api/scenario/start').expect(403);
     await api().post('/api/auto').set(SUP).send({ enabled: 'false' }).expect(400);
-    await api().post('/api/diagnose').send({ pump_id: 'Pump-01', use_llm: 'false' }).expect(400);
-    await api().post('/api/diagnose').send({ pump_id: 'Pump-01', approved: true }).expect(400);
+    await api().post('/api/diagnose').send({ pump_id: 'Pump-01', use_llm: 'false', danger_now: 'tidak_ada' }).expect(400);
+    await api().post('/api/diagnose').send({ pump_id: 'Pump-01', approved: true, danger_now: 'tidak_ada' }).expect(400);
     await api().post('/api/scenario/fault').set(SUP).send({ pump_id: 'Pump-01', fault: 'pump', severity: -1 }).expect(400);
     const previous = CONFIG.SCENARIO_CONTROLS_ENABLED; CONFIG.SCENARIO_CONTROLS_ENABLED = false;
     try { await api().post('/api/scenario/reset').set(SUP).expect(403); } finally { CONFIG.SCENARIO_CONTROLS_ENABLED = previous; }
@@ -117,12 +117,12 @@ describe('ManualMechanic end-to-end', () => {
     // Policy assertions use a fixed diagnosis; random UCI cycles can contain multiple faults.
     const spy = jest.spyOn(app.get(ToolsService), 'analyze').mockResolvedValue(fake({ cooler: 0.95, normal: 0.05 }));
     try {
-    const { id } = (await api().post('/api/diagnose').send({ pump_id: 'Pump-02' })).body;
+    const { id } = (await api().post('/api/diagnose').send({ pump_id: 'Pump-02', danger_now: 'tidak_ada' })).body;
     const c = (await api().get(`/api/cases/${id}`)).body;
     expect(c.fault).toBe('cooler');
     expect(c.status).toBe('menunggu_persetujuan');
     expect(c.trace.some((t: any) => ['create_work_order', 'schedule_technician'].includes(t.tool))).toBe(false);
-    const approvals = await Promise.all([0, 1].map(() => api().post(`/api/cases/${c.id}/approve`).set(SUP).send({ version: c.assessments.at(-1).version })));
+    const approvals = await Promise.all([0, 1].map(() => api().post(`/api/cases/${c.id}/approve`).set(SUP).send({ version: c.assessments.at(-1).version, danger_now: 'tidak_ada' })));
     // Klik kedua pada versi yang sama mendapat hasil yang sama, bukan pekerjaan kedua.
     expect(approvals.map((r) => [r.status, r.body.status])).toEqual([[201, 'disetujui_dijalankan'], [201, 'disetujui_dijalankan']]);
     expect(await app.get(DbService).client.workOrder.count({ where: { case_id: c.id } })).toBe(1);
@@ -140,11 +140,11 @@ describe('ManualMechanic end-to-end', () => {
     diagnosis.flags = ['Pompa: mendekati gagal total'];
     const spy = jest.spyOn(app.get(ToolsService), 'analyze').mockResolvedValue(diagnosis);
     try {
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03', danger_now: 'tidak_ada' })).body;
     expect(c.risk).toBe('tinggi');
     expect(c.status).toBe('menunggu_persetujuan');
     expect(c.trace.some((t: any) => t.tool === 'create_work_order')).toBe(false);
-    const again = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
+    const again = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03', danger_now: 'tidak_ada' })).body;
     expect(again.id).toBe(c.id); // satu kasus terbuka per unit, tidak duplikat
     expect((await api().post(`/api/cases/${c.id}/approve`)).status).toBe(403);
     const ok = (await approve(c.id)).body;
@@ -169,7 +169,7 @@ describe('ManualMechanic end-to-end', () => {
     await api().post('/api/scenario/reset').set(SUP);
     await api().post('/api/scenario/fault').set(SUP).send({ pump_id: 'Pump-03', fault: 'pump', rate: 1 }).expect(201);
     await tick(1);
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03' })).body;
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-03', danger_now: 'tidak_ada' })).body;
     expect(c).toMatchObject({ fault: 'pump', status: 'menunggu_persetujuan' });
     expect((await approve(c.id)).body.status).toBe('disetujui_dijalankan');
     await closeFixtureWork('Pump-03');
@@ -179,7 +179,7 @@ describe('ManualMechanic end-to-end', () => {
   run('sensor mati: agent tidak menuduh mesin, membuat tiket sensor', async () => {
     await api().post('/api/scenario/dropout').set(SUP).send({ pump_id: 'Pump-04', sensor: 'VS1' });
     await tick(5);
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-04' })).body;
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-04', danger_now: 'tidak_ada' })).body;
     expect(c.status).toBe('sensor_bermasalah');
     expect(c.summary).toMatch(/VS1/);
   });
@@ -210,7 +210,7 @@ describe('ManualMechanic end-to-end', () => {
     await tick(5);
     const tools = app.get(ToolsService);
     const spy = jest.spyOn(tools, 'analyze').mockResolvedValue(fake({ pump: 0.62, valve: 0.33, normal: 0.05 }) as any);
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-01' })).body;
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-01', danger_now: 'tidak_ada' })).body;
     expect(c.status).toBe('menunggu_klarifikasi');
     expect(c.question).toMatch(/tersendat|berisik/);
     const r = (await api().post(`/api/cases/${c.id}/answer`).send({ text: 'ya gerak aktuator tersendat dan macet' })).body;
@@ -224,7 +224,7 @@ describe('ManualMechanic end-to-end', () => {
     await closeFixtureWork('Pump-04');
     const tools = app.get(ToolsService);
     const spy = jest.spyOn(tools, 'analyze').mockResolvedValue(fake({ pump: 0.4, valve: 0.35, cooler: 0.25 }) as any);
-    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-04' })).body;
+    const c = (await api().post('/api/diagnose').send({ pump_id: 'Pump-04', danger_now: 'tidak_ada' })).body;
     spy.mockRestore();
     expect(c.status).toBe('dieskalasi');
     expect(c.trace.some((t: any) => t.tool === 'escalate_to_senior')).toBe(true);
@@ -244,7 +244,9 @@ describe('ManualMechanic end-to-end', () => {
     }) as any;
     const r = (await api().post('/api/chat').send({ message: 'cek Pump-06', use_llm: true })).body;
     global.fetch = realFetch;
-    expect(r.reply).toBe('Pump-06 normal.');
+    // Kalimat AI dibuang; data yang sudah dibaca server tetap sampai ke pengguna.
+    expect(JSON.stringify(r)).not.toContain('Pump-06 normal.');
+    expect(r.reply).toMatch(/Bukti:\n- (?:Pembacaan|Tekanan)/);
     expect(r.case.mode).toBe('llm');
     expect(r.case.trace.some((t: any) => t.tool === 'get_sensor_data')).toBe(true);
   });

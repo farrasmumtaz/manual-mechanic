@@ -46,7 +46,8 @@ Sesi idle maksimal 30 menit dan absolut maksimal delapan jam dari login. `GET /a
 | GET | `/services` | Status database, ML, dan hasil uji LLM | Teknisi/supervisor |
 | GET | `/membership` | Paket aktif, pemakaian, dan daftar paket; belum membatasi apa pun, lihat [membership](MEMBERSHIP.md) | Owner/supervisor, bukan sesi demo |
 | POST | `/services/llm/check` | Mengirim probe Gemini; memakai kuota | Teknisi/supervisor |
-| POST | `/diagnose` | Diagnosis satu unit | Teknisi/supervisor |
+| POST | `/diagnose` | Diagnosis satu unit. `danger_now` wajib: `ada`, `tidak_ada`, atau `belum_yakin`; tanpa itu ditolak 400. Selain `tidak_ada`, laporan bahaya dicatat dan AI tidak dipanggil | Teknisi/supervisor |
+| POST | `/review-requests` | `{pump_id, question?}`: meminta tinjauan supervisor untuk satu unit | Teknisi/supervisor |
 | POST | `/chat` | Percakapan dan tool calling | Teknisi/supervisor |
 | POST | `/triage` | Ranking dan pemrosesan unit prioritas | Teknisi/supervisor |
 
@@ -109,7 +110,7 @@ Body JSON `/api/chat` dibatasi 3 MiB; endpoint lain tetap 128 KiB. Jika hanya ga
 | GET | `/cases/:id/context` | Maksimal 10 kasus terkait, 50 work order aktif, 10 pekerjaan selesai/dibatalkan, dan pratinjau berbasis stok saat diminta; bukan reservasi stok atau teknisi |
 | GET | `/cases/:id/explanation` | Alasan model (SHAP) untuk satu penilaian; `?version=` memilih penilaian, tanpa itu yang terakhir. Hanya dibaca. `availability`: `available`, `normal`, atau `unavailable` dengan kode `reason`. Lihat [EXPLAINABLE_AI.md](EXPLAINABLE_AI.md) |
 | POST | `/cases/:id/answer` | `{text}`; 1–4000 karakter |
-| POST | `/cases/:id/approve` | `{version}`: nomor penilaian yang tampil (`approval.version` dari `GET /cases/:id`); supervisor saja. Kondisi mesin dinilai ulang sebelum apa pun dijalankan. Tanpa versi, dengan versi lain, atau bila kondisi berubah, kasus tetap menunggu dan jawabannya memuat `hold`, `message`, serta `approval` terbaru |
+| POST | `/cases/:id/approve` | `{version, danger_now}`: nomor penilaian yang tampil (`approval.version` dari `GET /cases/:id`) dan jawaban atas "Ada bahaya sekarang?"; supervisor saja. `version` tanpa `danger_now` ditolak 400. Jawaban `ada` atau `belum_yakin` mencatat laporan bahaya dan tidak menyetujui apa pun. Kondisi mesin dinilai ulang sebelum apa pun dijalankan. Tanpa versi, dengan versi lain, atau bila kondisi berubah, kasus tetap menunggu dan jawabannya memuat `hold`, `message`, serta `approval` terbaru |
 | POST | `/cases/:id/reject` | `{note}` maksimal 2000 karakter; supervisor saja; alasan tidak boleh kosong bila kasus pernah berisiko tinggi |
 | GET | `/work-orders` | Maksimal 60 pekerjaan terbaru |
 | POST | `/work-orders/:id/complete` | `{root_cause, action, duration_min?, post_check_result?}`. Untuk tiket inspeksi laporan bahaya, `post_check_result` wajib. Jawaban `pending_review: true` berarti hasilnya tercatat dan masih menunggu supervisor atau owner lain |

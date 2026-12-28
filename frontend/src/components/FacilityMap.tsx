@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { api } from '../api';
+import { api, type DangerNow } from '../api';
+import { DangerNowSheet } from './DangerNowField';
 import { queryClient } from '../queryClient';
 import { errorMessage } from '../usePolling';
 import type { Overview } from '../types';
@@ -62,6 +63,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null);
   const [projectedCallouts, setProjectedCallouts] = useState<ProjectedCalloutResult | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [asking, setAsking] = useState<string | null>(null);
   const [analysisError, setAnalysisError] = useState('');
   const [analysisElapsedSec, setAnalysisElapsedSec] = useState(0);
   const pendingAnalysis = useRef(false);
@@ -239,10 +241,11 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
     }
   };
 
-  const analyze = async (id: string) => {
+  const analyze = async (id: string, dangerNow: DangerNow) => {
+    setAsking(null);
     if (pendingAnalysis.current) return;
     pendingAnalysis.current = true; setAnalyzing(true); setAnalysisError('');
-    try { const result = await api.diagnose(id, '', false); onChanged?.(); if (mounted.current) onOpenCase(result.id); }
+    try { const result = await api.diagnose(id, '', false, dangerNow); onChanged?.(); if (mounted.current) onOpenCase(result.id); }
     catch (error: unknown) { if (mounted.current) setAnalysisError(errorMessage(error)); }
     finally { pendingAnalysis.current = false; if (mounted.current) setAnalyzing(false); }
   };
@@ -270,6 +273,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
   }), [isExplodedView]);
 
   return <div className="page facility-page">
+    {asking && <DangerNowSheet pumpId={asking} onClose={() => setAsking(null)} onConfirm={(value) => void analyze(asking, value)} />}
     <div className="page-head"><div><h1>Ruang kendali</h1><p>Pilih mesin untuk melihat bagian dalamnya.{!demoRole && (ov.simulator || ov.ml.source === 'demo_synthetic') && ' Data sensornya dari simulasi.'}</p></div>
       {freshness ?? (updated != null && <span className="sub">Pembaruan terakhir: <time className="mono" dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString(locale())}</time></span>)}</div>
     {!ov.ml.ok && <div className="notice bad">Pemeriksaan otomatis sedang tidak tersedia. Kondisi di peta bisa jadi sudah lama.</div>}
@@ -364,14 +368,14 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <div className="facility-panel-head"><h3>Mesin terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setSelectedItem(null); setExplosion(createInitialExplosionState()); onSelect(null); }}>Tutup</button></div>
             <strong><span className="plate">{pump.id}</span> {pump.name}</strong>
             <span className="sub">{pump.location}, model {pump.model}</span>
-            <StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} />
+            <StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} simulated={pump.is_demo} />
             <dl className="facility-facts"><div><dt>Dugaan sistem</dt><dd>{label && label !== 'sensor' ? FAULT[label]?.problem ?? (label === 'normal' ? 'Tidak ada gangguan' : ov.fault_labels[label] ?? label) : 'Belum tersedia'}</dd></div>{label && label !== 'sensor' && label !== 'normal' && <div><dt>Skor model (eksperimental)</dt><dd>{guess(pump.status.confidence)}</dd></div>}<div><dt>Perintah kerja berjalan</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Masalah terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
             {pump.status.stale_reason && <p role="status">Kondisi belum bisa dinilai: {pump.status.stale_reason}.</p>}
             {pump.status.flags && pump.status.flags.length > 0 && <p><b>Yang tidak wajar:</b> {translateList(pump.status.flags, '; ')}</p>}
             {analysisError && <p className="form-error" role="alert">{analysisError}</p>}
             <div className="row wrap">
-              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => void analyze(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
+              {pump.open_case ? <button className="btn sm" onClick={() => onOpenCase(pump.open_case!)}>Buka masalah</button> : <button className="btn sm primary" disabled={analyzing || !ov.ml.ok} onClick={() => setAsking(pump.id)}>{analyzing ? 'Memeriksa…' : 'Periksa mesin ini'}</button>}
               <button className="btn sm" onClick={() => onOpenUnit(pump.id)}>Lihat detail mesin</button>
             </div>
 
@@ -457,7 +461,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           />
         )}
 
-        <details className="facility-unit-list"><summary>Pilih dari daftar mesin</summary><div className="facility-units" aria-label="Pilih mesin pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} stale={item.status.stale} danger={!!item.danger_case} /></button>)}</div></details>
+        <details className="facility-unit-list"><summary>Pilih dari daftar mesin</summary><div className="facility-units" aria-label="Pilih mesin pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} stale={item.status.stale} danger={!!item.danger_case} simulated={item.is_demo} /></button>)}</div></details>
       </>}
     </section>
   </div>;

@@ -68,8 +68,10 @@ it('starts analysis for a selected unit without a case and displays its status f
   render(<FacilityMap ov={ov} selected="Pump-01" onSelect={() => {}} onOpenCase={open} onOpenUnit={() => {}} />);
   expect(screen.getByText(/Tekanan rendah/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai pemeriksaan' }));
   expect(await screen.findByRole('button', { name: 'Periksa mesin ini' })).toBeTruthy();
-  expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
+  expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false, 'tidak_ada');
   expect(open).toHaveBeenCalledWith('C-003');
   diagnose.mockRestore();
 });
@@ -88,6 +90,8 @@ it('shows analysis progress and finishes cleanly under React StrictMode', async 
   );
 
   fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai pemeriksaan' }));
   expect(await screen.findByRole('status', { name: 'Pemeriksaan Pump-02' })).toBeTruthy();
   expect(screen.getByText('Sistem sedang memeriksa Pump-02.')).toBeTruthy();
 

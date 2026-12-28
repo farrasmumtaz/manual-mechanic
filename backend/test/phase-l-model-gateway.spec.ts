@@ -263,7 +263,7 @@ describe('Phase L — Model Gateway & Provider Abstraction', () => {
       calledUrl = String(url);
       return new Response(
         JSON.stringify({
-          candidates: [{ content: { parts: [{ text: 'Jawaban grounded [E1].' }] }, finishReason: 'STOP' }],
+          candidates: [{ content: { parts: [{ text: 'KALIMAT-AI' }, { functionCall: { name: 'submit_answer', args: { hasil: 'jawab', bukti: ['E1'] } } }] }, finishReason: 'STOP' }],
         }),
         { status: 200 },
       );
@@ -271,13 +271,14 @@ describe('Phase L — Model Gateway & Provider Abstraction', () => {
 
     const ok = await ks.ask('Apa fungsi akumulator HAB?');
     expect(ok.mode).toBe('llm_grounded');
-    expect(ok.answer).toContain('[E1]');
+    expect(ok.answer).toContain('HAB Hal. 1');
+    expect(JSON.stringify(ok)).not.toContain('KALIMAT-AI');
     expect(calledUrl).not.toContain('key=');
 
     global.fetch = jest.fn(async () => new Response('down', { status: 503 })) as any;
     const fb = await ks.ask('Apa fungsi akumulator HAB?');
     expect(fb.mode).toBe('extractive_grounded');
-    expect(fb.answer).toContain('[E1]');
+    expect(fb.answer).toContain('HAB Hal. 1');
   });
 });
 

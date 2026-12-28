@@ -402,3 +402,37 @@
   .profile-page :is(.btn, .input, .sel) { min-height: 44px; }
   .theme-choice label { flex: 1; width: auto; min-width: 120px; }
 }
+
+/* Laporkan bahaya: selalu terlihat di bilah atas, juga di ponsel. */
+.danger-report-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.danger-report-btn .label-short { display: none; }
+.sheet .notice { margin-bottom: 14px; }
+.sheet .notice p { margin: 6px 0 0; }
+/* The search box gives way first, so every button stays on one row. */
+@media (min-width: 901px) and (max-width: 1360px) { .topbar-in { flex-wrap: nowrap; } .topbar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .palette-trigger { flex: 0 1 320px; min-width: 110px; overflow: hidden; } }
+@media (max-width: 1360px) { .danger-report-btn .label-long { display: none; } .danger-report-btn .label-short { display: inline; } }
+@media (max-width: 900px) { .danger-report-btn { min-height: 44px; padding: 0 12px; gap: 5px; } }
+/* Small phones: the decorative logo, then the button's icon, give way so the bar stays one row. */
+@media (max-width: 430px) { .topbar-logo { display: none; } }
+/* On phones the search box is an icon, so its label is never cut off. An owner or supervisor also has the plan and account buttons. On the smallest phones the plan stays reachable through search. */
+@media (max-width: 479px) {
+  .topbar-in:has(.account-menu) { gap: 3px; padding-inline: 8px; }
+  .topbar-in:has(.account-menu) .topbar-logo { display: none; }
+  .palette-trigger { flex: none; width: 40px; padding: 0; justify-content: center; margin-left: 0; }
+  .palette-trigger .label-short, .topbar-in:has(.account-menu) .danger-report-btn svg { display: none; }
+  .danger-report-btn { margin-left: auto; }
+  .topbar-in:has(.account-menu) .danger-report-btn { padding: 0 9px; }
+}
+@media (max-width: 355px) { .topbar-in:has(.account-menu) .topbar-plan { display: none; } }
+@media (max-width: 355px) { .danger-report-btn { padding: 0 8px; } .danger-report-btn svg { display: none; } }
+.sheet .form-stack :is(.sel, .input) { width: 100%; min-width: 0; }
+
+/* Pertanyaan bahaya: tanpa pilihan bawaan, baris cukup tinggi untuk jari bersarung. */
+.danger-now { display: grid; gap: 4px; margin: 12px 0; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); min-width: 0; }
+.danger-now legend { padding: 0 6px; font-weight: 700; } .danger-now p { margin: 0; }
+.danger-now label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.danger-now input { width: 20px; height: 20px; flex-shrink: 0; }
+.msg-actions { margin-top: 10px; }
+.msg-actions .btn { min-height: 44px; }
+/* Lets the insight card shrink on 320px phones. */
+.deck-insight { grid-template-columns: minmax(0, 1fr); }

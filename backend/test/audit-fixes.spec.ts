@@ -103,7 +103,7 @@ describe('Kesegaran dan kewajaran data sensor', () => {
   it('menunda diagnosis pada data basi', async () => {
     predict.mockResolvedValue(raw({ pump: 1 }));
     await put(P, healthy(), 30 * DAY);
-    const result = (await post('teknisi', '/api/diagnose', { pump_id: P }).expect(201)).body;
+    const result = (await post('teknisi', '/api/diagnose', { pump_id: P, danger_now: 'tidak_ada' }).expect(201)).body;
     expect(result.status).toBe('gagal');
     expect(result.summary).toMatch(/kedaluwarsa/);
   });
@@ -111,10 +111,10 @@ describe('Kesegaran dan kewajaran data sensor', () => {
   it('menahan persetujuan bila data menjadi basi saat menunggu; hanya inspeksi yang dibuka', async () => {
     predict.mockResolvedValue(raw({ pump: 1 }));
     const reading = await put(P);
-    const waiting = (await post('teknisi', '/api/diagnose', { pump_id: P }).expect(201)).body;
+    const waiting = (await post('teknisi', '/api/diagnose', { pump_id: P, danger_now: 'tidak_ada' }).expect(201)).body;
     expect(waiting.status).toBe('menunggu_persetujuan');
     await db.client.sensorReading.update({ where: { id: reading.id }, data: { ts: reading.ts! - DAY } });
-    const held = (await post('supervisor', `/api/cases/${waiting.id}/approve`, { version: 1 }).expect(201)).body;
+    const held = (await post('supervisor', `/api/cases/${waiting.id}/approve`, { version: 1, danger_now: 'tidak_ada' }).expect(201)).body;
     expect(held).toMatchObject({ status: 'menunggu_persetujuan', hold: 'stale', approval: { ready: false } });
     const orders = await db.client.workOrder.findMany({ where: { pump_id: P, created_at: { gte: waiting.created_at } } });
     expect(orders).toEqual([expect.objectContaining({ title: `Inspeksi visual ${P}`, technician_id: null })]);
@@ -524,7 +524,7 @@ describe('Antrean Telegram pada serverless', () => {
     try {
       predict.mockResolvedValue(raw({ pump: 1 }));
       await put(P);
-      await post('teknisi', '/api/diagnose', { pump_id: P }).expect(201);
+      await post('teknisi', '/api/diagnose', { pump_id: P, danger_now: 'tidak_ada' }).expect(201);
       expect(sent.filter((s) => s.includes('api.telegram.org') && s.includes('PERSETUJUAN DIPERLUKAN'))).toHaveLength(1);
       expect(await db.client.notification.findFirst({ orderBy: { id: 'desc' } })).toMatchObject({ status: 'terkirim' });
     } finally { global.fetch = realFetch; delete process.env.VERCEL; }

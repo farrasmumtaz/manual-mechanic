@@ -32,6 +32,7 @@ afterEach(async () => { cleanup(); queryClient.clear(); vi.restoreAllMocks(); vi
 
 const approveButton = async () => {
   const button = await screen.findByRole('button', { name: 'Tugaskan teknisi' });
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false));
   return button;
 };
@@ -40,7 +41,7 @@ it('approves exactly the plan version on screen', async () => {
   const approve = vi.spyOn(api, 'approve').mockResolvedValue({ ...base, status: 'gagal', summary: 'x' });
   open({ ...base, approval: { ...ready, version: 7 } });
   fireEvent.click(await approveButton());
-  await waitFor(() => expect(approve).toHaveBeenCalledWith('C-001', 7));
+  await waitFor(() => expect(approve).toHaveBeenCalledWith('C-001', { version: 7, danger_now: 'tidak_ada' }));
 });
 
 it.each([['id', 'Katup lambat bereaksi', 'bermasalah bersamaan'], ['en', 'valve', 'Several parts show problems']] as const)('shows every degraded part of a multiple-fault case (%s)', async (language, part, notice) => {
@@ -55,7 +56,7 @@ it.each([
   ['stale', 'Data sensor terlalu lama'], ['danger', 'laporan bahaya'], ['sensor_invalid', 'Sensor mesin ini perlu diperiksa'], ['recovered', 'bukan bukti mesin sudah diperbaiki'],
   ['unavailable', 'belum bisa dipastikan'], ['unversioned', 'perlu diperiksa dulu'], ['no_plan', 'Belum ada rencana'],
 ] as const)('offers only a new check while the plan is held (%s)', async (hold, text) => {
-  const approve = vi.spyOn(api, 'approve').mockResolvedValue({ ...base, approval: { version: null, ready: false, hold, changes: [] }, hold, message: 'x' });
+  const approve = vi.spyOn(api, 'approve'), recheck = vi.spyOn(api, 'recheck').mockResolvedValue({ ...base, approval: { version: null, ready: false, hold, changes: [] }, hold, message: 'x' });
   open({ ...base, approval: { version: null, ready: false, hold, changes: [] } });
   const check = await screen.findByRole('button', { name: 'Periksa kondisi terbaru' });
   expect(screen.queryByRole('button', { name: /Tugaskan/ })).toBeNull();
@@ -63,7 +64,8 @@ it.each([
   fireEvent.click(check);
   await waitFor(() => expect(flash).toHaveBeenCalledWith('Kondisi terbaru sudah diperiksa. Rencana belum bisa disetujui.'));
   // No version is sent, so the server can only check and never carry anything out.
-  expect(approve).toHaveBeenCalledWith('C-001');
+  expect(recheck).toHaveBeenCalledWith('C-001');
+  expect(approve).not.toHaveBeenCalled();
   expect(screen.queryByText('Perintah kerja dibuat')).toBeNull();
 });
 
@@ -87,7 +89,7 @@ it('shows once what changed when an approval is held, then approves the new vers
   expect(screen.queryByRole('alert')).toBeNull();
   expect(flash).not.toHaveBeenCalled();
   fireEvent.click(await approveButton());
-  await waitFor(() => expect(approve).toHaveBeenLastCalledWith('C-001', 2));
+  await waitFor(() => expect(approve).toHaveBeenLastCalledWith('C-001', { version: 2, danger_now: 'tidak_ada' }));
 });
 
 it('still says why when a held approval has nothing else to show', async () => {
@@ -111,14 +113,14 @@ it('shows a recorded danger inspection to the person who must review it', async 
 
 describe('then and now', () => {
   const words: Record<Language, [string, string, string]> = {
-    id: ['Saat didiagnosis', 'Sekarang, menurut pemeriksaan terakhir', 'Normal, dari data simulasi'],
-    en: ['At diagnosis', 'Now, according to the last check', 'Normal, from simulated data'],
-    de: ['Bei der Diagnose', 'Jetzt, laut letzter Prüfung', 'Normal, aus Simulationsdaten'],
-    es: ['En el diagnóstico', 'Ahora, según la última comprobación', 'Normal, según datos simulados'],
-    fr: ['Au moment du diagnostic', "Maintenant, d'après le dernier contrôle", "Normal, d'après des données simulées"],
-    it: ['Al momento della diagnosi', "Ora, secondo l'ultimo controllo", 'Normale, da dati simulati'],
-    ja: ['診断時', '現在（最後の確認による）', '正常（シミュレーションデータ）'],
-    zh: ['诊断时', '现在（根据最近一次检查）', '正常，来自模拟数据'],
+    id: ['Saat didiagnosis', 'Pemeriksaan terakhir', 'Normal, dari data simulasi'],
+    en: ['At diagnosis', 'Last check', 'Normal, from simulated data'],
+    de: ['Bei der Diagnose', 'Letzte Prüfung', 'Normal, aus Simulationsdaten'],
+    es: ['En el diagnóstico', 'Última comprobación', 'Normal, según datos simulados'],
+    fr: ['Au moment du diagnostic', 'Dernier contrôle', "Normal, d'après des données simulées"],
+    it: ['Al momento della diagnosi', 'Ultimo controllo', 'Normale, da dati simulati'],
+    ja: ['診断時', '最後の確認', '正常（シミュレーションデータ）'],
+    zh: ['诊断时', '最近一次检查', '正常，来自模拟数据'],
   };
   it.each(Object.entries(words))('keeps both apart, each with its own sensor time, in %s', async (code, [then, now, simulated]) => {
     await act(() => setLanguage(code as Language));
@@ -132,11 +134,21 @@ describe('then and now', () => {
     if (code !== 'id') expect(container.textContent).not.toMatch(/Sensor dibaca|Dinilai|Pembacaan terbaru|bukan bukti|Periksa kondisi|Rencana belum|Risiko tertinggi/);
   });
 
+  it.each([['data sensor kedaluwarsa (terakhir 3 hari lalu)'], ['waktu pencatatan sensor tidak valid']])('says that the last check is not the condition now, with the reason of the server (%s)', async (stale_reason) => {
+    open({ ...base, assessments: [first, { ...later, stale_reason }] });
+    const last = (await screen.findByText('Pemeriksaan terakhir')).parentElement!, before = screen.getByText('Saat didiagnosis').parentElement!;
+    expect(last.textContent).toContain(`Bukan kondisi sekarang: ${stale_reason}.`);
+    expect(before.textContent).not.toContain('Bukan kondisi sekarang');
+    cleanup(); queryClient.clear();
+    open({ ...base, assessments: [{ ...first, stale_reason }] });
+    expect((await screen.findByText('Saat didiagnosis')).parentElement!.textContent).toContain(`Bukan kondisi sekarang: ${stale_reason}.`);
+  });
+
   it('shows one row when the case was assessed once, and says when the time is unknown', async () => {
     open({ ...base, assessments: [{ ...first, reading_ts: null }] });
     expect(await screen.findByText('Saat didiagnosis')).toBeTruthy();
     expect(screen.getByText('Waktu baca sensor tidak tersimpan')).toBeTruthy();
-    expect(screen.queryByText('Sekarang, menurut pemeriksaan terakhir')).toBeNull();
+    expect(screen.queryByText('Pemeriksaan terakhir')).toBeNull();
   });
 });
 

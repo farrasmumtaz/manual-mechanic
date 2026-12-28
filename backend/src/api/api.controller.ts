@@ -1,10 +1,13 @@
-import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, SetMetadata, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, ServiceUnavailableException, SetMetadata, UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthService, canSupervise } from '../auth/auth.service';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
+import { DangerReportDto } from './danger-report.dto';
+import { DangerWarningFilter } from './danger-warning.filter';
 import { RatePolicy } from '../security/rate-policy';
-import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, ApproveDto, RejectDto } from './operations.dto';
+import { DANGER_NOW, DANGER_NOW_REQUIRED } from '../agent/danger';
+import { AnswerDto, AutoDto, DiagnoseDto, DropoutDto, FaultDto, ApproveDto, RejectDto, ReviewRequestDto } from './operations.dto';
 import { AgentService } from '../agent/agent.service';
 import { buildCaseLifecycleTimeline, computeNextAction, formatMaintenanceOutcomes } from '../agent/case-lifecycle.builder';
 import { retrieveSimilarCases, type CbrCaseRecord } from '../agent/cbr/cbr.engine';
@@ -126,15 +129,38 @@ export class ApiController {
 
   @Post('diagnose')
   @RatePolicy('ai')
-  async diagnose(@Body() b: DiagnoseDto) {
-    return this.fail(await this.agent.diagnose(b.pump_id, b.complaint, 'manual', b.use_llm, {
+  @UseFilters(DangerWarningFilter)
+  async diagnose(@Body() b: DiagnoseDto, @Req() req?: Request) {
+    if (!DANGER_NOW.includes(b.danger_now)) throw bad(DANGER_NOW_REQUIRED);
+    const actor = await this.actor(req, 'pelapor');
+    if (b.danger_now !== 'tidak_ada') return this.locked(await this.agent.declareDanger(b.pump_id, b.danger_now, [b.complaint, b.observation?.symptoms].filter(Boolean).join(' | '), actor.name));
+    const c = this.fail(await this.agent.diagnose(b.pump_id, b.complaint, 'manual', b.use_llm, {
       investigationMode: b.investigation_mode,
       observation: b.observation,
     }));
+    await this.agent.recordNoDanger(c, actor.name, actor.role);
+    return c;
   }
+
+  /** Laporan yang tidak tersimpan tidak boleh terlihat seperti berhasil. */
+  private locked(report: { reply: string; case: any }) {
+    if (!report.case?.id) throw new ServiceUnavailableException(report.reply);
+    return report.case;
+  }
+
+  /** Tombol "Minta tinjauan supervisor". Memakai alur eskalasi yang sudah ada. */
+  @Post('review-requests')
+  @RatePolicy('ai')
+  async requestReview(@Body() b: ReviewRequestDto) { return this.fail(await this.agent.requestReview(b.pump_id, b.question)); }
+
+  /** Tidak memakai kuota AI: melaporkan bahaya tidak boleh tertolak karena terlalu banyak bertanya. */
+  @Post('danger-reports')
+  @UseFilters(DangerWarningFilter)
+  dangerReport(@Body() b: DangerReportDto) { return this.agent.reportHazard(b); }
 
   @Post('chat')
   @RatePolicy('ai')
+  @UseFilters(DangerWarningFilter)
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
   async chat(@Body() b: ChatDto) {
     const result = await this.agent.chat(b.message, b.case_id ?? null, b.use_llm, b.history, b.image, b.language);
@@ -493,12 +519,21 @@ export class ApiController {
   }
 
   @Post('cases/:id/approve')
+  @UseFilters(DangerWarningFilter)
   @SetMetadata('roles', ['supervisor'])
   async approve(@Param('id') id: string, @Headers('x-role') role?: string, @Req() req?: Request, @Body() b?: ApproveDto) {
     this.needSupervisor(role);
     await this.ownCase(id, req);
-    const actor = await this.actor(req, role);
-    return this.fail(await this.agent.approve(id, actor.name, b?.version ?? null, actor.role));
+    const actor = await this.actor(req, role), version = b?.version ?? null, declared = b?.danger_now;
+    if (version !== null && !declared) throw bad(DANGER_NOW_REQUIRED);
+    const c = declared ? await this.cases.get(id) : null;
+    if (declared && declared !== 'tidak_ada') {
+      const report = await this.agent.declareDanger(c?.pump_id ?? null, declared, `Dinyatakan saat menyetujui kasus ${id}`, actor.name);
+      this.locked(report);
+      return { ...await this.agent.withApproval(await this.cases.get(id)), hold: 'danger', message: report.reply };
+    }
+    if (c) await this.agent.recordNoDanger(c, actor.name, actor.role);
+    return this.fail(await this.agent.approve(id, actor.name, version, actor.role));
   }
 
   @Post('cases/:id/reject')

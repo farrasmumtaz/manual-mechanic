@@ -3,7 +3,7 @@ import { DbService } from '../db/db.service';
 import { demoSessionId } from '../demo-scope';
 import { FAULT_LABEL, asObj, now } from '../domain';
 import { ToolsService } from '../tools/tools.service';
-import { assessmentsOf, DANGER_KEYS, highestRisk, mergeAssessments } from './assessment';
+import { assessmentsOf, DANGER_KEYS, DANGER_SQL, highestRisk, mergeAssessments } from './assessment';
 
 export const OPEN_STATUSES = ['diproses', 'menunggu_klarifikasi', 'menunggu_persetujuan'];
 
@@ -48,12 +48,13 @@ export class Trace {
     return it;
   }
 
-  async tool(name: string, args: any = {}, inspection = false): Promise<any> {
+  /** `logged` dipakai bila argumennya memuat kata dari AI: yang tersimpan hanya bagian yang sudah dikenal server. */
+  async tool(name: string, args: any = {}, inspection = false, logged?: any): Promise<any> {
     if (['create_work_order', 'escalate_to_senior', 'send_notification'].includes(name)) args = { ...args, case_id: this.caseId };
     const res = await this.tools.call(name, args, inspection);
-    this.add('tool', `Memanggil ${name}`, short(name, res), name, args, res);
+    this.add('tool', `Memanggil ${name}`, short(name, res), name, logged ?? args, res);
     await this.db.x('INSERT INTO agent_logs (ts, case_id, step, tool, input, output) VALUES ($1,$2,$3,$4,$5,$6)',
-      [now(), this.caseId || null, `step${this.items.length}`, name, JSON.stringify(args), JSON.stringify(res).slice(0, 2000)]);
+      [now(), this.caseId || null, `step${this.items.length}`, name, JSON.stringify(logged ?? args), JSON.stringify(res, logged && ((key, value) => ['query', 'part_name'].includes(key) ? undefined : value)).slice(0, 2000)]);
     return res;
   }
 }
@@ -77,6 +78,17 @@ export class CaseStore {
       if (activeOrder?.case_id) return { id: activeOrder.case_id, existing: true };
       const id = await this.db.nextId('C', 'cases');
       await this.db.client.maintenanceCase.create({ data: { id, pump_id: pumpId, demo_session_id: demoSessionId(), status: 'diproses', state: { pump_id: pumpId, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
+      return { id, existing: false };
+    });
+  }
+
+  /** Laporan bahaya tanpa mesin yang dikenal. Hanya laporan dengan kalimat yang sama persis yang dianggap laporan ulang. */
+  async reserveUnknownUnit(complaint: string) {
+    return this.db.transaction(async () => {
+      const [same] = await this.db.q<{ id: string }>(`SELECT id FROM cases WHERE pump_id IS NULL AND demo_session_id IS NOT DISTINCT FROM $1::text AND ${DANGER_SQL} AND state->>'complaint'=$2 ORDER BY created_at LIMIT 1`, [demoSessionId(), complaint]);
+      if (same) return { id: same.id, existing: true };
+      const id = await this.db.nextId('C', 'cases');
+      await this.db.client.maintenanceCase.create({ data: { id, pump_id: null, demo_session_id: demoSessionId(), status: 'diproses', state: { pump_id: null, complaint }, trace: [], created_at: now(), updated_at: now(), mode: 'policy' } });
       return { id, existing: false };
     });
   }
@@ -118,7 +130,8 @@ export class CaseStore {
     const c = await this.db.one('SELECT * FROM cases WHERE id=$1', [caseId]);
     if (!c) return null;
     const state = asObj(c.state, {});
-    return { ...c, state, trace: asObj(c.trace, []), confidence: c.confidence == null ? null : Number(c.confidence), created_at: Number(c.created_at), updated_at: Number(c.updated_at), question: c.status === 'menunggu_klarifikasi' ? state.question ?? null : null, plan: c.status === 'menunggu_persetujuan' ? state.plan ?? null : null, probs: state.probs ?? null, evidence_summary: state.evidence_summary ?? null, investigation_mode: state.investigation_mode ?? 'sensor_based', sensor_availability: state.sensor_availability ?? null, ml_execution_status: state.ml_execution_status ?? null, preliminary_hypotheses: state.preliminary_hypotheses ?? null };
+    // Kasus AI sebelum kontrak jawaban berisi kalimat AI. Datanya tidak diubah, tetapi tampil dengan label.
+    return { ...c, legacy_ai_text: c.mode === 'llm' && !state.answer_contract, state, trace: asObj(c.trace, []), confidence: c.confidence == null ? null : Number(c.confidence), created_at: Number(c.created_at), updated_at: Number(c.updated_at), question: c.status === 'menunggu_klarifikasi' ? state.question ?? null : null, plan: c.status === 'menunggu_persetujuan' ? state.plan ?? null : null, probs: state.probs ?? null, evidence_summary: state.evidence_summary ?? null, investigation_mode: state.investigation_mode ?? 'sensor_based', sensor_availability: state.sensor_availability ?? null, ml_execution_status: state.ml_execution_status ?? null, preliminary_hypotheses: state.preliminary_hypotheses ?? null };
   }
 
   async list(limit = 30, demoSessionId: string | null = null) {

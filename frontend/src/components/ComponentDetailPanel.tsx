@@ -81,7 +81,7 @@ export default function ComponentDetailPanel({ componentId, onClose, onOpenProcu
                 {data.manual_references.map((ref) => (
                   <li key={ref.citation}>
                     <strong>{ref.citation.replace(/, referensi (umum|khusus).*$/, '')}</strong> {ref.provenance === 'VERIFIED_OEM' ? '(manual pabrikan, kecocokan terverifikasi)' : '(umum)'}
-                    <div>{cut(ref.excerpt)}</div>
+                    {ref.excerpt ? <div>{cut(ref.excerpt)}</div> : <div className="sub">Isinya belum ditinjau orang yang berwenang, jadi hanya judul dan halamannya yang ditampilkan.</div>}
                     {ref.document?.url && /^https?:\/\//i.test(ref.document.url) && <a href={ref.document.url} target="_blank" rel="noreferrer">Buka dokumen{ref.document.manufacturer ? ` ${ref.document.manufacturer}` : ''}</a>}
                   </li>
                 ))}

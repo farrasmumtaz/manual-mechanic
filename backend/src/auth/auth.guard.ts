@@ -13,7 +13,7 @@ const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', 
  * The agent paths are allowed because DemoScopeInterceptor keeps everything they save inside the session.
  */
 const DEMO_WRITE_PREFIXES = ['/api/demo/', '/api/verifications', '/api/procurement/', '/api/case-history/'];
-const DEMO_AGENT_PATHS = /^\/api\/(?:chat|diagnose|triage|cases\/[^/]+\/(?:answer|approve|reject))$/;
+const DEMO_AGENT_PATHS = /^\/api\/(?:chat|danger-reports|diagnose|review-requests|triage|cases\/[^/]+\/(?:answer|approve|reject))$/;
 const READ_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 /** Throws when a request made with a demo session would reach operational endpoints. */

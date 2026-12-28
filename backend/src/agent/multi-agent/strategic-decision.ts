@@ -1,3 +1,6 @@
+import { COMP_KEYS } from '../../domain';
+import type { EvidenceConflict, EvidenceGap } from '../evidence.analyzer';
+import { QUESTIONS } from '../material';
 import { AGENT_TOOL_ALLOWLIST, WRITE_TOOLS } from './tool-policy';
 import type { AgentId } from './types';
 
@@ -161,6 +164,21 @@ const clampArr = (arr: unknown, maxItems = 8, maxLen = 160): string[] =>
         .map((x) => clampStr(x, maxLen))
     : [];
 
+/** Pilihan yang boleh dibuat AI. Kolom ini tersimpan dan tampil di kolaborasi kasus, jadi isinya hanya kode milik server. */
+export const GAP_CODES: readonly EvidenceGap['code'][] = ['COMPONENT_IDENTITY_UNVERIFIED', 'ML_NOT_EXECUTED', 'NO_SPECIFIC_MANUAL_APPLICABLE', 'OUT_OF_TRAINING_RANGE', 'SENSOR_INVALID', 'SENSOR_UNAVAILABLE', 'SYMPTOM_LOCATION_UNKNOWN', 'TECHNICAL_VERIFICATION_MISSING', 'VERIFIED_HISTORY_EMPTY'];
+export const CONFLICT_CODES: readonly EvidenceConflict['code'][] = ['ANOMALY_VS_CLASSIFIER', 'ML_VS_TECHNICIAN_OBSERVATION'];
+export const NEXT_ACTIONS = ['request_inspection', 'request_sensor_reading', 'request_technical_verification', 'review_manual', 'review_history', 'check_procurement', 'escalate'] as const;
+const SUMMARY: Record<StrategicDecisionType, string> = {
+  delegate: 'Investigasi diteruskan ke spesialis yang dipilih.',
+  clarify: 'Investigasi memerlukan keterangan tambahan.',
+  propose_decision: 'Bukti siap diperiksa oleh verifikasi server.',
+  abstain: 'Bukti belum cukup untuk mengambil kesimpulan.',
+  escalate: 'Kasus disarankan diperiksa teknisi senior.',
+  terminate: 'Investigasi disarankan berhenti di sini.',
+};
+const codes = (value: unknown, allowed: readonly string[]): string[] => Array.isArray(value) ? allowed.filter((code) => value.includes(code)) : [];
+const code = (value: unknown, allowed: readonly string[]): string | null => allowed.find((item) => item === value) ?? null;
+
 /**
  * Validates an untrusted LLM strategic decision JSON proposal against deterministic boundaries.
  * Strips/rejects write tools, unknown tools, unauthorized specialists, cross-case refs,
@@ -190,7 +208,7 @@ export function parseAndValidateStrategicProposal(
   const rejected: string[] = [];
 
   if (parsed.case_id && parsed.case_id !== ctx.caseId) {
-    rejected.push(`CROSS_CASE_DENIED:${clampStr(parsed.case_id, 60)}`);
+    rejected.push('CROSS_CASE_DENIED');
   }
 
   const rawSpecialists = Array.isArray(parsed.selected_specialists) ? parsed.selected_specialists : [];
@@ -199,7 +217,7 @@ export function parseAndValidateStrategicProposal(
     if (typeof s === 'string' && VALID_SPECIALISTS.has(s)) {
       if (!selectedSpecialists.includes(s as any)) selectedSpecialists.push(s as any);
     } else {
-      rejected.push(`INVALID_SPECIALIST:${clampStr(s, 40)}`);
+      rejected.push('INVALID_SPECIALIST');
     }
   }
 
@@ -208,9 +226,9 @@ export function parseAndValidateStrategicProposal(
   for (const t of rawTools) {
     if (typeof t !== 'string') continue;
     if (WRITE_TOOLS.has(t)) {
-      rejected.push(`WRITE_TOOL_DENIED:${clampStr(t, 60)}`);
+      rejected.push(`WRITE_TOOL_DENIED:${t}`);
     } else if (!ALL_READ_TOOLS.has(t)) {
-      rejected.push(`UNKNOWN_TOOL_DENIED:${clampStr(t, 60)}`);
+      rejected.push('UNKNOWN_TOOL_DENIED');
     } else if (!selectedTools.includes(t)) {
       selectedTools.push(t);
     }
@@ -223,7 +241,7 @@ export function parseAndValidateStrategicProposal(
     if (allowedRefs.has(ref)) {
       usedEvidenceRefs.push(ref);
     } else {
-      rejected.push(`UNSUPPORTED_EVIDENCE_REF:${ref}`);
+      rejected.push('UNSUPPORTED_EVIDENCE_REF');
     }
   }
 
@@ -244,18 +262,18 @@ export function parseAndValidateStrategicProposal(
       investigation_id: ctx.investigationId,
       case_id: ctx.caseId,
       decision_type: decisionType,
-      investigation_goal: clampStr(parsed.investigation_goal || ctx.goal, 200),
+      investigation_goal: clampStr(ctx.goal, 200),
       selected_tools: selectedTools,
       selected_specialists: selectedSpecialists,
       retrieved_evidence_refs: [...ctx.retrievedEvidenceRefs],
       used_evidence_refs: usedEvidenceRefs,
-      proposed_hypotheses: clampArr(parsed.proposed_hypotheses, 5),
-      uncertainty_indicators: clampArr(parsed.uncertainty_indicators, 5),
-      missing_evidence: clampArr(parsed.missing_evidence, 6),
-      conflicting_evidence: clampArr(parsed.conflicting_evidence, 5),
-      proposed_next_action: parsed.proposed_next_action ? clampStr(parsed.proposed_next_action, 200) : null,
-      clarification_request: parsed.clarification_request ? clampStr(parsed.clarification_request, 240) : null,
-      decision_summary: clampStr(parsed.decision_summary || `Strategic decision: ${decisionType}`, 300),
+      proposed_hypotheses: codes(parsed.proposed_hypotheses, COMP_KEYS),
+      uncertainty_indicators: codes(parsed.uncertainty_indicators, GAP_CODES),
+      missing_evidence: codes(parsed.missing_evidence, GAP_CODES),
+      conflicting_evidence: codes(parsed.conflicting_evidence, CONFLICT_CODES),
+      proposed_next_action: code(parsed.proposed_next_action, NEXT_ACTIONS),
+      clarification_request: code(parsed.clarification_request, Object.keys(QUESTIONS)),
+      decision_summary: SUMMARY[decisionType],
       rejected_proposals: rejected,
       selected_model: ctx.selectedModel,
       routing_reason_codes: [...ctx.routingReasonCodes],

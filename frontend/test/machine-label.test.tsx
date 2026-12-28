@@ -45,4 +45,16 @@ describe('MachineLabelContent', () => {
     button.click();
     expect(select).toHaveBeenCalledWith('Pump-04');
   });
+  it('marks a simulated machine in every state, and a real one never', () => {
+    const show = (over: Partial<Pump>, hovered = false) => render(<MachineLabelContent pump={mapPump({ ...pump, ...over })} hovered={hovered} active={false} dimmed={false} onSelect={() => {}} />);
+    show({ is_demo: true, status: { state: 'normal' } }, true);
+    expect(screen.getByRole('button', { name: 'Pump-04, Normal, data simulasi' }).textContent).toContain('Normal, dari data simulasi');
+    cleanup();
+    show({ is_demo: true, status: { state: 'normal', stale: true, stale_reason: 'terakhir 3 hari lalu' } });
+    expect(screen.getByRole('button', { name: 'Pump-04, Data kedaluwarsa, data simulasi' }).textContent).toMatch(/Data lama.*Simulasi/);
+    cleanup();
+    show({ is_demo: false, status: { state: 'normal' } }, true);
+    expect(screen.getByRole('button', { name: 'Pump-04, Normal' }).textContent).toContain('Sensor mesin normal');
+    expect(screen.queryByText('Simulasi')).toBeNull();
+  });
 });

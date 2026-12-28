@@ -68,7 +68,7 @@ export interface AssessmentChange { code: 'fault' | 'recovered' | 'risk' | 'mult
 /** One saved check of the machine. The three times differ: sensor read, model run, decision made. */
 export interface CaseAssessment {
   id: string; version: number; status: 'complete' | 'sensor_invalid' | 'stale' | 'unavailable'; fault: string | null; multiple_faults?: string[];
-  reading_ts: number | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
+  reading_ts: number | null; /** Why this reading is not the condition now, by the clock of the server. */ stale_reason?: string | null; inferred_at: number | null; assessed_at: number; normal_basis?: 'simulation' | 'sensor' | null;
   /** What an explanation must match; absent on older checks. */
   provenance?: { model_fingerprint: string; background_fingerprint: string; explainer_version: string; snapshot_hash: string } | null;
 }
@@ -95,6 +95,8 @@ export interface CaseApproval {
 export interface Case {
   id: string; pump_id: string | null; status: string; fault: string | null; confidence: number | null; risk: string | null;
   summary: string | null; created_at: number; mode: string;
+  /** The summary was written by the AI, before the server composed every answer. */
+  legacy_ai_text?: boolean;
   /** The machine part the case is tied to; only the single-case endpoint returns it. */
   component_id?: string | null;
   trace?: TraceItem[]; question?: string | null; plan?: { fault: string; confidence: number; risk: string; citation: string; citation_section?: string | null; advice?: string } | null; probs?: Record<string, number> | null;

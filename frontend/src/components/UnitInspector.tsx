@@ -1,5 +1,6 @@
 import type { Overview } from '../types';
 import { FreshnessTag, SourceTag, StateBadge, freshnessOf } from './ui';
+import { dataProblem } from '../plain';
 import { faultName, fmtNum, useUnitReadings } from './ControlDeck';
 
 const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -23,7 +24,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
   return (
     <section className="inspector" aria-labelledby="inspector-title">
       <header className="inspector-head">
-        <StateBadge state={s.state} stale={s.stale} danger={!!pump.danger_case} />
+        <StateBadge state={s.state} stale={s.stale} danger={!!pump.danger_case} simulated={pump.is_demo} />
         <div className="inspector-head-actions">
           <button type="button" className="round-btn" aria-label={target ? `Buka masalah ${target}` : `Buka halaman ${pump.id}`} onClick={open}><Arrow /></button>
           {onClose && <button type="button" className="round-btn" aria-label="Tutup inspektur unit" onClick={onClose}>
@@ -31,7 +32,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
           </button>}
         </div>
       </header>
-      <h2 id="inspector-title">{pump.danger_case ? 'Mesin belum dinyatakan aman' : reliable ? fault ?? 'Tidak ada gangguan' : 'Tidak dinilai'}</h2>
+      <h2 id="inspector-title">{pump.danger_case ? 'Mesin belum dinyatakan aman' : reliable ? fault ?? (s.state === 'normal' ? 'Sensor mesin normal' : 'Tidak ada gangguan') : 'Tidak dinilai'}</h2>
 
       <div className="inspector-main">
         <div className="inspector-unit"><span className="plate">{pump.id}</span><span>{pump.name}</span><small>{pump.location}</small></div>
@@ -41,7 +42,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
         </div>
       </div>
 
-      {!reliable && <p className="inspector-note" role="status">{s.stale_reason ?? 'Data sensor tidak baru atau tidak valid.'} Status ini tidak ditampilkan sebagai normal.</p>}
+      {!reliable && <p className="inspector-note" role="status">{`Kondisi belum bisa dinilai: ${dataProblem(s)}.`} Status ini tidak ditampilkan sebagai normal.</p>}
 
       <div className="inspector-tiles">
         {showConfidence

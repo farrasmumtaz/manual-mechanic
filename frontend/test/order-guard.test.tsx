@@ -60,6 +60,7 @@ it('guards the page while a case decision is being sent, but not while the decid
   vi.spyOn(api, 'approve').mockReturnValue(new Promise((resolve) => { sent = resolve; }) as never);
   render(<CaseDetail id="C-1" role="supervisor" labels={{}} flash={() => {}} onChanged={() => {}} />);
   const assign = await screen.findByRole('button', { name: 'Tugaskan teknisi' }) as HTMLButtonElement;
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(assign.disabled).toBe(false));
   fireEvent.click(assign);
   expect(canLeavePage()).toBe(false);
@@ -78,6 +79,7 @@ it('keeps guarding the page until the chosen technician is stored too', async ()
   render(<CaseDetail id="C-1" role="supervisor" labels={{}} flash={() => {}} onChanged={() => {}} />);
   fireEvent.click(await screen.findByRole('radio', { name: /Budi/ }));
   const assign = screen.getByRole('button', { name: 'Tugaskan Budi' }) as HTMLButtonElement;
+  fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
   await waitFor(() => expect(assign.disabled).toBe(false));
   fireEvent.click(assign);
   await waitFor(() => expect(assignment).toHaveBeenCalled());

@@ -5,7 +5,7 @@ import { CaseStore } from '../src/agent/case.store';
 import { LlmService } from '../src/agent/llm.service';
 import { latestAssessment } from '../src/agent/assessment';
 import { ESCALATION_FAILED } from '../src/agent/decision.policy';
-import { DANGER, urgentSign } from '../src/agent/observation';
+import { DANGER, INFO_ONLY, urgentSign } from '../src/agent/danger';
 import { spokenToManualQuery } from '../src/agent/spoken-query';
 import { CONFIG } from '../src/config';
 import { FAULT_PART } from '../src/domain';
@@ -240,7 +240,7 @@ it('Gemini dan mode biasa mengambil keputusan yang sama untuk bukti yang sama', 
 describe('batas tulis di server', () => {
   it('tidak menagih tindakan perbaikan kepada Gemini dan tidak menulis apa pun', async () => fixture(async () => {
     const start = await before();
-    const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('classify_fault', { pump_id: PUMP })])).mockResolvedValue(response([{ text: 'Saya telah membuat work order.' }]));
+    const fetch = jest.spyOn(global, 'fetch').mockResolvedValueOnce(response([call('classify_fault', { pump_id: PUMP })])).mockResolvedValue(response([call('submit_answer', { hasil: 'tidak_ada_materi' })]));
     const { reply, case: c } = await agent.chat(`${PUMP} mohon ditangani`, null, true);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(JSON.stringify(fetch.mock.calls)).not.toContain('create_work_order belum dipanggil');
@@ -323,7 +323,7 @@ describe('pengamatan normal tidak menaikkan dugaan', () => {
 
 describe('keluhan panas tanpa unit', () => {
   const ASK = 'Mesin saya terasa panas sekali.';
-  const oil = /suhu oli|oli (?:cepat |terlalu )?panas|Sumber:/i;
+  const oil = /suhu oli|oli (?:cepat |terlalu )?panas|Bagian manual terkait/i;
   it.each(modes)('menanyakan bagian, suhu, dan alarm tanpa menebak oli (%s)', async (_name, useLlm) => {
     const { reply, case: c } = await agent.chat(ASK, null, useLlm);
     expect(c).toBeNull();
@@ -345,13 +345,13 @@ describe('keluhan panas tanpa unit', () => {
     expect(reply).not.toMatch(/\d+ ?(?:°|derajat|C\b)/);
   });
 
-  it('Gemini menerima motor sebagai bagian yang diperiksa, bukan kutipan suhu oli', async () => {
+  it('dengan AI pun jawabannya disusun server, tanpa kutipan suhu oli', async () => {
     const history = [{ from: 'user', text: ASK }, { from: 'agent', text: 'Bagian mana yang terasa panas?' }];
     const fetch = jest.spyOn(global, 'fetch').mockImplementation(async () => response([{ text: 'Periksa ventilasi motor.' }]));
-    await agent.chat('Bagian motornya yang panas', null, true, history);
-    const sent = JSON.parse(String(fetch.mock.calls[0][1]?.body)).contents.at(-1).parts[0].text;
-    expect(sent).toContain('motor listrik');
-    expect(sent).not.toMatch(/"text":"[^"]*(?:suhu oli|oli cepat panas)/i);
+    const { reply } = await agent.chat('Bagian motornya yang panas', null, true, history);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(reply).toContain('motor listrik');
+    expect(reply).not.toMatch(oil);
   });
 
   it('berhenti bertanya setelah satu putaran dan mengarahkan ke teknisi', async () => {
@@ -364,14 +364,14 @@ describe('keluhan panas tanpa unit', () => {
   });
 
   it('tanda bahaya didahulukan', async () => {
-    expect((await agent.chat('Mesin panas sekali dan keluar asap')).reply).toMatch(/^Tanda bahaya.*hentikan mesin sekarang/i);
+    await fixture(async () => { expect((await agent.chat('Mesin panas sekali dan keluar asap')).reply).toMatch(/^Tanda bahaya.*hentikan mesin sekarang/i); });
     expect((await agent.chat('Mesin panas sekali tapi tidak ada asap')).reply).not.toMatch(/^Tanda bahaya/i);
   });
 
   it('panas yang jelas dari oli tetap langsung dijawab dari manual', async () => {
     expect(spokenToManualQuery(ASK)).not.toContain('oli');
     expect(spokenToManualQuery('oli cepet panas')).toContain('suhu oli terlalu panas');
-    expect((await agent.chat('Kenapa oli cepat panas?')).reply).toContain('Sumber:');
+    expect((await agent.chat('Kenapa oli cepat panas?')).reply).toContain('Bagian manual terkait');
   });
 });
 
@@ -490,24 +490,29 @@ describe.each(modes)('laporan bahaya tanpa data mesin %s', (_name, useLlm) => {
     expect(reply).toBe(`${DANGER} ${ESCALATION_FAILED}`);
     expect(c.status).toBe('gagal');
     jest.spyOn(cases, 'reserve').mockRejectedValue(new Error('database mati'));
-    expect(await agent.chat(`${PUMP} keluar asap`, null, useLlm)).toEqual({ reply: `${DANGER} ${ESCALATION_FAILED}`, case: null });
+    expect(await agent.chat(`${PUMP} keluar asap`, null, useLlm)).toEqual({ reply: `${DANGER} ${ESCALATION_FAILED}`, case: null, danger_report: [expect.objectContaining({ recorded: false, case_id: null, notification: null })] });
   }));
 
-  it('tanpa nomor unit: peringatan dulu, lalu eskalasi setelah unit disebut', async () => fixture(async () => {
+  it('tanpa nomor unit: laporan dicatat tanpa menebak mesin, lalu diberi nomor saat unit disebut', async () => fixture(async () => {
     offline();
     const text = 'Mesin panas dan keluar asap';
     const first = await agent.chat(text, null, useLlm);
     expect(first.reply.startsWith(DANGER)).toBe(true);
     expect(first.reply).toMatch(/nomor unit/);
-    expect(first.case).toBeNull();
-    await escalated((await agent.chat(PUMP, null, useLlm, [{ from: 'user', text }, { from: 'agent', text: first.reply }])).case);
+    expect(first.case).toMatchObject({ pump_id: null, status: 'dieskalasi', state: { danger_active: true } });
+    expect(await told()).toHaveLength(1);
+    const second = await agent.chat(PUMP, null, useLlm, [{ from: 'user', text }, { from: 'agent', text: first.reply }]);
+    expect(second.case.id).toBe(first.case.id);
+    await escalated(second.case);
   }));
 
-  it('pertanyaan umum tetap dijawab dengan peringatan di depan, tanpa eskalasi', async () => fixture(async () => {
+  it('pertanyaan umum tetap dijawab dengan batasan di depan, tanpa eskalasi', async () => fixture(async () => {
     if (useLlm) jest.spyOn(global, 'fetch').mockImplementation(async () => response([{ text: 'Isolasi kabel rusak.' }]));
     const { reply } = await agent.chat('Apa penyebab percikan api di panel?', null, useLlm);
-    expect(reply.startsWith(DANGER)).toBe(true);
-    expect(reply.length).toBeGreaterThan(DANGER.length + 10);
+    // Pertanyaan umum bukan laporan bahaya, jadi tidak boleh berbunyi "bahaya dilaporkan"; larangan dan arahannya tetap di depan.
+    expect(reply.startsWith(INFO_ONLY)).toBe(true);
+    expect(reply).not.toContain(DANGER);
+    expect(reply.length).toBeGreaterThan(INFO_ONLY.length + 10);
     expect(await told()).toEqual([]);
   }));
 });

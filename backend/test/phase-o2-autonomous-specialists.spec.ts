@@ -158,7 +158,7 @@ describe('Phase O.2 — Autonomous Specialist Agents & Runtime Integration', () 
     });
     expect(fallbackOut.usedLlm).toBe(true);
     expect(fallbackOut.advisorySummary).toBeNull();
-    expect(fallbackOut.fallbackReason).toContain('Simulated outage');
+    expect(fallbackOut.fallbackReason).toBe('network');
   });
 
   test('O.2.9: same-case concurrent runs lose zero updates and oversized summaries are clamped', async () => {

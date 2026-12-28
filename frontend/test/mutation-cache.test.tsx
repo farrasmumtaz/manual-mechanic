@@ -18,7 +18,7 @@ it('invalidates case context after a decision changes the work order', async () 
   queryClient.setQueryData(['case-context', 'C-2'], {});
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 201 })));
   try {
-    await api.approve('C-2');
+    await api.approve('C-2', { version: 1, danger_now: 'tidak_ada' });
     expect(queryClient.getQueryState(['case-context', 'C-2'])?.isInvalidated).toBe(true);
   } finally { vi.unstubAllGlobals(); }
 });

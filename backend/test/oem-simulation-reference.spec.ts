@@ -11,7 +11,7 @@ import { AppModule } from '../src/app.module';
 import { CONFIG } from '../src/config';
 import { DbService } from '../src/db/db.service';
 import { DEMO_SIMULATION_REFERENCES } from '../src/db/v2-seed';
-import { FAULT_QUERY, MANUAL_REVIEW, manualAdvice } from '../src/domain';
+import { FAULT_QUERY, NO_STEPS, planAdvice } from '../src/domain';
 import type { Analysis } from '../src/ml/ml.service';
 import { ComponentsService } from '../src/procurement/components.service';
 import { MIN_EVIDENCE_SCORE, RagService, type ManualComponent } from '../src/rag/rag.service';
@@ -187,7 +187,7 @@ describe('manual pabrikan terverifikasi (dokumen buatan)', () => {
     expect(general).toHaveLength(3);
     expect(hits.slice(0, 3)).toEqual(general);
     expect(hits.slice(3)).toEqual([expect.objectContaining({ scope: 'specific', provenance: 'VERIFIED_OEM', location: expect.objectContaining({ pdf_page: 8 }) })]);
-    expect(manualAdvice(hits[3].text)).toContain('Periksa seal poros sebelum membongkar rumah.');
+    expect(hits[3].text).toContain('Periksa seal poros sebelum membongkar rumah.');
   });
 
   it('tidak dipaksakan bila isinya tidak cocok dengan pertanyaan', async () => {
@@ -242,16 +242,13 @@ describe('manual pabrikan terverifikasi (dokumen buatan)', () => {
 });
 
 describe('saran dari manual', () => {
-  it('mengutip apa adanya, dengan atau tanpa label Tindakan', () => {
-    expect(manualAdvice('Gejala: bocor. Tindakan: Ganti seal. Uji ulang. Risiko: tinggi')).toBe('Ganti seal. Uji ulang.');
-    const plain = 'Tekanan kurang. Periksa arah putaran. Hubungi servis bila berlanjut.';
-    expect(manualAdvice(plain)).toBe(plain);
-  });
-  it('meminta tinjauan teknis bila tidak ada langkah, dan tidak memotong kalimat', () => {
-    expect(manualAdvice('Tekanan pompa kurang. Penyebabnya bisa keausan.')).toBe(MANUAL_REVIEW);
-    expect(manualAdvice(`Periksa ${'a'.repeat(700)}.`)).toBe(MANUAL_REVIEW);
-    const long = `${'Periksa baut rumah pompa. '.repeat(40)}`;
-    expect(manualAdvice(long)).toMatch(/pompa\.$/);
-    expect(long).toContain(manualAdvice(long));
+  it('rencana hanya menyebut bahwa langkahnya belum tervalidasi, tidak pernah menyalin isi manual', () => {
+    const text = 'Gejala: bocor. Tindakan: Ganti seal. Uji ulang.';
+    const verified = { scope: 'specific', provenance: 'VERIFIED_OEM', text };
+    expect(planAdvice([verified])).toBe(NO_STEPS);
+    for (const hits of [[], [{ scope: 'general', text }], [{ ...verified, provenance: 'SIMULATION_REFERENCE' }]]) {
+      expect(planAdvice(hits)).toContain('Periksa identitas komponen');
+      expect(planAdvice(hits)).not.toContain('Ganti seal');
+    }
   });
 });

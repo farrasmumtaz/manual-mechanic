@@ -30,7 +30,7 @@ export function RequestState({ error, loading, updated, retry, showUpdated = tru
       : !updated ? <LoadingSkeleton /> : null}
     {updated && <div className="data-freshness row wrap">
       <span className={`freshness-dot ${loading ? 'updating' : error || stale ? 'stale' : ''}`} aria-hidden="true" />
-      <span className="sub">{!online ? 'Sedang offline, menampilkan data tersimpan' : loading ? 'Memperbarui data' : error || stale ? 'Menampilkan data terakhir' : 'Data terbaru'}{showUpdated && <>, terakhir diperbarui <time dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString(locale())}</time></>}</span>
+      <span className="sub">{!online ? 'Sedang offline, menampilkan data tersimpan' : loading ? 'Memperbarui data' : error || stale ? 'Menampilkan data terakhir' : 'Halaman terbaru'}{showUpdated && <>, terakhir diperbarui <time dateTime={new Date(updated).toISOString()}>{new Date(updated).toLocaleTimeString(locale())}</time></>}</span>
       {showUpdated && !error && <button type="button" className="btn sm" disabled={loading || !online} onClick={retry}>Perbarui data</button>}
     </div>}
   </div>;

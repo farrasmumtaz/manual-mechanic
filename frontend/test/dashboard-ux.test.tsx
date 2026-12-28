@@ -27,7 +27,7 @@ describe('Halaman mesin', () => {
     const back = vi.fn();
     show(ov(), { onBack: back });
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Pump-01 Press' }));
-    expect(screen.getByRole('heading', { name: 'Mesin berjalan normal' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Sensor mesin normal' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '← Kembali ke peta' }));
     expect(back).toHaveBeenCalledOnce();
   });
@@ -36,10 +36,13 @@ describe('Halaman mesin', () => {
     const open = vi.fn();
     const diagnose = vi.spyOn(api, 'diagnose').mockResolvedValue({ id: 'C-002' } as Awaited<ReturnType<typeof api.diagnose>>);
     show(ov(critical), { onOpenCase: open });
-    expect(screen.queryByRole('heading', { name: 'Mesin berjalan normal' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sensor mesin normal' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Periksa mesin ini' }));
+    expect(diagnose).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByLabelText('Tidak ada bahaya'));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai pemeriksaan' }));
     await waitFor(() => expect(open).toHaveBeenCalledWith('C-002'));
-    expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false);
+    expect(diagnose).toHaveBeenCalledWith('Pump-01', '', false, 'tidak_ada');
   });
 
   it('names every degraded part, not only the one in the title', () => {
@@ -63,7 +66,7 @@ describe('Halaman mesin', () => {
 
   it.each(['ml_error', 'sensor', 'tidak ada data'] as const)('never calls a machine with state %s normal', (state) => {
     show(ov({ status: { state } }));
-    expect(screen.queryByRole('heading', { name: 'Mesin berjalan normal' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Sensor mesin normal' })).toBeNull();
   });
 
   const part = { p_degraded: 0.1, confidence: 0.9, severity: 0, level: 0, probs: {} };
@@ -78,13 +81,26 @@ describe('Halaman mesin', () => {
     expect(row.textContent).toContain('Katup');
     expect(row.textContent).toContain('Waspada');
     expect(row.textContent).not.toContain('Baik');
-    expect(screen.queryByText('Tidak ada yang perlu dilakukan sekarang.')).toBeNull();
+    expect(screen.queryByText(/Tidak ada gangguan yang terbaca sensor/)).toBeNull();
     expect(screen.getAllByText('Baik')).toHaveLength(1);
   });
 
   it('does not say nothing is left to do while work is still open', () => {
     show(ov({ open_work_orders: 1 }));
     expect(screen.getByRole('heading', { name: 'Sensor mesin normal' })).toBeTruthy();
-    expect(screen.queryByText('Tidak ada yang perlu dilakukan sekarang.')).toBeNull();
+    expect(screen.queryByText(/Tidak ada gangguan yang terbaca sensor/)).toBeNull();
+  });
+
+  it('keeps the simulation, the age of the data and the state of the machine apart', async () => {
+    vi.mocked(api.readings).mockResolvedValue({ ...readings, latest_ts: 1_800_000_000 } as unknown as Awaited<ReturnType<typeof api.readings>>);
+    const { unmount } = show(ov({ is_demo: true }));
+    expect(screen.getByText('Simulasi')).toBeTruthy();
+    expect(screen.getByText('Angka sensornya dari simulasi, bukan dari mesin asli.')).toBeTruthy();
+    const time = (await screen.findByText('Data baru')).querySelector('time');
+    expect(time?.dateTime).toBe(new Date(1_800_000_000_000).toISOString());
+    unmount();
+    show(ov());
+    expect(screen.queryByText('Simulasi')).toBeNull();
+    expect(screen.getByText(/Ini bukan bukti mesin sudah diperiksa langsung/)).toBeTruthy();
   });
 });

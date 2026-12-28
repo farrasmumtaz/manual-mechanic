@@ -53,19 +53,9 @@ export function supportingHits<T extends { heading?: string; text: string; scope
   return verified ? [verified, ...rest] : rest;
 }
 
-export const MANUAL_REVIEW = 'Manual pabrikan yang berlaku ditemukan, tetapi bagian yang cocok tidak memuat langkah tindakan. Minta tinjauan teknis sebelum perbaikan.';
-const ACTION = /^(?:periksa|pastikan|bersihkan|ganti|isi|buang|matikan|hentikan|lepas|tutup|saring|amati|kencangkan|siapkan|pasang|tunggu|jaga|cari|uji|mulai dari|jangan)\b/i;
-/** Kutipan apa adanya dari manual. Bagian tanpa kalimat tindakan meminta tinjauan teknis, bukan mengarang langkah. */
-export function manualAdvice(text: string, max = 600): string {
-  const labelled = text.match(/Tindakan:\s*([\s\S]*?)(?:\sSpare part|\sRisiko|$)/)?.[1].trim();
-  const sentences = (labelled || text).split(/(?<=[.!?])\s+/);
-  let quote = '';
-  for (const sentence of sentences) {
-    if (quote.length + sentence.length >= max) break;
-    quote += `${quote && ' '}${sentence}`;
-  }
-  return quote && (labelled || sentences.some((sentence) => ACTION.test(sentence) && quote.includes(sentence))) ? quote : MANUAL_REVIEW;
-}
+/** Isi manual belum disahkan sebagai langkah kerja, jadi rencana hanya menyebut sumbernya. */
+export const NO_STEPS = 'Langkah kerjanya tidak disertakan karena belum ada prosedur tervalidasi. Supervisor menentukan prosedur yang dipakai.';
+export const planAdvice = (hits: { scope?: string; provenance?: string }[] = []) => verifiedManual(hits) ? NO_STEPS : `Periksa identitas komponen dan manual yang berlaku bersama teknisi sebelum perbaikan. ${NO_STEPS}`;
 export const KEYWORDS: Record<string, string[]> = {
   pump: ['bocor', 'kebocoran', 'pompa berisik', 'suara pompa', 'oli cepat panas', 'siklus lama', 'siklus lambat', 'tekanan sulit naik', 'tekanan tidak naik'],
   valve: ['katup lambat', 'respon lambat', 'respons lambat', 'tersendat', 'macet', 'telat bergerak', 'gerak lambat', 'katup'],
@@ -88,8 +78,13 @@ export const asObj = (v: any, d: any = {}) => {
 };
 export const now = () => Date.now() / 1000;
 
-/** Pesan bila pembacaan terlalu lama untuk dianggap kondisi terkini; null bila masih segar. */
+/** Selisih jam antar server yang masih wajar, dalam detik. Lebih maju dari ini berarti waktu sensornya salah. */
+export const CLOCK_SKEW_SECONDS = 60;
+export const readingTimeValid = (ts: number) => Number.isFinite(Number(ts)) && Number(ts) - now() <= CLOCK_SKEW_SECONDS;
+
+/** Pesan bila pembacaan terlalu lama atau waktunya tidak masuk akal untuk dianggap kondisi terkini; null bila masih segar. */
 export function staleReading(ts: number): string | null {
+  if (!readingTimeValid(ts)) return 'waktu pencatatan sensor tidak valid';
   const age = now() - Number(ts);
   if (age <= CONFIG.DATA_STALE_SECONDS) return null;
   const label = age >= 172800 ? `${Math.floor(age / 86400)} hari` : age >= 7200 ? `${Math.floor(age / 3600)} jam` : `${Math.floor(age / 60)} menit`;

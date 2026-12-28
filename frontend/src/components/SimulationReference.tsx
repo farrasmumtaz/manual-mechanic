@@ -19,7 +19,7 @@ export default function SimulationReference({ reference }: { reference: Referenc
         ? <ul className="compact-list">{reference.sections.map((s) => (
           <li key={s.citation}>
             <strong>{s.heading}</strong> <span className="sub">{`Bagian ${s.location?.section ?? s.locator}, halaman ${s.location?.printed_page ?? s.location?.pdf_page ?? '-'}`}</span>
-            <div className="simulation-quote">{s.text.startsWith(`${s.heading}.`) ? s.text.slice(s.heading.length + 1).trim() : s.text}</div>
+            {s.text && <div className="simulation-quote">{s.text.startsWith(`${s.heading}.`) ? s.text.slice(s.heading.length + 1).trim() : s.text}</div>}
           </li>))}</ul>
         : <p>Tidak ada bagian manual yang cukup cocok dengan gangguan ini.</p>}
       <p className="sub simulation-note">Angka sensor berasal dari simulasi berbasis dataset UCI, bukan data operasi produk acuan ini.</p>

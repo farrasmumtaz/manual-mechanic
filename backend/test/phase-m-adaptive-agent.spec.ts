@@ -91,6 +91,8 @@ describe('Phase M — Adaptive Autonomous Agent', () => {
     } as unknown as ModelGatewayService;
 
     const mockTools = {
+      activeDanger: async () => false,
+      dangerUnits: async () => [],
       getPump: jest.fn(async () => ({ id: 'Pump-01' })),
       call: jest.fn(async () => ({ valid: false, suspect_sensors: ['PS1'] })),
     } as any;
