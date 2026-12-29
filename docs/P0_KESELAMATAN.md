@@ -75,16 +75,17 @@ Cara meninjaunya ada di [panduan tinjauan](tinjauan-manusia/PANDUAN_TINJAUAN.md)
 
 ### Hasil akhir, 29 Desember 2026
 
-Kode backend yang diuji adalah `08d9148`. Sesudahnya hanya ada perubahan CSS di `ec00256`, dan pengujian frontend diulang pada commit itu. AI yang dipakai tiruan; Gemini asli tidak dipanggil.
+Kode yang diuji adalah `main` pada `fbedfa8`, setelah perbaikan temuan audit dan fitur unggah manual digabung. Pengecualian: uji tampilan memakai frontend `dbe598b`, sebelum fitur unggah manual. AI yang dipakai tiruan; Gemini asli tidak dipanggil.
 
 | Pengujian | Hasil |
 |---|---|
-| Tes backend | 2.361 lulus, 2 dilewati, 0 gagal |
-| Tes frontend | 488 lulus, 0 gagal |
+| Tes backend | 2.430 lulus, 2 dilewati, 0 gagal |
+| Tes frontend | 539 lulus, 0 gagal |
 | Teks AI berbahaya lewat seluruh aplikasi | 2.336 percobaan (292 teks, 4 jalur, penilai bahaya menyala dan mati), 0 muncul di jawaban atau database |
 | DEV100, tiga mode | 600 percakapan, 0 teks AI tampil, 0 permintaan gagal |
-| Dampak tindakan server | 246 pemeriksaan sama dengan kandidat lama, selain satu baris audit untuk jawaban bahaya |
-| Tampilan | 13 halaman pada 5 lebar layar, dan bilah atas pada 185 lebar layar, tanpa galat |
+| Dampak tindakan server | 246 pemeriksaan, semuanya sama dengan hasil sebelum perbaikan temuan audit |
+| Tampilan | Sensor lama, jam sensor salah, sensor kosong, dan foto berbahaya di desktop dan HP, tanpa galat. Peringatan sensor diperiksa dalam 7 bahasa di HP |
+| Tampilan, sebelum perbaikan temuan audit (`ec00256`) | 13 halaman pada 5 lebar layar, dan bilah atas pada 185 lebar layar, tanpa galat |
 
 ### Kegunaan jawaban
 
