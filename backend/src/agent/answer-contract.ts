@@ -55,7 +55,7 @@ export class Catalogue {
   addManual(hits: Hit[] = [], searched = false) { return hits.map((hit) => this.add('manual', hit.citation, { hit, pump_id: null, searched })); }
   hits(ids: Iterable<string> = this.evidence.keys()) { return [...ids].flatMap((id) => this.evidence.get(id)?.hit ?? []); }
   /** Isi manual dibaca AI untuk menilai relevansinya; yang tampil ke pengguna tetap ditentukan server. */
-  menu(ids: Iterable<string> = this.evidence.keys()) { return [...ids].map((id) => { const { hit, text } = this.evidence.get(id)!; return hit ? { id, judul: hit.heading, sumber: hit.citation, isi: hit.text } : { id, isi: text }; }); }
+  menu(ids: Iterable<string> = this.evidence.keys()) { return [...ids].map((id) => { const { hit, text } = this.evidence.get(id)!; return hit ? { id, judul: hit.heading, sumber: hit.citation, isi: hit.upload_id ? hit.text.slice(0, 2500) : hit.text } : { id, isi: text }; }); }
 }
 
 export type Rejection = 'bukan_objek' | 'kolom_asing' | 'hasil_tidak_dikenal' | 'bentuk_salah' | 'id_asing' | 'terlalu_banyak' | 'ganda' | 'unit_lain' | 'belum_diklasifikasi' | 'tanpa_gambar' | 'kosong' | 'tidak_memilih';

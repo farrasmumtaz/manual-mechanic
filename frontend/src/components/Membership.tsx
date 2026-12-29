@@ -33,7 +33,7 @@ function Current({ data }: { data: MembershipSummary }) {
       {usage.aiSessions !== null ? <Usage label="Sesi AI bulan ini" count={usage.aiSessions} limit={limits.aiSessions} />
         : <div><dt>Sesi AI bulan ini</dt><dd>{limits.aiSessions === null ? 'Belum dihitung' : `Belum dihitung, jatah ${limits.aiSessions} sesi`}</dd></div>}
     </dl>
-    {!data.enforced && <p className="sub">Batas paket baru ditampilkan, belum diterapkan.</p>}
+    {!data.enforced && <p className="sub">Baru jatah manual yang diterapkan. Batas lain masih ditampilkan saja.</p>}
   </section>;
 }
 

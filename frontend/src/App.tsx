@@ -350,7 +350,7 @@ function Workspace({
       {tab === 'tim' && !demoSession && <TeamManagement role={role} />}
       {tab === 'paket' && !demoSession && <Membership role={role} planId={planId} onPlan={(id) => navigate('paket', id ?? undefined)} />}
       {tab === 'hilang' && <NotFound onHome={() => go('tugas')} />}
-      {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} />}
+      {tab === 'pengetahuan' && <KnowledgeBase demo={!!demoSession} role={role} pumps={ov?.pumps} />}
       {tab === 'performance' && (canSupervise(role) && !demoSession
         ? <PerformanceLab />
         : <div className="page"><p className="notice warn" role="status">Performance Lab hanya tersedia untuk owner atau supervisor di luar sesi demo.</p></div>)}

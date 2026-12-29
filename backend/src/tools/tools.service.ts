@@ -10,6 +10,7 @@ import { trustedHistorySql } from '../agent/history-trust';
 import { randomUUID } from 'node:crypto';
 import type { MachineView } from '../agent/answer-contract';
 import { clarifyingQuestion, multipleFaults, nextStep, rank } from '../agent/decision.policy';
+import { ManualsService } from '../manuals/manuals.service';
 import { explainAssessment, predictionProvenance } from '../ml/explanation';
 import { Analysis, MlService } from '../ml/ml.service';
 import { ProcurementService } from '../procurement/procurement.service';
@@ -19,6 +20,7 @@ import { SimService } from '../sim/sim.service';
 import { assignmentRequirements, technicianReason, unassignedReason } from './technician-assignment';
 
 const S = { type: 'STRING' }, I = { type: 'INTEGER' }, B = { type: 'BOOLEAN' }, N = { type: 'NUMBER' };
+interface ProductManual { title: string; notice: string; sections: string[]; results: Hit[] }
 /** Batas tulis terakhir. Keyakinan model, argumen tool, atau ucapan LLM tidak pernah menggantikan keputusan supervisor yang tersimpan. */
 const needsApproval = () => ({ error: 'Tindakan ini membutuhkan persetujuan supervisor.', requires_approval: true as const });
 const obj = (properties: any, required: string[]) => ({ type: 'OBJECT', properties, required });
@@ -60,6 +62,7 @@ export class ToolsService {
     private sim: SimService,
     private rag: RagService,
     @Optional() private procurement?: ProcurementService,
+    @Optional() private manuals?: ManualsService,
   ) {}
   async refreshKnowledge() { await this.rag.build(); }
 
@@ -315,7 +318,19 @@ export class ToolsService {
    * Referensi baca-saja dari manual pabrikan yang produk atau mereknya disebut pengguna (contoh: HAB, PGH, Rexroth).
    * Sengaja bukan tool dan terpisah dari search_manual: hasilnya tidak pernah menjadi dasar diagnosis atau work order.
    */
-  async productManual(mention: string, query = mention, k = 3): Promise<{ title: string; notice: string; sections: string[]; results: Hit[] } | null> {
+  async productManual(mention: string, query = mention, k = 3): Promise<ProductManual | null> {
+    const [own, builtIn] = [await this.manuals?.mentioned(mention, query, k) ?? [], await this.builtInManual(mention, query, k)];
+    if (!own.length) return builtIn;
+    const title = [...new Set(own.map((hit) => hit.source))].join('; ') + (builtIn ? `; ${builtIn.title}` : '');
+    return { title, notice: `Khusus ${title}. Belum tentu cocok dengan unit Anda: cocokkan tipe pada pelat unit dan ikuti manual resmi pabrikan.`, sections: builtIn?.sections ?? [], results: [...own, ...builtIn?.results ?? []].slice(0, k) };
+  }
+
+  /** Manual unggahan yang dikaitkan dengan mesin ini. Hanya untuk dirujuk di chat, tidak pernah menjadi bukti diagnosis. */
+  async unitManuals(pumpId: string, query: string, k = 3): Promise<Hit[]> {
+    return await this.manuals?.forPump(pumpId, query, k) ?? [];
+  }
+
+  private async builtInManual(mention: string, query: string, k: number): Promise<ProductManual | null> {
     const named = (word: string) => new RegExp(`\\b${word}(?![a-z])`, 'i').test(mention);
     const documents = (await this.rag.listKnowledgeDocuments()).filter((doc) => doc.scope === 'specific').map((doc) => ({
       ...doc, codes: [/\b([A-Z]{3,})(?:\.*-| )\d+X\b/.exec(doc.title)?.[1] ?? '', ...doc.product_names].filter(Boolean), brand: (doc.manufacturer ?? '').split(/\s+/).filter((word) => word.length > 3),

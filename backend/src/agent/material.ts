@@ -17,8 +17,8 @@ export const passageKey = (hit: Pick<Hit, 'source' | 'locator'>) => `${hit.sourc
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
 /** Label gugur bila isi bagiannya berubah atau peninjaunya tidak tercatat. */
-export function reviewOf(hit: Pick<Hit, 'source' | 'locator' | 'text'>): ReviewLabel | 'belum_ditinjau' {
-  const review = PASSAGE_REVIEWS[passageKey(hit)];
+export function reviewOf(hit: Pick<Hit, 'source' | 'locator' | 'text' | 'upload_id' | 'page_review'>): ReviewLabel | 'belum_ditinjau' {
+  const review = hit.upload_id ? hit.page_review : PASSAGE_REVIEWS[passageKey(hit)];
   return review && review.sha256 === textHash(hit.text) && review.reviewer.trim() && isDate(review.reviewed_at) ? review.label : 'belum_ditinjau';
 }
 /** Pagar teks tetap dipasang di sini sebagai lapisan tambahan: label yang salah tidak langsung menampilkan perintah. */

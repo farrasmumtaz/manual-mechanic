@@ -245,9 +245,25 @@ export const api = {
   knowledgeDocuments: (signal?: AbortSignal) => req<KnowledgeDocumentSummary[]>('/knowledge/documents', { signal }),
   knowledgeSearch: (body: KnowledgeExploreRequest) => post<KnowledgeExploreResponse>('/knowledge/search', body),
   knowledgeAsk: (body: KnowledgeExploreRequest) => post<KnowledgeAskResponse>('/knowledge/ask', body),
+  uploadedManuals: (signal?: AbortSignal) => req<UploadedManualList>('/manuals', { signal }),
+  uploadManual: (body: ManualUploadRequest) => post<{ id: string }>('/manuals', body),
+  manualPages: (id: string, after: number) => req<{ pages: ManualPage[]; more: boolean }>(`/manuals/${encodeURIComponent(id)}/pages?after=${after}`),
+  reviewManualPage: (id: string, page: number, show: boolean) => post(`/manuals/${encodeURIComponent(id)}/pages/${page}/review`, { show }),
+  activateManual: (id: string) => post(`/manuals/${encodeURIComponent(id)}/activate`),
+  deleteManual: (id: string) => post(`/manuals/${encodeURIComponent(id)}/delete`),
 };
 
+/** GET /manuals, see backend/src/manuals/. `ready: false` means the database has no table for it yet. */
+export interface UploadedManualList { ready: boolean; limit: number; manuals: UploadedManual[] }
+export interface UploadedManual { id: string; title: string; manufacturer: string; model: string; pump_id: string | null; activated_at: string | null; text_pages: number; shown_pages: number }
+export interface ManualPage { page: number; text: string; shown: boolean }
+export interface ManualUploadRequest {
+  title: string; manufacturer: string; model: string; series?: string; document_number?: string; revision?: string; pump_id?: string;
+  file_name: string; source_sha256: string; page_count: number; pages: { page: number; text: string }[];
+}
+
 export interface KnowledgeDocumentSummary {
+  uploaded?: true;
   file: string;
   title: string;
   scope: 'general' | 'specific';
