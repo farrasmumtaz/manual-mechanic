@@ -6,12 +6,13 @@ import Dashboard from '../src/components/Dashboard';
 import ExplodedCalloutOverlay from '../src/components/ExplodedCalloutOverlay';
 import SensorDetailPanel from '../src/components/SensorDetailPanel';
 import UnitInspector from '../src/components/UnitInspector';
+import { MachineLabelContent } from '../src/components/MachineLabel';
 import { freshnessOf } from '../src/components/ui';
 import { setLanguage } from '../src/i18n/language';
 import { queryClient } from '../src/queryClient';
 import { SENSORS_3D } from '../src/scene/hydraulicConfig';
 import { useHydraulicMlData } from '../src/scene/useHydraulicMlData';
-import type { Overview, PumpStatus, ReadingsResp } from '../src/types';
+import type { Overview, Pump, PumpStatus, ReadingsResp } from '../src/types';
 
 const OLD = 'data sensor kedaluwarsa (terakhir 2 jam lalu)', FUTURE = 'waktu pencatatan sensor tidak valid';
 const stale = (stale_reason: string): PumpStatus => ({ state: 'tidak ada data', stale: true, stale_reason });
@@ -57,6 +58,15 @@ describe('data that is not the condition now', () => {
     await screen.findByLabelText('Bacaan terakhir Pump-01');
     expect(container.querySelector('.hero-readout-note')!.textContent).toContain(reason);
     expect(container.querySelector('.inspector-note')!.textContent).toContain(`${reason}.`);
+  });
+
+  it.each([[OLD, 'Data kedaluwarsa', 'Data lama'], [FUTURE, 'Data tidak valid', 'Data tidak valid']])('names the same state in the page title and on the map (%s)', async (reason, name, short) => {
+    const status = stale(reason);
+    vi.spyOn(api, 'readings').mockResolvedValue(readings(status)); vi.spyOn(api, 'components').mockResolvedValue([]); vi.spyOn(api, 'workOrders').mockResolvedValue([]);
+    const { container } = render(<><Dashboard ov={overview(status)} canManage={false} selected="Pump-01" onSelect={vi.fn()} onOpenCase={vi.fn()} flash={vi.fn()} refresh={vi.fn()} /><MachineLabelContent pump={pump(status) as Pump} hovered={false} active={false} dimmed={false} onSelect={vi.fn()} /></>);
+    await screen.findByText('Data sensor');
+    expect(container.querySelector('.page-head .badge')!.textContent).toContain(name);
+    expect(screen.getByRole('button', { name: `Pump-01, ${name}` }).textContent).toContain(short);
   });
 
   it('says why beside the sensor chart of the machine page', async () => {

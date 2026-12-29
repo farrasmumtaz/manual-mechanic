@@ -103,7 +103,7 @@ export default function Dashboard({ ov, canManage, selected, onSelect, onOpenCas
   return (
     <div className="page machine-page">
       {back}
-      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} simulated={pump.is_demo} /></div>
+      <div className="page-head"><div><h1 ref={heading} tabIndex={-1}><span className="plate">{pump.id}</span> {pump.name}</h1><p>{pump.location}, model {pump.model}</p></div><StateBadge state={pump.status.state} stale={pump.status.stale} staleReason={pump.status.stale_reason} danger={!!pump.danger_case} simulated={pump.is_demo} /></div>
 
       <section className={`card card-b machine-answer${abnormal || pump.open_case || pump.danger_case ? ' is-active' : ''}`} aria-labelledby="machine-answer">
         <h2 id="machine-answer">{title}</h2>
