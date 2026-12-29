@@ -2,6 +2,8 @@ import { useRef, useState, type FormEvent } from 'react';
 import { api, type KnowledgeAskResponse, type KnowledgeDocumentSummary, type KnowledgeHit } from '../api';
 import { useAction } from '../useAction';
 import { RequestState, usePolling } from '../usePolling';
+import { canSupervise, type Pump, type Role } from '../types';
+import ManualUploads from './ManualUploads';
 import { Empty } from './ui';
 import { translate } from '../i18n/translate';
 import { translateReply } from '../chatReply';
@@ -44,7 +46,7 @@ function DocumentRow({ doc, onSearch }: { doc: KnowledgeDocumentSummary; onSearc
   </details></li>;
 }
 
-export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
+export default function KnowledgeBase({ demo = false, role = 'teknisi', pumps = [] }: { demo?: boolean; role?: Role; pumps?: Pick<Pump, 'id' | 'name'>[] }) {
   const library = usePolling(api.knowledgeDocuments, 300000, true, ['knowledge-documents'], 300000);
   const docs = library.data ?? [];
   const [query, setQuery] = useState('');
@@ -117,14 +119,16 @@ export default function KnowledgeBase({ demo = false }: { demo?: boolean }) {
       </> : !answer && <p>{filtered ? 'Coba cari di semua dokumen, atau pakai kata lain.' : 'Coba kata yang lebih umum, misalnya nama bagian mesinnya.'}</p>}
     </section>}</div>
 
+    {!demo && canSupervise(role) && <ManualUploads pumps={pumps} onChanged={() => void library.refresh()} />}
+
     <section aria-labelledby="knowledge-library-title">
       <h2 id="knowledge-library-title" className="knowledge-library-title">Semua dokumen</h2>
       {(library.error || !library.data) && <RequestState {...library} retry={library.refresh} showUpdated={false} />}
       {library.data && (!docs.length ? <Empty>Belum ada dokumen.</Empty> : <div className="knowledge-library">
-        {([['Panduan perawatan', 'general'], ['Manual pabrikan', 'specific']] as const).map(([title, scope]) => {
-          const list = docs.filter((d) => d.scope === scope);
-          return list.length > 0 && <div key={scope} className="card card-b"><h3>{title}</h3>
-            <ul className="doc-list">{list.map((d) => <DocumentRow key={d.file} doc={d} onSearch={d.document_number && !demo ? () => searchIn(d.document_number!) : undefined} />)}</ul></div>;
+        {([['Panduan perawatan', (d) => d.scope === 'general'], ['Manual pabrikan', (d) => d.scope === 'specific' && !d.uploaded], ['Manual unggahan', (d) => !!d.uploaded]] as [string, (d: KnowledgeDocumentSummary) => boolean][]).map(([title, belongs]) => {
+          const list = docs.filter(belongs);
+          return list.length > 0 && <div key={title} className="card card-b"><h3>{title}</h3>
+            <ul className="doc-list">{list.map((d) => <DocumentRow key={`${d.file}-${d.source_sha256}`} doc={d} onSearch={d.document_number && !demo ? () => searchIn(d.document_number!) : undefined} />)}</ul></div>;
         })}
       </div>)}
     </section>

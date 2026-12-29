@@ -3,6 +3,7 @@ import { Hit, KnowledgeExploreFilters, MIN_EVIDENCE_SCORE, RagService } from '..
 import { ScientificMetadata } from '../rag/scientific-pilot';
 import { Catalogue, checkChoice, composeAnswer, menuText, SUBMIT, SUBMIT_SPEC, type AnswerLevel } from '../agent/answer-contract';
 import { publicHit } from '../agent/material';
+import { ManualsService } from '../manuals/manuals.service';
 import { ModelGatewayService } from '../llm/model-gateway.service';
 
 export interface KnowledgeAskResult {
@@ -37,22 +38,31 @@ const SAFETY_NOTICE =
 export class KnowledgeService {
   private readonly gateway: ModelGatewayService;
 
-  constructor(private readonly rag: RagService, @Optional() gateway?: ModelGatewayService) {
+  constructor(private readonly rag: RagService, @Optional() gateway?: ModelGatewayService, @Optional() private readonly manuals?: ManualsService) {
     this.gateway = gateway ?? new ModelGatewayService();
   }
 
-  getLibrary() {
-    return this.rag.listKnowledgeDocuments();
+  async getLibrary() {
+    return [...await this.rag.listKnowledgeDocuments(), ...await this.manuals?.documents() ?? []];
+  }
+
+  /** Manual bawaan dan unggahan dicari terpisah, lalu diurutkan bersama. */
+  private async explore(query: string, filters: KnowledgeExploreFilters) {
+    const found = await this.rag.exploreKnowledge(query, filters);
+    const own = await this.manuals?.explore(query, filters) ?? [];
+    if (!own.length) return found;
+    const k = Math.min(10, Math.max(1, Number(filters.k) || 5));
+    return { ...found, hits: [...found.hits, ...own].sort((a, b) => b.score - a.score).slice(0, k) };
   }
 
   async search(query: string, filters: KnowledgeExploreFilters = {}) {
-    const found = await this.rag.exploreKnowledge(query, filters);
+    const found = await this.explore(query, filters);
     return { ...found, hits: found.hits.map(publicHit) };
   }
 
   async ask(query: string, filters: KnowledgeExploreFilters = {}): Promise<KnowledgeAskResult> {
     const cleanQuery = typeof query === 'string' ? query.trim() : '';
-    const explored = await this.rag.exploreKnowledge(cleanQuery, filters);
+    const explored = await this.explore(cleanQuery, filters);
     const hits = explored.hits;
 
     if (!cleanQuery || !hits.length || hits[0].score < MIN_EVIDENCE_SCORE) {

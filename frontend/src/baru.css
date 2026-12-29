@@ -229,6 +229,15 @@
 .knowledge-hits > li:first-child { border-top: 0; }
 .knowledge-hits h3 { margin-bottom: 2px; }
 .knowledge-hits p:last-child { margin-bottom: 0; }
+.manual-uploads { margin-top: 28px; }
+.manual-uploads-head { justify-content: space-between; align-items: flex-start; }
+.manual-pages { list-style: none; margin: 16px 0; padding: 0; }
+.manual-pages > li { padding: 14px 0; border-top: 1px solid var(--border); }
+.manual-pages > li > .row { justify-content: space-between; }
+.manual-pages h3 { margin: 0; font-size: 1rem; }
+.manual-pages pre { max-height: 240px; margin: 8px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); font: inherit; font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.manual-show { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.manual-show input { width: 20px; height: 20px; }
 .knowledge-library-title { margin: 32px 0 12px !important; font-size: 1.2rem !important; }
 .knowledge-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .doc-list, .doc-sections { list-style: none; margin: 0; padding: 0; }

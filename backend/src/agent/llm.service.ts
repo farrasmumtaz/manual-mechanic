@@ -308,6 +308,12 @@ export class LlmService {
     } catch { return { hits: [], notice: '' }; }
   }
 
+  /** Manual unggahan untuk mesin yang dibahas: hanya pilihan rujukan, tidak dicatat sebagai bukti pemeriksaan. */
+  private async unitManuals(pumpId: string, question: string): Promise<Hit[]> {
+    if (typeof this.tools.unitManuals !== 'function') return [];
+    try { return await this.tools.unitManuals(pumpId, spokenToManualQuery(question)); } catch { return []; }
+  }
+
   /** Argumen AI yang boleh sampai ke tool, dan yang boleh dicatat. Nilai yang tidak dikenal ditolak tanpa disalin. */
   private async toolArgs(name: string, raw: Record<string, unknown>, state: LlmCaseState, readOnly: boolean, caseId: string, seen: string): Promise<{ args: Record<string, unknown>; logged: Record<string, unknown> } | { error: string }> {
     if (!TOOL_SPECS.some(([known]) => known === name)) return { error: 'Tool tidak dikenal.' };
@@ -384,6 +390,7 @@ export class LlmService {
     while (messages.length && messages[0].role !== 'user') messages.shift();
     const { hits, notice } = state.pump_id || image ? { hits: [], notice: '' } : await this.passagesFor(task);
     catalogue.addManual(hits);
+    if (state.pump_id && !image) catalogue.addManual(await this.unitManuals(state.pump_id, task), true);
     if (PROCEDURES.length && state.pump_id) {
       const installed = await this.db.client.assetComponent.findMany({ where: { pump_id: state.pump_id } });
       for (const item of PROCEDURES) if (installed.some((component) => procedureApplies(item, component))) catalogue.procedures.set(item.id, item);
@@ -537,7 +544,8 @@ export class LlmService {
       state.investigation_outcome = { schema_version: '1.0', status, source_tools: [...observedTools] };
     }
     /** Stok, unit, dan kasus berubah terus; hanya pilihan kartu dan manual yang boleh dipakai ulang. */
-    const reusable = !!choice && [...attempted].every((name) => name === 'search_manual') && choice.kartu.length + choice.bukti.length > 0;
+    // Manual unggahan tidak boleh terbawa ke sesi demo lewat jawaban yang dipakai ulang.
+    const reusable = !!choice && !catalogue.hits().some((hit) => hit.upload_id) && [...attempted].every((name) => name === 'search_manual') && choice.kartu.length + choice.bukti.length > 0;
     return { answer, needs: needsApproval, escalated, sensorBlocked, escalationFailed, actions, reusable };
   }
 

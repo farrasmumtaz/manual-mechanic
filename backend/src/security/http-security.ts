@@ -53,8 +53,9 @@ export function configureHttpSecurity(app: INestApplication, options: { origins?
   app.enableCors({ origin: [...origins], credentials: true, allowedHeaders: ['content-type', 'x-role', 'x-mm-client'], exposedHeaders: ['X-Request-Id', 'Retry-After', 'RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'], methods: ['GET', 'HEAD', 'POST', 'OPTIONS'], maxAge: 600 });
   const standardJson = json({ limit: '128kb', strict: true, inflate: false });
   const chatJson = json({ limit: '3mb', strict: true, inflate: false });
+  const manualJson = json({ limit: '4mb', strict: true, inflate: false });
   app.use((req: Request, res: Response, next: NextFunction) => {
-    const parser = req.method === 'POST' && /^\/api\/chat\/?$/.test(req.path) ? chatJson : standardJson;
+    const parser = req.method !== 'POST' ? standardJson : /^\/api\/chat\/?$/.test(req.path) ? chatJson : /^\/api\/manuals\/?$/.test(req.path) ? manualJson : standardJson;
     parser(req, res, next);
   });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true, forbidUnknownValues: true, validationError: { target: false, value: false } }));

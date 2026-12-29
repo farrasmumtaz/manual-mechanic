@@ -36,6 +36,9 @@ export interface Hit {
   document?: Omit<ManualMetadata, 'applicability'>;
   location?: CitationLocation;
   scientific?: ScientificMetadata;
+  /** Hanya untuk halaman manual unggahan (src/manuals). Tinjauannya tersimpan di database, bukan di PASSAGE_REVIEWS. */
+  upload_id?: string;
+  page_review?: { label: 'informasional'; sha256: string; reviewer: string; reviewed_at: string } | null;
 }
 type CitationLocation = { section?: string; pdf_page?: number; printed_page?: string };
 interface ManualMetadata {
@@ -85,6 +88,7 @@ export interface KnowledgeDocumentSummary {
   applicability: NonNullable<ManualMetadata['applicability']>;
   chunk_count: number;
   sections: { section: string; heading: string; pdf_page?: number; printed_page?: string }[];
+  uploaded?: true;
 }
 export interface ManualComponent {
   id: string;

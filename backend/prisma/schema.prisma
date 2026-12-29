@@ -36,6 +36,7 @@ model Pump {
   components AssetComponent[]
   verifications TechnicalVerification[]
   purchaseOrders PurchaseOrder[]
+  uploadedManuals UploadedManual[]
   @@map("pumps")
 }
 
@@ -574,4 +575,39 @@ model DemoSession {
   last_active_at DateTime @default(now())
   @@index([expires_at])
   @@map("demo_sessions")
+}
+
+/// Manual unggahan pelanggan. Indeks pencarian teksnya (GIN) hanya ada di migration.
+model UploadedManual {
+  id String @id
+  title String
+  manufacturer String
+  model String
+  series String?
+  document_number String?
+  revision String?
+  pump_id String?
+  file_name String
+  source_sha256 String @unique
+  page_count Int
+  uploaded_by String
+  uploaded_at DateTime @default(now())
+  activated_by String?
+  activated_at DateTime?
+  pump Pump? @relation(fields: [pump_id], references: [id], onDelete: SetNull)
+  pages UploadedManualPage[]
+  @@index([pump_id])
+  @@map("uploaded_manuals")
+}
+
+model UploadedManualPage {
+  manual_id String
+  page Int
+  text String
+  reviewed_by String?
+  reviewed_at DateTime?
+  reviewed_sha256 String?
+  manual UploadedManual @relation(fields: [manual_id], references: [id], onDelete: Cascade)
+  @@id([manual_id, page])
+  @@map("uploaded_manual_pages")
 }
