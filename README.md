@@ -50,14 +50,14 @@ Aturan ini diperiksa di backend, jadi tetap berlaku walaupun usulannya datang da
 
 Setiap pengunjung mendapat ruang demo sendiri yang terpisah dari data operasional dan pengunjung lain.
 
-1. Di halaman masuk, klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo**. Tutup kotak sambutan dengan **Mulai bekerja**.
+1. Di halaman masuk, klik **Coba demo**, pilih **Katup rusak, stok habis**, lalu **Mulai demo**. Tutup kotak sambutan dengan **Mulai bekerja**.
 2. Sebagai **Teknisi**, klik **Periksa kebutuhan suku cadang**. Pilih **Perlu ganti suku cadang**, isi temuan Anda, lalu klik **Simpan dan cek stok**.
 3. Pilih salah satu supplier dan klik **Ajukan pembelian**.
 4. Di bilah demo, ubah **Coba sebagai** menjadi **Supervisor**. Buka pembelian tadi dan klik **Setujui pembelian**, lalu **Kirim pesanan ke supplier**.
 5. Klik **Catat barang diterima**. Stok gudang bertambah pada langkah ini.
 6. Untuk melihat kerja agen, buka **Tanya asisten** dan ketik `Analisis Pump-03`. Karena risikonya tinggi, agen menunggu keputusan supervisor.
 
-Lima keadaan lain juga tersedia: stok masih cukup, data sensor bermasalah, suku cadang belum diketahui, penawaran kedaluwarsa, dan pemberitahuan gagal terkirim. **Ulangi demo** mengembalikan keadaan awal, maksimal 10 kali per sesi.
+Enam keadaan lain juga tersedia: pompa bocor dengan stok tersedia, selang bocor yang menyemburkan oli, sensor mati, suku cadang belum pasti, penawaran kedaluwarsa, dan pesan ke supplier yang gagal. Untuk mencoba perintah kerja sampai selesai, pilih **Pompa bocor, stok ada**: demonya dimulai sebagai **Supervisor** yang memilih teknisi, lalu ubah **Coba sebagai** menjadi **Teknisi** untuk menyelesaikannya. **Ulangi demo** mengembalikan keadaan awal, maksimal 10 kali per sesi.
 
 ## Akun demo
 
@@ -65,8 +65,8 @@ Tidak ada username atau password yang perlu diisi. **Coba demo** langsung member
 
 | Peran | Yang bisa dicoba |
 | --- | --- |
-| Teknisi | Memeriksa mesin, bertanya ke asisten, memastikan suku cadang, mengajukan pembelian |
-| Supervisor | Menugaskan teknisi, menyetujui atau menolak pembelian |
+| Teknisi | Memeriksa mesin, bertanya ke asisten, memastikan suku cadang, mengajukan pembelian, menyelesaikan perintah kerja |
+| Supervisor | Menugaskan atau mengganti teknisi, menutup laporan bahaya, menyetujui atau menolak pembelian |
 | Pengadaan | Mengirim pesanan yang sudah disetujui dan mencatat barang diterima |
 
 ## Teknologi

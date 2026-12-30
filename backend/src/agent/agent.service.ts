@@ -27,7 +27,8 @@ import { adviceFor, assessDanger, canonical, DANGER, DANGER_UNIT, type DangerAss
 import { applyEvidence, type Area, HEAT_QUESTION, HEAT_SAFETY, heatTurn, readObservations, reportsSymptom, weighHypotheses } from './observation';
 import { OBSERVATIONS, publicHit, showPassages } from './material';
 import { NAME_UNIT, NOTE } from './answer-contract';
-import { demoSessionId } from '../demo-scope';
+import { demoSessionId, shelfStock } from '../demo-scope';
+import { demoStockChange } from '../procurement/visible-inventory';
 import { MultiAgentOrchestrator } from './multi-agent/multi-agent.orchestrator';
 import type { MultiAgentInput, MultiAgentRunResult } from './multi-agent/types';
 
@@ -1072,12 +1073,16 @@ export class AgentService {
     actor?: { userId: string; role: Role },
     v2Meta?: { partUsed?: string; partInstalled?: boolean; postCheckResult?: string; verifiedForRag?: boolean },
   ) {
+    // Di sesi demo, stok, kesediaan teknisi, dan pembacaan sensor asli tidak boleh ikut berubah.
+    const demo = demoSessionId();
     const result = await this.db.transaction(async () => {
       await this.db.q('SELECT p.id FROM pumps p JOIN work_orders w ON w.pump_id=p.id WHERE w.id=$1 FOR UPDATE OF p', [woId]);
       await this.db.q('SELECT id FROM work_orders WHERE id=$1 FOR UPDATE', [woId]);
       const wo = await this.db.one('SELECT * FROM work_orders WHERE id=$1', [woId]);
-      if (!wo) return { error: 'work order tidak ditemukan' };
-      if (actor && !canSupervise(actor.role)) {
+      if (!wo || ((wo as any).demo_session_id ?? null) !== demo) return { error: 'work order tidak ditemukan' };
+      if (demo && actor && !canSupervise(actor.role)) {
+        if (actor.role !== 'teknisi' || !wo.technician_id) throw new ForbiddenException('Pekerjaan ini belum ditugaskan ke teknisi.');
+      } else if (actor && !canSupervise(actor.role)) {
         const technician = await this.db.client.technician.findFirst({ where: { id: wo.technician_id ?? '__unassigned__', userId: actor.userId, user: { active: true, role: 'teknisi' } } });
         if (!technician) throw new ForbiddenException('Anda hanya dapat menyelesaikan pekerjaan yang ditugaskan kepada akun Anda.');
       }
@@ -1087,7 +1092,7 @@ export class AgentService {
         where: { id: componentId }, select: { ml_target: true, pump_id: true },
       }) : null;
       const fault = wo.pump_id && this.sim.state?.[wo.pump_id]?.fault;
-      const canRecover = !!wo.pump_id && (!componentId || (instance?.pump_id === wo.pump_id && !!instance.ml_target && (!fault || instance.ml_target === fault)));
+      const canRecover = !demo && !!wo.pump_id && (!componentId || (instance?.pump_id === wo.pump_id && !!instance.ml_target && (!fault || instance.ml_target === fault)));
       if (wo.status === 'selesai') {
         if (!canRecover || !wo.closed_at) return { error: 'work order sudah selesai' };
         const latest = await this.db.one<{ ts: number }>('SELECT ts FROM sensor_readings WHERE pump_id=$1 ORDER BY id DESC LIMIT 1', [wo.pump_id]);
@@ -1127,6 +1132,10 @@ export class AgentService {
       const closed = await this.db.one<{ id: string }>("UPDATE work_orders SET status='selesai', closed_at=$1, part_consumed_qty=$3 WHERE id=$2 AND status NOT IN ('selesai','dibatalkan') RETURNING id", [now(), woId, usage.parts.reduce((sum, item) => sum + item.qty, 0)]);
       if (!closed) return { error: 'work order sudah selesai atau dibatalkan' };
       for (const item of usage.parts) {
+        if (demo) {
+          if (!item.reserved) await this.db.client.inventoryReservation.create({ data: { id: `wo-complete:${woId}:${item.part_id}`, actor: 'work-order', part_id: item.part_id, qty: item.qty, case_id: wo.case_id, work_order_id: woId, demo_session_id: demo, status: 'consumed', released_at: new Date() } });
+          continue;
+        }
         const balance = item.stock - item.qty;
         await this.db.client.inventory.update({ where: { part_id: item.part_id }, data: { stock: balance } });
         await this.db.client.stockMovement.create({
@@ -1139,12 +1148,12 @@ export class AgentService {
       if (notInstalled) {
         // Held for this job but never used: back on the shelf, including parts reserved from the case before the order existed.
         await this.db.client.inventoryReservation.updateMany({
-          where: { status: 'active', demo_session_id: null, OR: [{ work_order_id: woId }, ...(wo.case_id ? [{ work_order_id: null, case_id: wo.case_id }] : [])] },
+          where: { status: 'active', demo_session_id: demo, OR: [{ work_order_id: woId }, ...(wo.case_id ? [{ work_order_id: null, case_id: wo.case_id }] : [])] },
           data: { status: 'released', released_at: new Date() },
         });
       }
       await this.db.client.inventoryReservation.updateMany({ where: { id: { in: usage.reservationIds } }, data: { status: 'consumed', released_at: new Date() } });
-      if (wo.technician_id) {
+      if (!demo && wo.technician_id) {
         const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, demo_session_id: null, status: { notIn: ['selesai', 'dibatalkan'] } } });
         if (!remaining) await this.db.x('UPDATE technicians SET available=true WHERE id=$1', [wo.technician_id]);
       }
@@ -1185,7 +1194,7 @@ export class AgentService {
     if ('pending_review' in result) return result;
     if ('ok' in result && result.ok) {
       if (result.pump_id && result.recovery.length) this.sim.applyRecovery(result.pump_id, result.recovery);
-      try { await this.tools.refreshKnowledge(); }
+      if (!demo) try { await this.tools.refreshKnowledge(); }
       catch { this.log.warn(`Work order ${woId} selesai; pembaruan indeks panduan tertunda.`); }
       if (v2Meta && (v2Meta.partUsed !== undefined || v2Meta.postCheckResult !== undefined || v2Meta.verifiedForRag !== undefined)) {
         return { ok: true, work_order: woId, case_history_id: result.case_history_id, verified_for_rag: result.verified_for_rag };
@@ -1234,9 +1243,10 @@ export class AgentService {
    * Part yang dipakai saat WO ditutup: sebesar reservasi milik WO/kasusnya, atau 1 unit untuk part WO tanpa reservasi.
    * Stok yang direservasi pekerjaan lain tidak boleh ikut terpakai. Dipanggil di dalam transaksi penutupan.
    */
-  private async partUsage(woId: string, caseId: string | null, listedPart?: string): Promise<{ error: string } | { parts: { part_id: string; qty: number; stock: number }[]; reservationIds: string[] }> {
+  private async partUsage(woId: string, caseId: string | null, listedPart?: string): Promise<{ error: string } | { parts: { part_id: string; qty: number; stock: number; reserved: boolean }[]; reservationIds: string[] }> {
+    const demo = demoSessionId(), change = await demoStockChange(this.db, demo);
     const cutoff = new Date(Date.now() - CONFIG.RESERVATION_TTL_HOURS * 3600_000);
-    const live = { status: 'active', demo_session_id: null, OR: [{ work_order_id: { not: null } }, { created_at: { gte: cutoff } }] };
+    const live = { status: 'active', demo_session_id: demo, OR: [{ work_order_id: { not: null } }, { created_at: { gte: cutoff } }] };
     const own = await this.db.client.inventoryReservation.findMany({
       where: { AND: [live, { OR: [{ work_order_id: woId }, ...(caseId ? [{ work_order_id: null, case_id: caseId }] : [])] }] },
     });
@@ -1244,16 +1254,16 @@ export class AgentService {
     for (const item of own) wanted.set(item.part_id, (wanted.get(item.part_id) ?? 0) + item.qty);
     if (listedPart && !wanted.has(listedPart)) wanted.set(listedPart, 1);
     const reservationIds = own.map((item) => item.id);
-    const parts: { part_id: string; qty: number; stock: number }[] = [];
+    const parts: { part_id: string; qty: number; stock: number; reserved: boolean }[] = [];
     for (const part_id of [...wanted.keys()].sort()) {
       const qty = wanted.get(part_id)!;
       const row = await this.db.one<{ stock: number | null }>('SELECT stock FROM inventory WHERE part_id=$1 FOR UPDATE', [part_id]);
-      const stock = Number(row?.stock ?? 0);
+      const stock = shelfStock({ part_id, stock: row?.stock ?? 0 }) + (change.get(part_id) ?? 0);
       if (stock < 1) return { error: 'Stok part WO kosong. Tambahkan stok sebelum menyelesaikan pekerjaan.' };
       const others = await this.db.client.inventoryReservation.aggregate({ where: { AND: [live, { part_id, id: { notIn: reservationIds } }] }, _sum: { qty: true } });
       const free = stock - Number(others._sum.qty ?? 0);
       if (free < qty) return { error: `Stok ${part_id} tidak cukup: butuh ${qty}, tersedia ${Math.max(0, free)} dari ${stock} karena sisanya direservasi untuk pekerjaan lain.` };
-      parts.push({ part_id, qty, stock });
+      parts.push({ part_id, qty, stock, reserved: own.some((item) => item.part_id === part_id) });
     }
     return { parts, reservationIds };
   }

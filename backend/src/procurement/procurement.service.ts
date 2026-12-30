@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { demoSessionId, offerValidUntil, shelfStock } from '../demo-scope';
+import { demoStockChange } from './visible-inventory';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
 import { eligibleCompatibility } from './component-compatibility';
@@ -95,14 +96,6 @@ export class ProcurementService {
       _sum: { qty: true },
     });
 
-    // Demo sessions keep operational inventory untouched; demo goods receipts add to demo-scoped stock view.
-    const demoReceived = demoSessionId
-      ? await this.db.client.goodsReceiptLine.aggregate({
-          where: { spare_part_id: part.part_id, goodsReceipt: { demo_session_id: demoSessionId } },
-          _sum: { qty_received: true },
-        })
-      : { _sum: { qty_received: 0 } };
-
     // On-order quantity: lines on APPROVED or DISPATCHED POs minus already received quantities
     const openPoLines = await this.db.client.purchaseOrderLine.findMany({
       where: {
@@ -119,7 +112,8 @@ export class ProcurementService {
       return sum + Math.max(0, line.qty - rec);
     }, 0);
 
-    const physicalStock = shelfStock(part) + Number(demoReceived._sum.qty_received ?? 0);
+    // Demo sessions keep operational inventory untouched; their receipts and used parts only change the demo-scoped stock view.
+    const physicalStock = shelfStock(part) + ((await demoStockChange(this.db, demoSessionId)).get(part.part_id) ?? 0);
     const reservedStock = Number(activeRes._sum.qty ?? 0);
     const availableStock = Math.max(0, physicalStock - reservedStock);
     const sufficient = availableStock >= qty;

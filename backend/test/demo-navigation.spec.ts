@@ -28,12 +28,12 @@ describe('Demo navigation with account authentication enabled', () => {
     const a = request.agent(app.getHttpServer()), b = request.agent(app.getHttpServer());
     const first = (await a.post('/api/demo/sessions').set('x-mm-client', 'web').send({ scenario: 'normal_procurement' }).expect(201)).body;
     const second = (await b.post('/api/demo/sessions').set('x-mm-client', 'web').send({ scenario: 'stock_sufficient' }).expect(201)).body;
-    const own = await db.client.workOrder.create({ data: { id: 'WO-NAV-A', pump_id: 'Pump-03', title: 'Own demo order', status: 'terbuka', demo_session_id: first.id } });
+    const own = await db.client.workOrder.create({ data: { id: 'WO-NAV-A', pump_id: 'Pump-03', title: 'Own demo order', status: 'terbuka', technician_id: 'T-01', demo_session_id: first.id } });
     await db.client.workOrder.create({ data: { id: 'WO-NAV-B', pump_id: 'Pump-03', title: 'Other demo order', status: 'terbuka', demo_session_id: second.id } });
     for (const url of ['/api/records/work-orders?mine=true', '/api/records/work-orders?status=group:active']) {
       const result = await a.get(url).expect(200);
       expect(result.body.items.map((item: { id: string }) => item.id)).toEqual([own.id]);
-      expect(result.body.items[0].can_complete).toBe(false);
+      expect(result.body.items[0].can_complete).toBe(true);
     }
     const cases = await a.get('/api/records/cases').expect(200);
     expect(cases.body.items.map((item: { id: string }) => item.id)).toEqual([first.seeded.case_id]);

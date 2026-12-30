@@ -3,13 +3,15 @@ import { AsyncLocalStorage } from 'async_hooks';
 /** Mesin yang rusak di setiap skenario "Coba Demo". Mesin lain memakai data sensor bersama. */
 export const DEMO_PUMP = 'Pump-03';
 /** Tingkat kerusakan memakai siklus nyata dari bank UCI pada profiles.json, atau satu sensor yang mati. */
-export const DEMO_FAULTS: Record<string, { bank: string; level: string } | { dropout: string }> = {
+export const DEMO_FAULTS: Record<string, { bank: string; level: string } | { dropout: string } | { healthy: true }> = {
   normal_procurement: { bank: 'valve', level: '73' },
   stock_sufficient: { bank: 'pump', level: '1' },
   invalid_sensor: { dropout: 'VS1' },
   ambiguous_part: { bank: 'valve', level: '80' },
   offer_expired: { bank: 'valve', level: '73' },
   telegram_failure: { bank: 'valve', level: '73' },
+  // Sensor tetap normal: model tidak menilai selang, jadi kebocorannya hanya diketahui dari laporan orang.
+  burst_hose: { healthy: true },
 };
 
 /** Stok awal suku cadang yang diceritakan skenario. Isi gudang asli berubah-ubah, jadi tidak boleh menentukan jalannya demo. */
@@ -30,6 +32,8 @@ export const demoSessionId = (): string | null => demoScope()?.id ?? null;
 /** Stok di rak pada permintaan ini: angka skenario di dalam sesi demo, selain itu stok gudang asli. */
 export const shelfStock = (part: { part_id: string; stock: number | null }): number =>
   DEMO_STOCK[demoScope()?.scenario ?? '']?.[part.part_id] ?? Number(part.stock ?? 0);
+/** Hanya teknisi contoh bawaan (T-01 dan seterusnya) yang boleh terlihat di demo. Akun tim asli memakai ID acak. */
+export const isExampleTechnician = (id: string): boolean => /^T-\d+$/.test(id);
 const OFFER_DAYS = 14;
 /**
  * Masa berlaku penawaran. Tanggal katalog contoh ditulis sekali saat data awal dibuat, jadi tanpa ini semua supplier contoh

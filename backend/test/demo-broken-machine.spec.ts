@@ -28,7 +28,7 @@ describe('broken machine inside a demo session', () => {
   const start = async (scenario: string) => {
     const client = request.agent(app.getHttpServer());
     const { body } = await post(client, '/demo/sessions', { scenario }).expect(201);
-    return { client, id: body.id as string };
+    return { client, id: body.id as string, caseId: body.seeded.case_id as string };
   };
   const supervisor = (client: Client) => post(client, '/demo/sessions/role', { role: 'supervisor' }).expect(201);
   const pump03 = async (client: Client) => (await client.get('/api/overview').expect(200)).body.pumps.find((p: { id: string }) => p.id === 'Pump-03');
@@ -78,7 +78,8 @@ describe('broken machine inside a demo session', () => {
     // Supervisor dikabari lewat pesan simulasi yang hanya terlihat di sesi ini.
     const messages = (await a.client.get('/api/notifications').expect(200)).body;
     expect(messages).toEqual([expect.objectContaining({ recipient: 'supervisor', status: 'disimulasikan', case_id: diagnosed.id, message: expect.stringMatching(/^PERSETUJUAN DIPERLUKAN Pump-03: /) })]);
-    expect((await b.client.get('/api/notifications').expect(200)).body).toEqual([]);
+    // Sesi B hanya melihat pesan dari pemeriksaannya sendiri, yang dibuat saat demonya dimulai.
+    expect((await b.client.get('/api/notifications').expect(200)).body.map((m: { case_id: string }) => m.case_id)).toEqual([b.caseId]);
 
     // Hanya supervisor sesi itu sendiri yang bisa memutuskan.
     await post(a.client, `/cases/${diagnosed.id}/approve`).expect(403);

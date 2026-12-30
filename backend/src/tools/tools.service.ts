@@ -2,7 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, planAdvice, supportingHits, type MaintenancePlan, asObj, now, readingTimeValid, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
-import { demoScope, demoSessionId } from '../demo-scope';
+import { demoScope, demoSessionId, isExampleTechnician } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
 import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyzer';
 import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_HOLD, dangerPumps, DANGER_SQL, UNKNOWN_UNIT_ORDER, type Assessment, type WorkScope } from '../agent/assessment';
@@ -722,28 +722,33 @@ export class ToolsService {
   }
 
   async assignmentOptions(id: string) {
+    const demo = demoSessionId();
     const order = await this.db.client.workOrder.findUnique({ where: { id }, include: { case: true } });
-    if (!order) return { error: 'Work order tidak ditemukan.', code: 404 };
+    if (!order || order.demo_session_id !== demo) return { error: 'Work order tidak ditemukan.', code: 404 };
     if (await this.dangerHolds(order)) return { error: DANGER_HOLD, code: 409 };
     const needs = assignmentRequirements(order, order.case);
-    const technicians = await this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } });
-    const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, demo_session_id: null, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
+    const technicians = (await this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } }))
+      .filter((t) => !demo || isExampleTechnician(t.id)).map((t) => ({ ...t, available: !!demo || t.available }));
+    const activeAccount = (t: typeof technicians[number]) => !!demo || process.env.AUTH_ENABLED === 'false' || (t.user?.active === true && t.user.role === 'teknisi');
+    const active = await this.db.client.workOrder.findMany({ where: { technician_id: { not: null }, demo_session_id: demo, id: { not: id }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true } });
     const busy = new Set(active.map(item => item.technician_id));
     const candidates = technicians.map(t => {
       const current = t.id === order.technician_id;
-      const reason = current ? null : technicianReason({ ...t, busy: busy.has(t.id), accountActive: process.env.AUTH_ENABLED === 'false' || (t.user?.active === true && t.user.role === 'teknisi') }, needs);
+      const reason = current ? null : technicianReason({ ...t, busy: busy.has(t.id), accountActive: activeAccount(t) }, needs);
       return { id: t.id, name: t.name, skill: t.skill, level: t.level, current, eligible: !reason, reason };
     });
-    return { work_order_id: id, current_technician_id: order.technician_id, status: order.status, requirements: needs, reason: order.technician_id ? null : unassignedReason(technicians.map(t => ({ ...t, busy: busy.has(t.id), accountActive: process.env.AUTH_ENABLED === 'false' || (t.user?.active === true && t.user.role === 'teknisi') })), needs), technicians: candidates };
+    return { work_order_id: id, current_technician_id: order.technician_id, status: order.status, requirements: needs, reason: order.technician_id ? null : unassignedReason(technicians.map(t => ({ ...t, busy: busy.has(t.id), accountActive: activeAccount(t) })), needs), technicians: candidates };
   }
 
   async assignWorkOrder(id: string, technicianId: string | null, expectedTechnicianId: string | null, actor: string) {
+    const demo = demoSessionId();
+    if (demo && technicianId && !isExampleTechnician(technicianId)) return { error: 'Teknisi tidak ditemukan.', code: 404 };
     return this.db.transaction(async () => {
       const order = await this.db.client.workOrder.findUnique({ where: { id }, include: { case: true } });
-      if (!order) return { error: 'Work order tidak ditemukan.', code: 404 };
+      if (!order || order.demo_session_id !== demo) return { error: 'Work order tidak ditemukan.', code: 404 };
       const needs = assignmentRequirements(order, order.case);
       const result = await this.schedule_technician({ work_order_id: id, ...needs }, { technicianId, expectedTechnicianId });
-      if (result.scheduled && !('duplicate' in result && result.duplicate)) {
+      if (!demo && result.scheduled && !('duplicate' in result && result.duplicate)) {
         // Audit independent of the case FK avoids reversing the work-order/case lock order.
         await this.db.client.agentLog.create({ data: { ts: now(), step: 'manual_assignment', tool: 'schedule_technician', input: JSON.stringify({ actor, work_order_id: id, case_id: order.case_id, previous_technician_id: expectedTechnicianId }), output: JSON.stringify(result) } });
       }
@@ -767,7 +772,7 @@ export class ToolsService {
       if (!manual && !await this.caseApproved(wo.case_id)) return { ...needsApproval(), scheduled: false };
       const candidates = manual?.technicianId
         ? await this.db.q('SELECT * FROM technicians WHERE id=$1 FOR UPDATE', [manual.technicianId])
-        : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo]);
+        : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND ($4::text IS NULL OR t.id ~ '^T-[0-9]+$') AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo]);
       const technician = candidates[0];
       if (!technician) return { error: manual?.technicianId ? 'Teknisi tidak ditemukan.' : `Tidak ada teknisi ${a.senior ? 'senior ' : ''}${a.skill} yang tersedia saat ini. Perbarui pilihan atau coba lagi setelah teknisi tersedia.`, scheduled: false };
       if (!demo && process.env.AUTH_ENABLED !== 'false') {
@@ -783,7 +788,7 @@ export class ToolsService {
       const scheduled_at = wo.priority === 'tinggi' ? local : `${local.slice(0, 10)} 08:00`;
       if (!demo) await this.db.client.technician.update({ where: { id: technician.id }, data: { available: false } });
       await this.db.client.workOrder.update({ where: { id: wo.id }, data: { technician_id: technician.id, scheduled_at, status: 'terjadwal' } });
-      if (wo.technician_id && wo.technician_id !== technician.id) {
+      if (!demo && wo.technician_id && wo.technician_id !== technician.id) {
         const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, demo_session_id: null, status: { notIn: ['selesai', 'dibatalkan'] } } });
         if (!remaining) await this.db.client.technician.update({ where: { id: wo.technician_id }, data: { available: true } });
       }

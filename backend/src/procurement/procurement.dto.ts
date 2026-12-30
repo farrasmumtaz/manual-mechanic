@@ -1,3 +1,4 @@
+import type { DemoScenario } from './demo-session.service';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, IsUrl, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 
@@ -265,8 +266,8 @@ export class GoodsReceiptDto {
 }
 
 export class StartDemoSessionDto {
-  @IsIn(['normal_procurement', 'stock_sufficient', 'invalid_sensor', 'ambiguous_part', 'offer_expired', 'telegram_failure'])
-  scenario!: 'normal_procurement' | 'stock_sufficient' | 'invalid_sensor' | 'ambiguous_part' | 'offer_expired' | 'telegram_failure';
+  @IsIn(['normal_procurement', 'stock_sufficient', 'burst_hose', 'invalid_sensor', 'ambiguous_part', 'offer_expired', 'telegram_failure'])
+  scenario!: DemoScenario;
 }
 
 export class SwitchDemoRoleDto {

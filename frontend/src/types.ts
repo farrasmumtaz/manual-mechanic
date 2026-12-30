@@ -499,7 +499,7 @@ export interface PurchaseOrder {
   audit_events?: AuditEvent[];
 }
 
-export type DemoScenario = 'normal_procurement' | 'stock_sufficient' | 'invalid_sensor' | 'ambiguous_part' | 'offer_expired' | 'telegram_failure';
+export type DemoScenario = 'normal_procurement' | 'stock_sufficient' | 'burst_hose' | 'invalid_sensor' | 'ambiguous_part' | 'offer_expired' | 'telegram_failure';
 
 export interface DemoSessionInfo {
   id: string;

@@ -94,7 +94,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
     // With real accounts, the server refuses a technician who cannot sign in, so the list must know that too.
     if (!authenticated) return (await api.technicians(signal)).map((t) => ({ ...t, canSignIn: true }));
     return (await api.team(signal)).technicians.map((t) => ({ ...t, canSignIn: t.user?.active === true }));
-  }, enabled: isSup && !demo && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
+  }, enabled: isSup && c?.status === 'menunggu_persetujuan' && !!c.plan }, queryClient);
   const [text, setText] = useState('');
   const [reply, setReply] = useState('');
   const [note, setNote] = useState('');
@@ -307,7 +307,7 @@ export function CaseDetail({ id, role, labels, flash, onChanged, overview, updat
         {actionError && <p className="form-error" role="alert">{actionError}</p>}
         {open && open.length > 0 && <ul className="plain-list">{open.map(orderLine)}</ul>}
         {open?.some((o) => o.danger_hold) && <p className="notice bad" role="status">Perbaikan di mesin ini ditahan sampai laporan bahayanya ditutup. Teknisinya tidak bisa diganti dulu.</p>}
-        {isSup && !demo && open?.filter((o) => !o.danger_hold).map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
+        {isSup && open?.filter((o) => !o.danger_hold).map((o) => <button key={o.id} className={`btn big${o.technician ? '' : ' primary'}`} onClick={() => setAssigning(o.id)}>{o.technician ? `Ganti teknisi ${open.length > 1 ? o.id : ''}` : `Tugaskan teknisi ${open.length > 1 ? o.id : ''}`}</button>)}
         {supply && !['selesai', 'ditolak', 'tidak_ada_gangguan'].includes(c.status) && <button className="btn big" onClick={supply}>Siapkan suku cadang</button>}</section>;
   }
 
