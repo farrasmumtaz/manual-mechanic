@@ -21,11 +21,11 @@ export const STATE_LABEL: Record<string, string> = Object.fromEntries(Object.ent
 /** Marks readings that come from the simulator, whatever state they show. */
 export const SimulatedTag = () => <span className="source-tag is-simulated" title="Angka sensornya dari simulasi, bukan dari mesin asli.">Simulasi</span>;
 
-export const StateBadge = ({ simulated, ...status }: { state: string; stale?: boolean; danger?: boolean; simulated?: boolean }) =>
+export const StateBadge = ({ simulated, ...status }: { state: string; stale?: boolean; staleReason?: string; danger?: boolean; simulated?: boolean }) =>
   simulated ? <span className="row wrap"><SensorState {...status} /><SimulatedTag /></span> : <SensorState {...status} />;
-const SensorState = ({ state, stale, danger }: { state: string; stale?: boolean; danger?: boolean }) => {
-  if (danger) return <span className="row wrap"><Badge tone="bad" symbol="✖">Bahaya belum selesai</Badge><span className="sub">Sensor: <span>{stale ? 'Data kedaluwarsa' : STATE[state]?.[1] ?? state}</span></span></span>;
-  if (stale) return <Badge tone="stale" symbol="◇">Data kedaluwarsa</Badge>;
+const SensorState = ({ state, stale, staleReason, danger }: { state: string; stale?: boolean; staleReason?: string; danger?: boolean }) => {
+  if (danger) return <span className="row wrap"><Badge tone="bad" symbol="✖">Bahaya belum selesai</Badge><span className="sub">Sensor: <span>{stale ? staleLabel(staleReason) : STATE[state]?.[1] ?? state}</span></span></span>;
+  if (stale) return <Badge tone="stale" symbol="◇">{staleLabel(staleReason)}</Badge>;
   const [t, l, sym] = STATE[state] ?? ['info', state, '◆'];
   return <Badge tone={t} symbol={sym}>{l}</Badge>;
 };
@@ -59,6 +59,7 @@ const FRESH_LABEL: Record<Freshness, string> = { fresh: 'Data baru', stale: 'Dat
 /** A reading with a wrong clock has no age, so it is invalid and not old. */
 export const freshnessOf = (status: { stale?: boolean; stale_reason?: string; state?: string } | null | undefined): Freshness =>
   !status ? 'missing' : status.stale ? /tidak valid/.test(status.stale_reason ?? '') ? 'invalid' : 'stale' : status.state === 'sensor' || status.state === 'ml_error' ? 'invalid' : status.state === 'tidak ada data' ? 'missing' : 'fresh';
+export const staleLabel = (stale_reason?: string) => FRESH_LABEL[freshnessOf({ stale: true, stale_reason })];
 export const FreshnessTag = ({ freshness, at }: { freshness: Freshness; at?: number | null }) => (
   <span className={`fresh-tag is-${freshness}`}>{FRESH_LABEL[freshness]}{at ? <time dateTime={new Date(at * 1000).toISOString()}> · {fmtTime(at)}</time> : null}</span>
 );

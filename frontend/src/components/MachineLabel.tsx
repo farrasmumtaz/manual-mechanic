@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import type { Pump, PumpStatus } from '../types';
 import { alertState, FAULT } from '../plain';
 import './facility-overview.css';
+import { freshnessOf, staleLabel } from './ui';
 import { translate } from '../i18n/translate';
 
 type State = Pump['status']['state'];
@@ -33,8 +34,8 @@ export function MachineLabelContent({ pump, hovered, active, dimmed, onSelect, o
   // The label can disappear under the pointer, and then no leave event arrives.
   useEffect(() => () => onHover?.(false), [onHover]);
   const danger = !!pump.danger_case, state = alertState(pump), stale = !danger && pump.status.stale;
-  const stateName = danger ? 'Bahaya belum selesai' : stale ? 'Data kedaluwarsa' : STATE_LABEL[state] ?? state;
-  const shortState = danger ? 'Bahaya' : stale ? 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
+  const stateName = danger ? 'Bahaya belum selesai' : stale ? staleLabel(pump.status.stale_reason) : STATE_LABEL[state] ?? state;
+  const shortState = danger ? 'Bahaya' : stale ? freshnessOf(pump.status) === 'invalid' ? 'Data tidak valid' : 'Data lama' : SHORT_STATE[state] ?? STATE_LABEL[state];
   const mode = labelMode(state, hovered);
   const reason = danger ? 'Laporan bahaya belum selesai diperiksa' : state === 'normal' ? (pump.is_demo ? 'Normal, dari data simulasi' : 'Sensor mesin normal') : labelReason(pump.status);
   return (

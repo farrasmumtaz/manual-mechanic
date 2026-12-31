@@ -368,7 +368,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
             <div className="facility-panel-head"><h3>Mesin terpilih</h3><button className="btn sm" onClick={() => { setZoom(1); setPan([0, 0]); setSelectedItem(null); setExplosion(createInitialExplosionState()); onSelect(null); }}>Tutup</button></div>
             <strong><span className="plate">{pump.id}</span> {pump.name}</strong>
             <span className="sub">{pump.location}, model {pump.model}</span>
-            <StateBadge state={pump.status.state} stale={pump.status.stale} danger={!!pump.danger_case} simulated={pump.is_demo} />
+            <StateBadge state={pump.status.state} stale={pump.status.stale} staleReason={pump.status.stale_reason} danger={!!pump.danger_case} simulated={pump.is_demo} />
             <dl className="facility-facts"><div><dt>Dugaan sistem</dt><dd>{label && label !== 'sensor' ? FAULT[label]?.problem ?? (label === 'normal' ? 'Tidak ada gangguan' : ov.fault_labels[label] ?? label) : 'Belum tersedia'}</dd></div>{label && label !== 'sensor' && label !== 'normal' && <div><dt>Skor model (eksperimental)</dt><dd>{guess(pump.status.confidence)}</dd></div>}<div><dt>Perintah kerja berjalan</dt><dd className="num">{pump.open_work_orders}</dd></div><div><dt>Masalah terbuka</dt><dd>{pump.open_case ? <span className="plate">{pump.open_case}</span> : 'Tidak ada'}</dd></div></dl>
             {pump.status.error && <p role="status">{pump.status.error}</p>}
             {pump.status.stale_reason && <p role="status">Kondisi belum bisa dinilai: {pump.status.stale_reason}.</p>}
@@ -461,7 +461,7 @@ export default function FacilityMap({ ov, updated, freshness, demoRole = false, 
           />
         )}
 
-        <details className="facility-unit-list"><summary>Pilih dari daftar mesin</summary><div className="facility-units" aria-label="Pilih mesin pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} stale={item.status.stale} danger={!!item.danger_case} simulated={item.is_demo} /></button>)}</div></details>
+        <details className="facility-unit-list"><summary>Pilih dari daftar mesin</summary><div className="facility-units" aria-label="Pilih mesin pada peta">{ov.pumps.map((item) => <button key={item.id} className={`facility-unit ${pump?.id === item.id ? 'is-selected' : ''}`} aria-pressed={pump?.id === item.id} onClick={() => selectUnit(item.id)}><span>{item.id}</span><StateBadge state={item.status.state} stale={item.status.stale} staleReason={item.status.stale_reason} danger={!!item.danger_case} simulated={item.is_demo} /></button>)}</div></details>
       </>}
     </section>
   </div>;

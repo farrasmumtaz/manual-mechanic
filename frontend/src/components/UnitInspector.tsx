@@ -24,7 +24,7 @@ export default function UnitInspector({ ov, id, onOpenUnit, onOpenCase, onClose 
   return (
     <section className="inspector" aria-labelledby="inspector-title">
       <header className="inspector-head">
-        <StateBadge state={s.state} stale={s.stale} danger={!!pump.danger_case} simulated={pump.is_demo} />
+        <StateBadge state={s.state} stale={s.stale} staleReason={s.stale_reason} danger={!!pump.danger_case} simulated={pump.is_demo} />
         <div className="inspector-head-actions">
           <button type="button" className="round-btn" aria-label={target ? `Buka masalah ${target}` : `Buka halaman ${pump.id}`} onClick={open}><Arrow /></button>
           {onClose && <button type="button" className="round-btn" aria-label="Tutup inspektur unit" onClick={onClose}>
