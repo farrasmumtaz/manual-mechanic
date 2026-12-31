@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, ServiceUnavailableException, SetMetadata, UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import type { Request } from 'express';
-import { AuthService, canSupervise } from '../auth/auth.service';
+import { AuthService, canSupervise, type Role } from '../auth/auth.service';
+import { isExampleTechnician } from '../demo-scope';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
 import { DangerReportDto } from './danger-report.dto';
@@ -554,9 +555,11 @@ export class ApiController {
   @Post('work-orders/:id/complete')
   @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
   async complete(@Param('id') id: string, @Body() b: CompleteWorkOrderDto, @Req() req: Request) {
-    const user = this.auth.enabled ? await this.auth.current(req) : null;
-    if (this.auth.enabled && !user) throw bad('Sesi berakhir. Silakan masuk kembali.', 401);
-    const actor = user ? { userId: await this.auth.accountId(req), role: user.role } : undefined;
+    const demo = demoId(req), role = req.headers['x-role'] as Role;
+    const user = this.auth.enabled && !demo ? await this.auth.current(req) : null;
+    if (this.auth.enabled && !demo && !user) throw bad('Sesi berakhir. Silakan masuk kembali.', 401);
+    // Tiap peran demo dihitung sebagai orang berbeda, supaya aturan dua orang pada laporan bahaya tetap berlaku.
+    const actor = demo ? { userId: `demo:${demo}:${role}`, role } : user ? { userId: await this.auth.accountId(req), role: user.role } : undefined;
     return this.fail(await this.agent.completeWorkOrder(
       id,
       b.root_cause.trim(),
@@ -571,7 +574,10 @@ export class ApiController {
   inventory() { return visibleInventory(this.db); }
 
   @Get('technicians')
-  technicians() { return this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id'); }
+  async technicians(@Req() req?: Request) {
+    const rows = await this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id');
+    return demoId(req) ? rows.filter((t: any) => isExampleTechnician(t.id)).map((t: any) => ({ ...t, available: true, contact: null })) : rows;
+  }
 
   @Get('purchase-requests')
   async purchases(@Req() req?: Request) {

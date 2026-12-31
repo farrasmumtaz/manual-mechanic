@@ -35,7 +35,7 @@ Saat dicoba pada 25 Desember 2026, semua klik dan waktu tunggu di skrip ini mema
 
 ## Adegan 1: Masalah (0:00–0:20)
 
-**Aksi:** tahan halaman masuk sebentar, klik **Coba demo**, pilih **Stok gudang habis, harus membeli**, lalu **Mulai demo**.
+**Aksi:** tahan halaman masuk sebentar, klik **Coba demo**, pilih **Katup rusak, stok habis**, lalu **Mulai demo**.
 
 **Narasi:**
 > Saat mesin hidrolik pabrik bermasalah, data sensor, manual, stok, dan penawaran supplier tersebar di banyak tempat. ManualMechanic menyatukannya dengan agen AI. Semua data di video ini adalah data latihan.
@@ -77,10 +77,10 @@ Saat dicoba pada 25 Desember 2026, semua klik dan waktu tunggu di skrip ini mema
 ## Adegan 6: Keluhan teknisi (2:00–2:35)
 
 **Aksi:**
-1. Klik **Keluar demo**, pilih **Stok gudang masih cukup**, lalu **Mulai demo**.
+1. Klik **Keluar demo**, pilih **Pompa bocor, stok ada**, lalu **Mulai demo**.
 2. Buka **Tanya asisten**, ketik `Pump-03 terdengar kasar`, klik **Kirim**.
 3. Klik **Buka masalah**, tunjukkan **Penilaian bukti** dan label **Risiko sedang**.
-4. Ubah peran menjadi **Supervisor**, klik **Tugaskan teknisi**, lalu tunjukkan nomor perintah kerja dan jadwalnya.
+4. Pastikan **Coba sebagai** berisi **Supervisor**, klik **Tugaskan teknisi**, lalu tunjukkan nomor perintah kerja dan jadwalnya.
 
 **Narasi:**
 > Sekarang keadaan lain, dengan satu keluhan singkat dari teknisi. Agen mencocokkan keluhan itu dengan data sensor dan menduga ada kebocoran di dalam pompa. Keyakinan modelnya di atas delapan puluh persen, tetapi itu bukan bukti kerusakan. Jadi agen menyiapkan rencana dan menunggu. Setelah supervisor menyetujui, perintah kerja dan jadwal teknisi dibuat otomatis.

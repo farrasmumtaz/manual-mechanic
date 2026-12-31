@@ -8,17 +8,18 @@ import { DemoSessionService } from '../procurement/demo-session.service';
 const DEMO_BLOCKED_PREFIXES = ['/api/profile', '/api/technicians', '/api/auto', '/api/scenario', '/api/developer/performance'];
 /**
  * Mutations a demo session may perform. Every service behind these prefixes scopes its writes
- * by demo_session_id. Any other write (stock adjustment, work order completion or assignment,
- * team management) would touch operational data and is refused.
+ * by demo_session_id. Any other write (stock adjustment, team management) would touch operational data and is refused.
  * The agent paths are allowed because DemoScopeInterceptor keeps everything they save inside the session.
  */
 const DEMO_WRITE_PREFIXES = ['/api/demo/', '/api/verifications', '/api/procurement/', '/api/case-history/'];
-const DEMO_AGENT_PATHS = /^\/api\/(?:chat|danger-reports|diagnose|review-requests|triage|cases\/[^/]+\/(?:answer|approve|reject))$/;
+const DEMO_AGENT_PATHS = /^\/api\/(?:chat|danger-reports|diagnose|review-requests|triage|cases\/[^/]+\/(?:answer|approve|reject)|work-orders\/[^/]+\/(?:assign|complete))$/;
 const READ_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 /** Throws when a request made with a demo session would reach operational endpoints. */
 export function assertDemoRequestAllowed(req: Request): void {
   const path = (req.originalUrl || req.url || '').split('?')[0];
+  // Daftar teknisi contoh untuk dipilih supervisor; pengelolaan tim tetap tertutup.
+  if (req.method === 'GET' && path === '/api/technicians') return;
   if (DEMO_BLOCKED_PREFIXES.some((prefix) => path.startsWith(prefix))) {
     throw new ForbiddenException('Endpoint operasional tidak dapat diakses dari sesi demo.');
   }

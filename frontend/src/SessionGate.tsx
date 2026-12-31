@@ -11,13 +11,14 @@ import { writeLocation } from './location';
 import { useSessionActivity } from './useSessionActivity';
 import LanguageSelect from './components/LanguageSelect';
 
-const DEMO_SCENARIOS: Array<{ id: DemoScenario; label: string }> = [
-  { id: 'normal_procurement', label: 'Stok gudang habis, harus membeli' },
-  { id: 'stock_sufficient', label: 'Stok gudang masih cukup' },
-  { id: 'invalid_sensor', label: 'Data sensor bermasalah' },
-  { id: 'ambiguous_part', label: 'Suku cadang belum diketahui' },
-  { id: 'offer_expired', label: 'Penawaran supplier kedaluwarsa' },
-  { id: 'telegram_failure', label: 'Pemberitahuan ke supplier gagal' },
+const DEMO_SCENARIOS: Array<{ id: DemoScenario; label: string; hint: string }> = [
+  { id: 'normal_procurement', label: 'Katup rusak, stok habis', hint: 'Bandingkan supplier dan ajukan pembelian.' },
+  { id: 'stock_sufficient', label: 'Pompa bocor, stok ada', hint: 'Buat perintah kerja, pilih teknisi, lalu selesaikan.' },
+  { id: 'burst_hose', label: 'Selang bocor, oli menyembur', hint: 'Tangani laporan bahaya sampai dinyatakan aman.' },
+  { id: 'invalid_sensor', label: 'Sensor getaran mati', hint: 'Diagnosis ditahan sampai sensornya diperiksa.' },
+  { id: 'ambiguous_part', label: 'Katup bermasalah, suku cadang belum pasti', hint: 'Pembelian ditahan sampai teknisi memastikan.' },
+  { id: 'offer_expired', label: 'Katup rusak, penawaran kedaluwarsa', hint: 'Penawaran lama tidak bisa dipakai membeli.' },
+  { id: 'telegram_failure', label: 'Katup rusak, pesan ke supplier gagal', hint: 'Kirim ulang tanpa membuat pesanan ganda.' },
 ];
 
 export default function SessionGate({
@@ -331,7 +332,7 @@ export default function SessionGate({
               <legend className="sr-only">Contoh keadaan</legend>
               {DEMO_SCENARIOS.map((s) => <label key={s.id} className="auth-option">
                 <input type="radio" name="demo-scenario" value={s.id} checked={demoScenario === s.id} onChange={() => setDemoScenario(s.id)} />
-                <span>{s.label}</span>
+                <span>{s.label}<small>{s.hint}</small></span>
               </label>)}
             </fieldset>
             {error && <div className="notice bad" role="alert">{error}</div>}

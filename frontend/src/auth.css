@@ -685,6 +685,7 @@
 .auth-option input:checked::after { transform: scale(1); }
 .auth-option:has(input:checked) { border-color: var(--auth-blue); background: #eff6ff; color: #0f172a; }
 .auth-option:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--focus-ring); }
+.auth-option small { display: block; margin-top: 2px; color: var(--auth-muted); font-size: 0.8rem; }
 .auth-options:disabled .auth-option { opacity: 0.55; cursor: not-allowed; }
 
 /* Mobile-only bottom wave SVG (hidden on desktop) */

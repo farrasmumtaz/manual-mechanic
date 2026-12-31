@@ -7,6 +7,7 @@ type RecordsRequest = Request & { demoSession?: ActiveDemoSession };
 import { AuthService, canSupervise } from '../auth/auth.service';
 import { dangerPumps, isHeldRepair } from '../agent/assessment';
 import { DbService } from '../db/db.service';
+import { isExampleTechnician } from '../demo-scope';
 import type { Prisma } from '../generated/prisma/client';
 import { assignmentRequirements, unassignedReason } from '../tools/technician-assignment';
 const CASE_GROUPS: Record<string, string[]> = {
@@ -56,22 +57,25 @@ export class RecordsController {
     const where: Prisma.WorkOrderWhereInput = { demo_session_id: req.demoSession?.id ?? null, ...(query.status ? { status: query.status === 'group:active' ? { notIn: ['selesai', 'dibatalkan'] } : query.status } : {}), ...(query.unit ? { pump_id: query.unit } : {}), ...(query.priority ? { priority: query.priority } : {}) };
     if (query.technician) where.technician_id = query.technician === 'unassigned' ? null : query.technician;
     const userId = this.auth.enabled && !req.demoSession ? await this.auth.accountId(req) : null;
-    if (query.mine && !req.demoSession) { delete where.technician_id; where.technician = { userId: userId ?? '__no_account__' }; }
+    if (query.mine && req.demoSession) where.technician_id = { not: null };
+    else if (query.mine) { delete where.technician_id; where.technician = { userId: userId ?? '__no_account__' }; }
     if (query.q?.trim()) {
       const contains = { contains: query.q.trim(), mode: 'insensitive' as const };
       where.OR = [{ id: contains }, { title: contains }, { pump_id: contains }, { technician: { name: contains } }];
     }
-    const [total, items, technicians, units, active, dangers] = await Promise.all([
+    const [total, items, everyone, units, active, dangers] = await Promise.all([
       this.db.client.workOrder.count({ where }),
       this.db.client.workOrder.findMany({ where, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], skip: (query.page - 1) * query.pageSize, take: query.pageSize, include: { technician: { select: { name: true } }, case: { select: { fault: true, risk: true, status: true, state: true } } } }),
-      this.db.client.technician.findMany({ where: req.demoSession ? { id: { in: [] } } : {}, orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } }),
+      this.db.client.technician.findMany({ orderBy: { name: 'asc' }, include: { user: { select: { role: true, active: true } } } }),
       this.db.client.pump.findMany({ select: { id: true }, orderBy: { id: 'asc' } }),
       this.db.client.workOrder.findMany({ where: { demo_session_id: req.demoSession?.id ?? null, technician_id: { not: null }, status: { notIn: ['selesai', 'dibatalkan'] } }, select: { technician_id: true }, distinct: ['technician_id'] }),
       dangerPumps(this.db, req.demoSession?.id ?? null),
     ]);
-    const busy = new Set(active.map(item => item.technician_id));
-    const availability = technicians.map(t => ({ ...t, busy: busy.has(t.id), accountActive: !this.auth.enabled || (t.user?.active === true && t.user.role === 'teknisi') }));
+    const busy = new Set(active.map(item => item.technician_id)), demo = !!req.demoSession;
+    // Demo hanya mengenal teknisi contoh; nama akun asli tidak boleh ikut terkirim.
+    const technicians = everyone.filter(t => !demo || isExampleTechnician(t.id));
+    const availability = technicians.map(t => ({ ...t, available: demo || t.available, busy: busy.has(t.id), accountActive: demo || !this.auth.enabled || (t.user?.active === true && t.user.role === 'teknisi') }));
     const own = userId ? technicians.find(t => t.userId === userId)?.id : undefined;
-    return { items: items.map(({ case: current, technician, ...item }) => ({ ...item, technician: technician?.name ?? null, danger_hold: isHeldRepair(item, dangers.has(item.pump_id ?? '')), can_complete: !req.demoSession && (!this.auth.enabled || canSupervise(req.headers['x-role'] as string) || (!!own && item.technician_id === own)), assignment_reason: !item.technician_id && !['selesai', 'dibatalkan'].includes(item.status ?? '') ? unassignedReason(availability, assignmentRequirements(item, current)) : null })), total, page: query.page, pageSize: query.pageSize, technicians: technicians.map(({ id, name }) => ({ id, name })), units: units.map((item) => item.id) };
+    return { items: items.map(({ case: current, technician, ...item }) => ({ ...item, technician: technician?.name ?? null, danger_hold: isHeldRepair(item, dangers.has(item.pump_id ?? '')), can_complete: req.demoSession ? canSupervise(req.headers['x-role'] as string) || (req.headers['x-role'] === 'teknisi' && !!item.technician_id) : !this.auth.enabled || canSupervise(req.headers['x-role'] as string) || (!!own && item.technician_id === own), assignment_reason: !item.technician_id && !['selesai', 'dibatalkan'].includes(item.status ?? '') ? unassignedReason(availability, assignmentRequirements(item, current)) : null })), total, page: query.page, pageSize: query.pageSize, technicians: technicians.map(({ id, name }) => ({ id, name })), units: units.map((item) => item.id) };
   }
 }

@@ -43,10 +43,11 @@ describe('ManualMechanic v2 — Isolated Demo Session Acceptance Suite (AC-15)',
       .expect(201);
 
     expect(sessionA.body.id).not.toBe(sessionB.body.id);
-    for (const seeded of [sessionA.body.seeded, sessionB.body.seeded]) {
-      const seededCase = await db.client.maintenanceCase.findUniqueOrThrow({ where: { id: seeded.case_id } });
-      expect(seededCase.status).toBe('dipantau');
-      expect(seededCase.mode).toBe('demo_sandbox');
+    // Pompa bocor dimulai dengan rencana yang menunggu supervisor; tanpa layanan ML, dengan kasus contoh.
+    for (const [session, statuses] of [[sessionA, ['dipantau']], [sessionB, ['menunggu_persetujuan', 'dipantau']]] as const) {
+      const seededCase = await db.client.maintenanceCase.findUniqueOrThrow({ where: { id: session.body.seeded.case_id } });
+      expect(statuses).toContain(seededCase.status);
+      expect(seededCase.demo_session_id).toBe(session.body.id);
     }
 
     // Session A verifies SP-002 and drafts + submits PO
@@ -167,7 +168,7 @@ describe('ManualMechanic v2 — Isolated Demo Session Acceptance Suite (AC-15)',
     for (const decision of ['approve', 'reject', 'answer']) {
       await agent.post(`/api/cases/${operational.id}/${decision}`).set('x-mm-client', 'web').send(decision === 'answer' ? { text: 'x' } : decision === 'reject' ? { note: 'x' } : {}).expect(404);
     }
-    await agent.post('/api/work-orders/WO-0001/complete').set('x-mm-client', 'web').send({ root_cause: 'x', action: 'y' }).expect(403);
+    expect((await agent.post('/api/work-orders/WO-0001/complete').set('x-mm-client', 'web').send({ root_cause: 'x', action: 'y' }).expect(400)).body.detail).toBe('work order tidak ditemukan');
 
     // Chat menyimpan kasusnya di sesi demo dan tidak pernah membuka kasus operasional.
     const counts = () => Promise.all([db.client.maintenanceCase.count({ where: { demo_session_id: null } }), db.client.workOrder.count({ where: { demo_session_id: null } }), db.client.purchaseRequest.count(), db.client.notification.count()]);

@@ -1,7 +1,10 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import { BadRequestException, ForbiddenException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import type { Request, Response } from 'express';
+import { AgentService } from '../agent/agent.service';
 import { DbService } from '../db/db.service';
+import { runInDemo } from '../demo-scope';
 import { now } from '../domain';
 import { AuditService } from './audit.service';
 
@@ -14,6 +17,7 @@ const PURGE_BATCH = 5;
 export type DemoScenario =
   | 'normal_procurement'
   | 'stock_sufficient'
+  | 'burst_hose'
   | 'invalid_sensor'
   | 'ambiguous_part'
   | 'offer_expired'
@@ -44,12 +48,16 @@ function parseCookie(req: Request, name: string): string | null {
   return null;
 }
 
+/** Dua keadaan ini menunggu keputusan supervisor dulu; sebagai teknisi, demonya akan terbuka tanpa tugas. */
+const firstRole = (scenario: DemoScenario) => scenario === 'burst_hose' || scenario === 'stock_sufficient' ? 'supervisor' as const : 'teknisi' as const;
+
 @Injectable()
 export class DemoSessionService {
   private readonly log = new Logger('DemoSession');
   constructor(
     private readonly db: DbService,
     private readonly audit: AuditService,
+    private readonly modules: ModuleRef,
   ) {}
 
   private cookieOpts() {
@@ -75,7 +83,7 @@ export class DemoSessionService {
         id,
         token_hash: tokenHash,
         scenario,
-        active_role: 'teknisi',
+        active_role: firstRole(scenario),
         reset_count: 0,
         call_count: 0,
         expires_at: expiresAt,
@@ -87,7 +95,7 @@ export class DemoSessionService {
 
     await this.audit.record({
       actor: `demo:${id}`,
-      actorRole: 'teknisi',
+      actorRole: firstRole(scenario),
       action: 'demo_session_started',
       entityType: 'demo_session',
       entityId: id,
@@ -100,7 +108,7 @@ export class DemoSessionService {
       ...this.formatSession({
         id,
         scenario,
-        active_role: 'teknisi',
+        active_role: firstRole(scenario),
         reset_count: 0,
         call_count: 0,
         expires_at: expiresAt,
@@ -184,7 +192,7 @@ export class DemoSessionService {
       where: { id: session.id },
       data: {
         scenario,
-        active_role: 'teknisi',
+        active_role: firstRole(scenario),
         reset_count: { increment: 1 },
         call_count: 0,
         last_active_at: new Date(),
@@ -193,7 +201,7 @@ export class DemoSessionService {
     const seeded = await this.seedScenario(session.id, scenario);
     await this.audit.record({
       actor: `demo:${session.id}`,
-      actorRole: 'teknisi',
+      actorRole: firstRole(scenario),
       action: 'demo_session_reset',
       entityType: 'demo_session',
       entityId: session.id,
@@ -253,15 +261,20 @@ export class DemoSessionService {
 
   private async seedScenario(demoSessionId: string, scenario: DemoScenario) {
     const pumpId = 'Pump-03';
+    if (scenario === 'burst_hose') return this.seedDanger(demoSessionId, pumpId);
     const pump = await this.db.client.pump.findUnique({ where: { id: pumpId } });
     if (!pump) throw new BadRequestException('Data unit demo (Pump-03) belum tersedia.');
+    if (scenario === 'stock_sufficient') {
+      const pending = await this.seedApproval(demoSessionId, pumpId);
+      if (pending) return pending;
+    }
 
     const caseId = await this.db.nextId('C', 'cases');
     const componentKey = scenario === 'stock_sufficient' ? 'pump' : 'valve';
     const componentId = `${pumpId}:${componentKey}`;
     const ts = now();
 
-    const scenarioMeta: Record<DemoScenario, { summary: string; fault: string; risk: string; status: string }> = {
+    const scenarioMeta: Record<Exclude<DemoScenario, 'burst_hose'>, { summary: string; fault: string; risk: string; status: string }> = {
       normal_procurement: {
         summary: '[DEMO] Indikasi gangguan katup proporsional pada Pump-03. Stok SP-002 (COIL-PR24-55) = 0; lanjutkan verifikasi teknis dan perbandingan supplier.',
         fault: 'valve',
@@ -326,6 +339,29 @@ export class DemoSessionService {
       component_id: componentId,
       scenario,
     };
+  }
+
+  private get agent() { return this.modules.get(AgentService, { strict: false }); }
+
+  /** Pemeriksaan sungguhan, supaya supervisor punya rencana untuk disetujui. Bila layanan ML mati, demo tetap dimulai dengan kasus contoh. */
+  private async seedApproval(id: string, pumpId: string) {
+    const scenario = 'stock_sufficient' as const;
+    try {
+      const found = await runInDemo({ id, scenario }, () => this.agent.diagnose(pumpId, '', 'manual', false));
+      if (found?.status === 'menunggu_persetujuan') return { case_id: found.id as string, pump_id: pumpId, component_id: found.component_id as string | null, scenario };
+    } catch (error: unknown) {
+      this.log.warn(`Pemeriksaan awal demo gagal: ${error instanceof Error ? error.message : 'tidak diketahui'}`);
+    }
+    await this.purgeSessionData(id);
+    return null;
+  }
+
+  /** Lewat jalur laporan bahaya yang sama dengan tombolnya, jadi peringatan, penahanan, dan tiket inspeksinya bukan tiruan. */
+  private async seedDanger(id: string, pumpId: string) {
+    const scenario = 'burst_hose' as const;
+    const report = await runInDemo({ id, scenario }, () => this.agent.reportHazard({ kind: 'semburan', pump_id: pumpId, location: 'Selang tekanan', note: 'Selang bocor dan oli menyembur' }));
+    if (!report.case?.id) throw new BadRequestException('Laporan bahaya contoh belum bisa dibuat. Coba mulai demo lagi.');
+    return { case_id: report.case.id as string, pump_id: pumpId, component_id: null, scenario };
   }
 
   private formatSession(s: ActiveDemoSession) {

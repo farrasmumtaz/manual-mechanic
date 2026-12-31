@@ -5,6 +5,7 @@ import { withHistoryTrust } from '../agent/history-trust';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
 import { shelfStock } from '../demo-scope';
+import { demoStockChange } from './visible-inventory';
 import { seedV2Catalog } from '../db/v2-seed';
 import { FAULT_LABEL, FAULT_QUERY, now, readingTimeValid, staleReading } from '../domain';
 import { StatusStore } from '../monitor/status.store';
@@ -481,13 +482,7 @@ export class ComponentsService {
       where: { part_id: partId, status: 'active', demo_session_id: demoSessionId },
       _sum: { qty: true },
     });
-    const demoReceived = demoSessionId
-      ? await this.db.client.goodsReceiptLine.aggregate({
-          where: { spare_part_id: partId, goodsReceipt: { demo_session_id: demoSessionId } },
-          _sum: { qty_received: true },
-        })
-      : { _sum: { qty_received: 0 } };
-    const physical = shelfStock(inv) + Number(demoReceived._sum.qty_received ?? 0);
+    const physical = shelfStock(inv) + ((await demoStockChange(this.db, demoSessionId)).get(partId) ?? 0);
     const reserved = Number(activeRes._sum.qty ?? 0);
     const available = Math.max(0, physical - reserved);
     return {
