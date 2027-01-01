@@ -2725,5 +2725,9 @@
  "Mesin yang dipilih tidak ditemukan.": "The selected machine was not found.",
  "Manual tidak ditemukan.": "Manual not found.",
  "Halaman manual tidak ditemukan.": "Manual page not found.",
- "Manual hanya dapat dikelola owner atau supervisor.": "Only an owner or supervisor can manage manuals."
+ "Manual hanya dapat dikelola owner atau supervisor.": "Only an owner or supervisor can manage manuals.",
+ "layanan prediksi kerusakan sedang tidak merespons": "the fault prediction service is not responding right now",
+ "Sensor terbaca, tetapi kondisi mesin belum bisa dinilai: {0}": "The sensors can be read, but the machine condition cannot be assessed yet: {0}",
+ "Tinjauan ini untuk mesin mana?": "Which machine is this review for?",
+ "Pilih mesin": "Choose a machine"
 }

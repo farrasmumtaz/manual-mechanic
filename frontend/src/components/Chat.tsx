@@ -20,15 +20,26 @@ const SAFETY = 'Bila ada api, asap, semburan, orang terluka, atau mesin bergerak
 const SLOW_MS = 8000;
 
 /** An answer never holds permission or work steps, so the person who may decide is one press away. */
-function ReviewButton({ pumpId, question }: { pumpId: string; question: string }) {
+function ReviewButton({ pumpId, units, question }: { pumpId?: string | null; units: string[]; question: string }) {
   const { busy, error, run } = useAction();
   const [order, setOrder] = useState('');
+  const [choosing, setChoosing] = useState(false);
+  const [chosen, setChosen] = useState('');
+  const unit = pumpId || chosen;
   if (order) return <p className="sub" role="status">{`Permintaan tinjauan tercatat di ${order}. Kalau mendesak, hubungi supervisor langsung.`}</p>;
-  return <><button type="button" className="btn sm" disabled={busy} onClick={() => void run(async () => setOrder((await api.requestReview(pumpId, question)).work_order_id))}>{busy ? 'Mengirim…' : 'Minta tinjauan supervisor'}</button>
+  return <>
+    {/* A review opens an inspection, and an inspection needs a machine. */}
+    {!pumpId && choosing && <label className="field">Tinjauan ini untuk mesin mana?
+      <select className="sel" autoFocus value={chosen} disabled={busy} onChange={(e) => setChosen(e.target.value)}>
+        <option value="" disabled>Pilih mesin</option>
+        {units.map((id) => <option key={id} value={id}>{id}</option>)}
+      </select>
+    </label>}
+    <button type="button" className="btn sm" disabled={busy || (choosing && !unit)} onClick={() => unit ? void run(async () => setOrder((await api.requestReview(unit, question)).work_order_id)) : setChoosing(true)}>{busy ? 'Mengirim…' : 'Minta tinjauan supervisor'}</button>
     {error && <p className="form-error" role="alert">{error}</p>}</>;
 }
 
-export default function Chat({ username, useLlm, onOpenCase, onChanged, onReportDanger }: { username: string; useLlm: boolean; onOpenCase: (id: string) => void; onChanged: () => void; onReportDanger?: () => void }) {
+export default function Chat({ username, useLlm, units = [], onOpenCase, onChanged, onReportDanger }: { username: string; useLlm: boolean; units?: string[]; onOpenCase: (id: string) => void; onChanged: () => void; onReportDanger?: () => void }) {
   const [saved] = useState(() => readChat(username));
   const [msgs, setMsgs] = useState<ChatMsg[]>(saved.messages.length ? saved.messages : [
     { from: 'agent', text: 'Laporkan keluhan dari lapangan, misalnya "Pump-03 oli cepat panas". Saya akan memeriksa sensornya dan mencari bagian manual yang terkait. Perbaikan tetap menunggu keputusan supervisor.' },
@@ -130,7 +141,7 @@ export default function Chat({ username, useLlm, onOpenCase, onChanged, onReport
               )}
               {m.from === 'agent' && (m.case?.pump_id || onReportDanger) && <div className="row wrap msg-actions">
                 {onReportDanger && <button type="button" className="btn sm danger" onClick={onReportDanger}>Laporkan bahaya</button>}
-                {m.case?.pump_id && <ReviewButton pumpId={m.case.pump_id} question={msgs.slice(0, i).reverse().find((item) => item.from === 'user')?.text.slice(0, 500) ?? ''} />}
+                {(m.case?.pump_id || (units.length > 0 && msgs.slice(0, i).some((item) => item.from === 'user'))) && <ReviewButton pumpId={m.case?.pump_id} units={units} question={msgs.slice(0, i).reverse().find((item) => item.from === 'user')?.text.slice(0, 500) ?? ''} />}
               </div>}
             </div>
           ))}

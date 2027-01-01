@@ -184,7 +184,9 @@ export class ToolsService {
       this.cache.set(key, { version, a });
       return a;
     } catch (e: any) {
-      return { error: `layanan ML gagal: ${e?.message ?? e}` };
+      // Rincian teknis hanya untuk log; kalimat ini dibaca teknisi.
+      this.log.warn(`Prediksi ML ${pump_id} gagal: ${e?.message ?? e}`);
+      return { error: 'layanan prediksi kerusakan sedang tidak merespons' };
     }
   }
 

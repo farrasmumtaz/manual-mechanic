@@ -6,7 +6,9 @@ import { AppModule } from '../src/app.module';
 import { AuthService } from '../src/auth/auth.service';
 import { CONFIG } from '../src/config';
 import { DbService } from '../src/db/db.service';
+import { MlService } from '../src/ml/ml.service';
 import { configureHttpSecurity } from '../src/security/http-security';
+import { ToolsService } from '../src/tools/tools.service';
 
 const SEAL = 'SP-001', PRIVATE = 'T-9f1c2d3e-0000-4000-8000-00000000abcd';
 
@@ -128,6 +130,19 @@ describe.each([true, false])('perintah kerja di sesi demo, login aktif: %s', (au
     expect((await client.get(`/api/cases/${caseId}`).expect(200)).body).toMatchObject({ status: 'dipantau', fault: 'pump' });
     diagnose.mockRestore();
     await post(client, '/demo/sessions/exit').expect(201);
+  });
+
+  it('kasus saat layanan ML mati ditulis tanpa rincian teknis', async () => {
+    const predict = jest.spyOn(app.get(MlService), 'predict').mockRejectedValue(new TypeError('fetch failed'));
+    app.get(ToolsService)['cache'].clear();
+    try {
+      const { client } = await start('stock_sufficient');
+      const { body } = await post(client, '/diagnose', { pump_id: 'Pump-03', danger_now: 'tidak_ada' }).expect(201);
+      expect(predict).toHaveBeenCalled();
+      expect(body.summary).toBe('Sensor terbaca, tetapi kondisi mesin belum bisa dinilai: layanan prediksi kerusakan sedang tidak merespons');
+      expect(JSON.stringify(body)).not.toContain('fetch failed');
+      await post(client, '/demo/sessions/exit').expect(201);
+    } finally { predict.mockRestore(); }
   });
 
   it('stok yang tidak dipasang tetap, dan suku cadang yang disisihkan hanya terpakai sekali', async () => {

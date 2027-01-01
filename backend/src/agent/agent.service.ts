@@ -715,7 +715,7 @@ export class AgentService {
         technicianText: effectiveComplaint,
       });
       trace.add('decision', 'Analisis ML tidak tersedia', an.error);
-      await this.cases.save(caseId, trace, 'gagal', state, { summary: `Analisis ML gagal (sensor tetap valid): ${an.error}` });
+      await this.cases.save(caseId, trace, 'gagal', state, { summary: `Sensor terbaca, tetapi kondisi mesin belum bisa dinilai: ${an.error}` });
       return this.cases.get(caseId);
     }
     state.ml_execution_status = 'executed';

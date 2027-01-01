@@ -106,9 +106,8 @@ Alur dari gejala, pemeriksaan mesin, persetujuan, perintah kerja, sampai penutup
 ### Batas yang diketahui
 
 - Mutu pilihan Gemini asli belum diukur.
-- Tombol "Minta tinjauan supervisor" tidak muncul pada pertanyaan umum tanpa nomor mesin.
+- Pada pertanyaan umum, tombol "Minta tinjauan supervisor" meminta pengguna memilih mesinnya dulu, karena tinjauan dicatat sebagai tiket inspeksi mesin.
 - Kasus yang dibuat otomatis dari data sensor tidak melewati pertanyaan bahaya. Persetujuannya tetap wajib menjawab.
-- Saat layanan ML mati, pesan di kasus masih teknis: "layanan ML gagal: fetch failed".
 - Pemeriksaan relevansi hanya mencari topik yang sama. Itu bukan bukti bahwa pertanyaannya terjawab.
 - Foto hanya dibaca bila bahasa pesannya Indonesia atau Inggris. Foto yang tidak terbaca AI tidak bisa menimbulkan laporan, jadi tombol "Laporkan bahaya" tetap jalur utama.
 - AI bisa salah melihat foto. Akibatnya mesin terkunci sampai inspeksi oleh dua orang selesai.
