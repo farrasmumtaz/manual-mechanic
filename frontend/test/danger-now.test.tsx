@@ -97,6 +97,21 @@ it('puts the danger button on every answer and asks the supervisor for a known m
   expect(report).toHaveBeenCalledOnce();
 });
 
+it('asks which machine a review is for when the answer names none', async () => {
+  const review = vi.spyOn(api, 'requestReview').mockResolvedValue({ work_order_id: 'WO-0008', notification: null });
+  writeChat('farras', { messages: [{ from: 'agent', text: 'Halo' }, { from: 'user', text: 'Apa itu kavitasi?' }, { from: 'agent', text: 'Manual X, halaman 3' }], draft: '', openCase: null });
+  render(<Chat username="farras" useLlm units={['Pump-01', 'Pump-02']} onOpenCase={vi.fn()} onChanged={vi.fn()} onReportDanger={vi.fn()} />);
+  // One button only: the greeting answers no question.
+  const ask = screen.getByRole('button', { name: 'Minta tinjauan supervisor' });
+  fireEvent.click(ask);
+  expect(ask.hasAttribute('disabled')).toBe(true);
+  expect(review).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText(/Tinjauan ini untuk mesin mana/), { target: { value: 'Pump-02' } });
+  fireEvent.click(ask);
+  expect(await screen.findByText(/tercatat di WO-0008/)).toBeTruthy();
+  expect(review).toHaveBeenCalledExactlyOnceWith('Pump-02', 'Apa itu kavitasi?');
+});
+
 it.each(LANGUAGES)('reads a composed answer without Indonesian in %s', async (code) => {
   await act(() => setLanguage(code));
   const text = translateReply(['Kesimpulan:', '- Dugaan awal: Kebocoran internal pompa (keyakinan model 91%), risiko sedang. Perbaikan menunggu persetujuan supervisor. Dasar: Manual X.', '', 'Bukti:', '- Tekanan: 150.2 bar (kondisi sehat 162 bar)', '- Efisiensi sistem: 60 %',

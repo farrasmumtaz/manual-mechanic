@@ -360,7 +360,7 @@ function Workspace({
       {tab === 'wo' && <WorkOrders role={role} flash={flash} onChanged={refresh} onOpenCase={openCase} />}
       {tab === 'inventaris' && <Inventory role={role} onBuy={uiRole === 'procurement' ? undefined : (target) => { if (target) openProcurement(target.pumpId, target.componentId, target.caseId); else { setProcTarget(null); navigate('pengadaan'); } }} />}
       {tab === 'pengadaan' && <Procurement ov={ov} role={uiRole} actor={me} orderId={poId} onOrder={(id) => navigate('pengadaan', id ?? undefined)} onHome={() => go('tugas')} initialPumpId={procTarget?.pumpId} initialComponentId={procTarget?.componentId} initialCaseId={procTarget?.caseId} flash={flash} />}
-      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} onOpenCase={openCase} onChanged={refresh} onReportDanger={() => setDangerOpened((n) => n + 1)} /></div>}
+      {ov && chatMounted && <div hidden={tab !== 'asisten'}><Chat username={user?.username ?? 'demo'} useLlm={useLlm && ov.llm_available} units={ov.pumps.map((pump) => pump.id)} onOpenCase={openCase} onChanged={refresh} onReportDanger={() => setDangerOpened((n) => n + 1)} /></div>}
       </Suspense>
       </main>
       </div>
