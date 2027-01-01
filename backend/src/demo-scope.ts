@@ -32,8 +32,12 @@ export const demoSessionId = (): string | null => demoScope()?.id ?? null;
 /** Stok di rak pada permintaan ini: angka skenario di dalam sesi demo, selain itu stok gudang asli. */
 export const shelfStock = (part: { part_id: string; stock: number | null }): number =>
   DEMO_STOCK[demoScope()?.scenario ?? '']?.[part.part_id] ?? Number(part.stock ?? 0);
-/** Hanya teknisi contoh bawaan (T-01 dan seterusnya) yang boleh terlihat di demo. Akun tim asli memakai ID acak. */
-export const isExampleTechnician = (id: string): boolean => /^T-\d+$/.test(id);
+/** Teknisi contoh bawaan, satu-satunya yang boleh terlihat di demo. */
+export const EXAMPLE_TECHNICIANS: Record<string, string> = { 'T-01': 'Andi Pratama', 'T-02': 'Budi Santoso', 'T-03': 'Citra Lestari', 'T-04': 'Dewi Anggraini', 'T-05': 'Eko Wahyudi', 'T-06': 'Fajar Nugroho' };
+export const isExampleTechnician = (id: string): boolean => id in EXAMPLE_TECHNICIANS;
+/** Baris contoh bisa diganti menjadi nama anggota tim asli, jadi demo memakai nama bawaannya, bukan isi database. */
+export const technicianName = (technician?: { id: string; name: string | null } | null): string | null =>
+  !technician ? null : demoScope() ? EXAMPLE_TECHNICIANS[technician.id] ?? null : technician.name;
 const OFFER_DAYS = 14;
 /**
  * Masa berlaku penawaran. Tanggal katalog contoh ditulis sekali saat data awal dibuat, jadi tanpa ini semua supplier contoh
