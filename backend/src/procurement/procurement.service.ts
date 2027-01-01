@@ -9,7 +9,7 @@ import {
 import { randomUUID } from 'node:crypto';
 import { CONFIG } from '../config';
 import { DbService } from '../db/db.service';
-import { demoSessionId, offerValidUntil, shelfStock } from '../demo-scope';
+import { demoSessionId, offerValidUntil, shelfStock, technicianName } from '../demo-scope';
 import { demoStockChange } from './visible-inventory';
 import { RagService } from '../rag/rag.service';
 import { AuditService, type AuditInput } from './audit.service';
@@ -1322,7 +1322,7 @@ export class ProcurementService {
       description: wo.description ?? '-',
       priority: wo.priority ?? 'sedang',
       status: wo.status ?? 'terbuka',
-      technician_name: wo.technician?.name ?? null,
+      technician_name: technicianName(wo.technician),
       scheduled_at: wo.scheduled_at,
       part: wo.part,
       created_at: wo.created_at ? new Date(wo.created_at * 1000).toISOString() : new Date().toISOString(),
