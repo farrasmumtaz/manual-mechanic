@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DbService } from '../db/db.service';
-import { demoSessionId } from '../demo-scope';
+import { demoSessionId, technicianName } from '../demo-scope';
 import { FAULT_LABEL, asObj, now } from '../domain';
 import { ToolsService } from '../tools/tools.service';
 import { assessmentsOf, DANGER_KEYS, DANGER_SQL, highestRisk, mergeAssessments } from './assessment';
@@ -142,8 +142,8 @@ export class CaseStore {
   async actionSummary(caseId: string) {
     const current = await this.db.client.maintenanceCase.findUnique({ where: { id: caseId }, select: { id: true, status: true, _count: { select: { orders: true } } } });
     if (!current) return null;
-    const orders = await this.db.client.workOrder.findMany({ where: { case_id: caseId }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, technician: { select: { name: true } }, scheduled_at: true, purchases: { select: { id: true, part_name: true, qty: true, status: true }, orderBy: { id: 'asc' }, take: 10 } } });
-    return { case_id: current.id, status: current.status, checked_at: now(), order_count: current._count.orders, orders: orders.map(({ technician, ...order }) => ({ ...order, technician: technician?.name ?? null })) };
+    const orders = await this.db.client.workOrder.findMany({ where: { case_id: caseId }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, technician: { select: { id: true, name: true } }, scheduled_at: true, purchases: { select: { id: true, part_name: true, qty: true, status: true }, orderBy: { id: 'asc' }, take: 10 } } });
+    return { case_id: current.id, status: current.status, checked_at: now(), order_count: current._count.orders, orders: orders.map(({ technician, ...order }) => ({ ...order, technician: technicianName(technician) })) };
   }
 
   openFor(pumpId: string) {

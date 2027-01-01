@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Headers, HttpException, Param, Post, Query, Req, ServiceUnavailableException, SetMetadata, UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthService, canSupervise, type Role } from '../auth/auth.service';
-import { isExampleTechnician } from '../demo-scope';
+import { isExampleTechnician, technicianName } from '../demo-scope';
 import { CompleteWorkOrderDto } from './complete-work-order.dto';
 import { ChatDto } from './chat.dto';
 import { DangerReportDto } from './danger-report.dto';
@@ -193,8 +193,8 @@ export class ApiController {
     const demo_session_id = demoId(req);
     if (!c.pump_id) return { related: [], orders: [], recent_closed: [], preview: null };
     const related = await this.db.client.maintenanceCase.findMany({ where: { pump_id: c.pump_id, demo_session_id, id: { not: id } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, select: { id: true, status: true, fault: true, created_at: true } });
-    const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { name: true } } } });
-    const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { name: true } } } });
+    const orders = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { notIn: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 50, include: { technician: { select: { id: true, name: true } } } });
+    const recentClosed = await this.db.client.workOrder.findMany({ where: { pump_id: c.pump_id, demo_session_id, status: { in: ['selesai', 'dibatalkan'] } }, orderBy: [{ created_at: 'desc' }, { id: 'desc' }], take: 10, include: { technician: { select: { id: true, name: true } } } });
     const danger = (await dangerPumps(this.db, demo_session_id)).has(c.pump_id);
     const plan = c.plan;
     let preview: { title: string; priority: string; part: string | null; stock: number | null; inventory_found: boolean; skill: string; senior: boolean; existing_order: string | null; purchase_request: 'will_create' | 'held' | null } | null = null;
@@ -295,7 +295,7 @@ export class ApiController {
       purchaseOrders: casePos,
     });
 
-    return { related, orders: orders.map((order) => ({ ...order, danger_hold: isHeldRepair(order, danger), technician: order.technician?.name ?? null })), recent_closed: recentClosed.map((order) => ({ ...order, technician: order.technician?.name ?? null })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
+    return { related, orders: orders.map((order) => ({ ...order, danger_hold: isHeldRepair(order, danger), technician: technicianName(order.technician) })), recent_closed: recentClosed.map((order) => ({ ...order, technician: technicianName(order.technician) })), preview, procurement_readiness, lifecycle_timeline, next_action, outcomes, simulation_reference };
   }
 
   @Get('cases/:id/learning')
@@ -549,7 +549,7 @@ export class ApiController {
   @Get('work-orders')
   async workOrders(@Req() req?: Request) {
     const r = await this.db.q('SELECT w.*, t.name AS technician FROM work_orders w LEFT JOIN technicians t ON t.id = w.technician_id WHERE w.demo_session_id IS NOT DISTINCT FROM $1::text ORDER BY w.created_at DESC LIMIT 60', [demoId(req)]);
-    return r.map((w: any) => ({ ...w, created_at: num(w.created_at), closed_at: num(w.closed_at) }));
+    return r.map((w: any) => ({ ...w, technician: technicianName(w.technician_id && { id: w.technician_id, name: w.technician }), created_at: num(w.created_at), closed_at: num(w.closed_at) }));
   }
 
   @Post('work-orders/:id/complete')
@@ -576,7 +576,7 @@ export class ApiController {
   @Get('technicians')
   async technicians(@Req() req?: Request) {
     const rows = await this.db.q('SELECT id, name, skill, level, available, contact FROM technicians ORDER BY id');
-    return demoId(req) ? rows.filter((t: any) => isExampleTechnician(t.id)).map((t: any) => ({ ...t, available: true, contact: null })) : rows;
+    return demoId(req) ? rows.filter((t: any) => isExampleTechnician(t.id)).map((t: any) => ({ ...t, name: technicianName(t), available: true, contact: null })) : rows;
   }
 
   @Get('purchase-requests')

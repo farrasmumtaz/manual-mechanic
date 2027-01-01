@@ -5,6 +5,7 @@ import { join } from 'path';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, Prisma } from '../generated/prisma/client';
 import { CONFIG, ROOT } from '../config';
+import { EXAMPLE_TECHNICIANS } from '../demo-scope';
 import { now } from '../domain';
 import { ADDITIONAL_DEMO_PUMPS } from './additional-demo-pumps';
 import { runtimeDatabaseUrl } from './connection-url';
@@ -91,12 +92,12 @@ export class DbService implements OnModuleInit, OnModuleDestroy {
         [...i, part.part_number, part.unit, part.spec_summary]);
     }
     const techs = [
-      ['T-01', 'Andi Pratama', 'mekanik', 'junior', true, '@andi'],
-      ['T-02', 'Budi Santoso', 'listrik', 'junior', true, '@budi'],
-      ['T-03', 'Citra Lestari', 'mekanik', 'senior', true, '@citra'],
-      ['T-04', 'Dewi Anggraini', 'supervisor', 'senior', true, '@dewi'],
-      ['T-05', 'Eko Wahyudi', 'mekanik', 'junior', true, '@eko'],
-      ['T-06', 'Fajar Nugroho', 'listrik', 'senior', true, '@fajar'],
+      ['T-01', EXAMPLE_TECHNICIANS['T-01'], 'mekanik', 'junior', true, '@andi'],
+      ['T-02', EXAMPLE_TECHNICIANS['T-02'], 'listrik', 'junior', true, '@budi'],
+      ['T-03', EXAMPLE_TECHNICIANS['T-03'], 'mekanik', 'senior', true, '@citra'],
+      ['T-04', EXAMPLE_TECHNICIANS['T-04'], 'supervisor', 'senior', true, '@dewi'],
+      ['T-05', EXAMPLE_TECHNICIANS['T-05'], 'mekanik', 'junior', true, '@eko'],
+      ['T-06', EXAMPLE_TECHNICIANS['T-06'], 'listrik', 'senior', true, '@fajar'],
     ];
     for (const t of techs) await this.x('INSERT INTO technicians VALUES ($1,$2,$3,$4,$5,$6)', t);
     const t = now();

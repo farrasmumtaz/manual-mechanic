@@ -32,12 +32,15 @@ describe.each([true, false])('perintah kerja di sesi demo, login aktif: %s', (au
     process.env.AUTH_ENABLED = String(authEnabled);
     (app.get(AuthService) as { enabled: boolean }).enabled = authEnabled;
     await db.client.technician.create({ data: { id: PRIVATE, name: 'Nama Asli Rahasia', skill: 'mekanik', level: 'senior', available: true, contact: '@rahasia' } });
+    // Di produksi, baris teknisi contoh pernah diganti menjadi anggota tim asli.
+    for (const id of ['T-03', 'T-05']) await db.client.technician.update({ where: { id }, data: { name: `Orang Asli Rahasia ${id}`, contact: '@rahasia' } });
     await db.client.workOrder.create({ data: { id: 'WO-ASLI', pump_id: 'Pump-03', title: 'Pekerjaan asli', priority: 'sedang', status: 'terbuka', part: SEAL, created_at: 1 } });
   });
   beforeEach(() => db.client.requestLimit.deleteMany({}));
   afterAll(async () => {
     await db.client.workOrder.delete({ where: { id: 'WO-ASLI' } });
     await db.client.technician.delete({ where: { id: PRIVATE } });
+    for (const [id, name, contact] of [['T-03', 'Citra Lestari', '@citra'], ['T-05', 'Eko Wahyudi', '@eko']]) await db.client.technician.update({ where: { id }, data: { name, contact } });
     await db.client.requestLimit.deleteMany({});
     Object.assign(CONFIG, saved);
     if (auth === undefined) delete process.env.AUTH_ENABLED; else process.env.AUTH_ENABLED = auth;
@@ -88,6 +91,14 @@ describe.each([true, false])('perintah kerja di sesi demo, login aktif: %s', (au
     await post(a.client, `/work-orders/${order}/assign`, { technician_id: PRIVATE, expected_technician_id: null }).expect(404);
     await post(a.client, `/work-orders/${order}/assign`, { technician_id: 'T-01', expected_technician_id: null }).expect(201);
     await post(a.client, `/work-orders/${order}/assign`, { technician_id: 'T-05', expected_technician_id: 'T-01' }).expect(201);
+
+    // Nama contoh yang tampil di setiap halaman, walau barisnya di database sudah berisi nama asli.
+    expect(options.technicians.map((t: any) => t.name)).toEqual(expect.arrayContaining(['Citra Lestari', 'Eko Wahyudi']));
+    const shown = JSON.stringify([await orders(a.client), (await a.client.get('/api/work-orders').expect(200)).body, (await a.client.get(`/api/cases/${a.caseId}/context`).expect(200)).body, (await a.client.get(`/api/cases/${a.caseId}`).expect(200)).body]);
+    expect(shown).toContain('Eko Wahyudi');
+    expect(shown).not.toContain('Rahasia');
+    expect(await orders(a.client, '&q=eko')).toHaveLength(1);
+    expect(await orders(a.client, '&q=rahasia')).toEqual([]);
 
     await as(a.client, 'procurement');
     await post(a.client, `/work-orders/${order}/complete`, report).expect(403);

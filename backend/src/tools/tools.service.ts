@@ -2,7 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CONFIG } from '../config';
 import { assessRisk, COMP_KEYS, DISPLAY_SENSORS, FAULT_LABEL, FAULT_PART, FAULT_QUERY, planAdvice, supportingHits, type MaintenancePlan, asObj, now, readingTimeValid, staleReading } from '../domain';
 import { DbService } from '../db/db.service';
-import { demoScope, demoSessionId, isExampleTechnician } from '../demo-scope';
+import { demoScope, demoSessionId, EXAMPLE_TECHNICIANS, isExampleTechnician, technicianName } from '../demo-scope';
 import { weighHypotheses } from '../agent/observation';
 import { analyzeEvidence, type EvidenceSummary } from '../agent/evidence.analyzer';
 import { highestRisk, isDangerInspection, isHeldRepair, isInspectionTitle, DANGER_HOLD, dangerPumps, DANGER_SQL, UNKNOWN_UNIT_ORDER, type Assessment, type WorkScope } from '../agent/assessment';
@@ -737,7 +737,7 @@ export class ToolsService {
     const candidates = technicians.map(t => {
       const current = t.id === order.technician_id;
       const reason = current ? null : technicianReason({ ...t, busy: busy.has(t.id), accountActive: activeAccount(t) }, needs);
-      return { id: t.id, name: t.name, skill: t.skill, level: t.level, current, eligible: !reason, reason };
+      return { id: t.id, name: technicianName(t), skill: t.skill, level: t.level, current, eligible: !reason, reason };
     });
     return { work_order_id: id, current_technician_id: order.technician_id, status: order.status, requirements: needs, reason: order.technician_id ? null : unassignedReason(technicians.map(t => ({ ...t, busy: busy.has(t.id), accountActive: activeAccount(t) })), needs), technicians: candidates };
   }
@@ -770,11 +770,11 @@ export class ToolsService {
       if (!wo || ['selesai', 'dibatalkan'].includes(wo.status ?? '')) return { error: 'work order tidak tersedia', scheduled: false };
       if (await this.dangerHolds(wo)) return { error: DANGER_HOLD, code: 409, scheduled: false };
       if (manual && wo.technician_id !== manual.expectedTechnicianId) return { error: 'Penugasan sudah berubah. Perbarui pilihan sebelum menyimpan.', code: 409, scheduled: false };
-      if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: wo.technician.name, technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
+      if (wo.technician && (!manual?.technicianId || manual.technicianId === wo.technician_id)) return { scheduled: true, technician: technicianName(wo.technician), technician_id: wo.technician.id, scheduled_at: wo.scheduled_at, duplicate: true };
       if (!manual && !await this.caseApproved(wo.case_id)) return { ...needsApproval(), scheduled: false };
       const candidates = manual?.technicianId
         ? await this.db.q('SELECT * FROM technicians WHERE id=$1 FOR UPDATE', [manual.technicianId])
-        : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND ($4::text IS NULL OR t.id ~ '^T-[0-9]+$') AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo]);
+        : await this.db.q("SELECT * FROM technicians t WHERE (available=true OR $4::text IS NOT NULL) AND ($4::text IS NULL OR t.id = ANY($5::text[])) AND skill=$1 AND ($2=false OR level='senior') AND ($3=true OR EXISTS (SELECT 1 FROM app_users u WHERE u.id=t.\"userId\" AND u.active=true AND u.role='teknisi')) AND NOT EXISTS (SELECT 1 FROM work_orders w WHERE w.technician_id=t.id AND w.demo_session_id IS NOT DISTINCT FROM $4::text AND w.status NOT IN ('selesai','dibatalkan')) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED", [a.skill, !!a.senior, !!demo || process.env.AUTH_ENABLED === 'false', demo, Object.keys(EXAMPLE_TECHNICIANS)]);
       const technician = candidates[0];
       if (!technician) return { error: manual?.technicianId ? 'Teknisi tidak ditemukan.' : `Tidak ada teknisi ${a.senior ? 'senior ' : ''}${a.skill} yang tersedia saat ini. Perbarui pilihan atau coba lagi setelah teknisi tersedia.`, scheduled: false };
       if (!demo && process.env.AUTH_ENABLED !== 'false') {
@@ -794,7 +794,7 @@ export class ToolsService {
         const remaining = await this.db.client.workOrder.count({ where: { technician_id: wo.technician_id, demo_session_id: null, status: { notIn: ['selesai', 'dibatalkan'] } } });
         if (!remaining) await this.db.client.technician.update({ where: { id: wo.technician_id }, data: { available: true } });
       }
-      return { scheduled: true, technician: technician.name, technician_id: technician.id, contact: technician.contact, scheduled_at };
+      return { scheduled: true, technician: technicianName(technician), technician_id: technician.id, contact: demo ? null : technician.contact, scheduled_at };
     });
   }
 
